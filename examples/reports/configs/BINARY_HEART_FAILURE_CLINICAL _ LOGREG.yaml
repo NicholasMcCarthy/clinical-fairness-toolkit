@@ -1,0 +1,144 @@
+seed: 42
+dataset:
+  force_rebuild: true
+  name: heart_failure_clinical
+  processed_dir: data/processed
+  raw_dir: data/raw
+  split:
+    train: 0.64
+    val: 0.16
+    test: 0.2
+  outcome_unit: not applicable
+features:
+  include_sensitive: false
+  audit_only:
+  - race
+  sensitive_combo: null
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive: []
+  intersectional: []
+reporting:
+  project:
+    name: Heart Failure recorded mortality — post-processing comparison
+    intended_use: Retrospective research audit of the recorded variable-follow-up
+      death indicator.
+    decision_consequence: Research comparison only; no clinical action or human review
+      service is deployed.
+    target_population: Public Heart Failure Clinical Records cohort with recorded
+      sex and baseline measurements.
+    clinical_setting: Historical public research data; no prospective deployment.
+    prediction_horizon: Death during the recorded observation period; not a uniform-horizon
+      survival outcome.
+    intended_users:
+    - clinical researchers
+    - model auditors
+  attestations:
+    source_documentation: https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records
+    prediction_origin: Baseline clinical measurements; follow-up time is excluded
+      from predictors. A survival task is needed for censoring-aware prognosis.
+    evaluation_design: One prespecified inner-training parameter search; refit on
+      full outer training. Outer validation fits thresholds/interventions; test is
+      reserved for evaluation.
+    predictors: The resolved predictor list and model parameters are recorded in evidence.
+      Sensitive/audit attributes are excluded in native baselines.
+    preprocessing: Fit imputation and encoding/scaling on training only; do not impute
+      outcomes or event indicators.
+    missingness_policy: Retain explicit Unknown audit categories where supported.
+      Interpret recorded codes using source documentation.
+    audit_group_definitions: Use the configured primary, secondary and intersectional
+      attributes. Age bands, if configured, are research choices rather than mandatory
+      reporting-guideline categories.
+    data_availability_statement: Public source data are cached locally; input provenance
+      and software versions accompany evidence.
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    funding: null
+    competing_interests: null
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    notices:
+    - Source-derived example context is supplied for a retrospective research audit.
+      Institutional attestations remain for the analyst to complete.
+    - Intervention settings are prespecified comparisons, not test-selected winners.
+      Sensitivity floors and deferral budgets are illustrative. AIF360 reference-group
+      roles are algorithm conventions, not clinical privilege declarations; positive
+      labels are the recorded outcome/risk flag.
+    output_dir: outputs/public_examples/BINARY_HEART_FAILURE_CLINICAL _ LOGREG
+  methods:
+  - baseline
+  - thresh_eopp
+  - thresh_dp
+  - postproc_min_sensitivity
+  - deferral_uncertainty
+  - fairlearn_dp
+  - fairlearn_eopp
+  - fairlearn_eodds
+  - aif360_eodds_lp
+  - aif360_calibrated_eodds
+  - aif360_reject_option
+  - postproc_min_specificity
+  - postproc_min_npv
+  - postproc_min_ppv
+  method_configs:
+    postproc_min_specificity:
+      min_tnr: 0.9
+      min_denominator: 5
+    postproc_min_npv:
+      min_npv: 0.9
+      min_denominator: 5
+    postproc_min_ppv:
+      min_ppv: 0.5
+      min_denominator: 5
+    postproc_min_sensitivity:
+      min_tpr: 0.9
+    deferral_uncertainty:
+      coverage: 0.9
+    fairlearn_dp:
+      objective: balanced_accuracy_score
+      tol: 0.02
+    fairlearn_eopp:
+      objective: balanced_accuracy_score
+      tol: 0.02
+    fairlearn_eodds:
+      objective: balanced_accuracy_score
+      tol: null
+    aif360_eodds_lp:
+      reference_group: '1'
+    aif360_calibrated_eodds:
+      reference_group: '1'
+      cost_constraint: weighted
+    aif360_reject_option:
+      reference_group: '1'
+      tol: 0.05
+      num_class_thresh: 50
+      num_roc_margin: 15
+task:
+  type: binary
+threshold:
+  strategy: youden
+  value: 0.5
+tuning:
+  enabled: true
+  rounds: 1
+  selection_fraction: 0.2
+model:
+  name: logreg
+  params:
+    C: 1.0
+    solver: lbfgs
+    max_iter: 1000
+  calibration: none
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+method:
+  name: baseline
+  params: {}
+provenance:
+  implementation_sha256: 7e560562291d99b2e2957d55bcb98fab475bbc8591abf3a06acb0365efa94338

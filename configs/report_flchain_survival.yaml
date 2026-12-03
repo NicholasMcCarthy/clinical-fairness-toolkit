@@ -1,0 +1,107 @@
+# Native CoxPH baseline-only standard clinical report.
+seed: 20261030
+task:
+  type: right_censored_survival
+dataset:
+  name: custom
+  variant: FLCHAIN
+  train_csv: F:\Projects\clinical-fairness-toolkit\data\raw\survival_public\flchain\flchain.csv
+  sha256: e20e77ce5cbd8bac9c5e25894dec667d988d92f08451e81466f2936f171d5379
+  duration: futime
+  event: death
+  landmark_days: 0
+  time_unit: days
+  sensitive_attr: sex
+  sensitive_mapping:
+    F: Female
+    M: Male
+  extra_attributes:
+  - AgeBand
+  event_mapping:
+    alive: 0
+    dead: 1
+features:
+  include_sensitive: false
+  predictor_columns:
+  - age
+  - kappa
+  - lambda
+  - creatinine
+  log1p_columns:
+  - kappa
+  - lambda
+  - creatinine
+model:
+  name: coxph
+  backend: lifelines
+  params:
+    penalizer: 0.1
+    l1_ratio: 0.0
+threshold:
+  strategy: fixed
+  value: 0.2
+metrics:
+  horizons:
+  - 365
+  - 1095
+  - 1825
+  primary_horizon: 1825
+  secondary_sensitive:
+  - AgeBand
+  intersectional:
+  - sex|AgeBand
+  min_group_n: 30
+  bootstrap_samples: 200
+reporting:
+  project:
+    name: FLCHAIN - CoxPH clinical fairness baseline
+    intended_use: Exploratory retrospective survival prediction audit; no clinical
+      deployment or intervention.
+    target_population: Public FLCHAIN patients with positive recorded duration; three
+      same-day deaths excluded from prospective risk analysis.
+    clinical_setting: Historical general-population serum free-light-chain cohort,
+      age 50 and older
+    prediction_horizon: 1, 3 and 5 years from baseline; primary decision horizon 1825
+      days.
+    decision_consequence: No clinical action. A 0.20 predicted event-risk cutoff is
+      illustrative and fixed before evaluation.
+    intended_users:
+    - researchers
+  attestations:
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    data_availability_statement: Public source downloaded locally; source files are
+      retained unchanged with hashes.
+    prediction_origin: Baseline day zero; exclude all three source deaths recorded
+      at duration zero. No epsilon is added and no death is recoded as censoring.
+    predictors: Explicit numeric predictor list; sex and derived audit bands are not
+      added as model covariates.
+    preprocessing: Training-only median imputation and standardization; log1p for
+      explicitly listed FLCHAIN lab predictors.
+    audit_age_bands: <65, 65-79 and 80+ years, defined before evaluation. Descriptive
+      research groups, not a required TRIPOD definition.
+    evaluation_design: 'Patient-row split with seed 20261030, stratified by event
+      and sex: 64% train, 16% validation, 20% test. No model/threshold tuning or post-hoc
+      intervention.'
+    censoring_assumptions: Pooled training censoring distribution transported to test;
+      independent censoring is assumed and not established by these datasets.
+    missingness_policy: Imputation applies to model covariates only. Missing race
+      is labelled Unknown for audit; missing duration/event codes are rejected.
+    leakage_exclusions: Death, follow-up time and cause-of-death chapter excluded
+      from predictors.
+    source_documentation: https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_flchain.html
+  frameworks:
+  - tripod_ai
+  methods:
+  - baseline
+  report:
+    output_dir: F:\Projects\clinical-fairness-toolkit\output\public_survival_coxph_20261030\FLCHAIN
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    notices:
+    - 'Experimental native survival baseline: CoxPH fitted to durations and censoring
+      indicators; no interventions. IPCW metrics use training censoring estimates.
+      Results are exploratory, not clinical validation.'
+    - Three zero-duration deaths are excluded as same-day events; source data remain
+      unchanged.

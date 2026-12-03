@@ -1,0 +1,160 @@
+seed: 42
+features:
+  include_sensitive: false
+  sensitive_combo: null
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive:
+  - RACETHX
+  - AgeBand
+  intersectional:
+  - - SEX
+    - RACETHX
+reporting:
+  project:
+    name: MEPS 2023 expenditure
+    intended_use: Illustrative contemporaneous conditional-mean annual expenditure
+      audit with demographic, health-status, function and diagnosed-condition predictors;
+      no prospective start-of-year forecast or clinical-need claim.
+    target_population: MEPS HC-251 people with positive full-year PERWT23F person
+      weights; recorded SEX and RACETHX categories.
+    clinical_setting: Historical public research data; no prospective deployment.
+    prediction_horizon: Calendar-year 2023 total expenditure TOTEXP23 in US dollars;
+      no prospective next-year claim.
+    decision_consequence: Research comparison only; no clinical action or human review
+      service is deployed.
+    intended_users:
+    - clinical researchers
+    - model auditors
+  attestations:
+    source_documentation: https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-251
+    prediction_origin: DUID groups dwellings across partitions. FAMIDYR is a reused
+      family letter, not a global identifier. Expenditure components are excluded;
+      supplied person weights are used without full complex-survey uncertainty.
+    evaluation_design: Prespecified seed 42 and approximately 64% training, 16% validation
+      and 20% test; grouping follows the recorded dataset contract. Base models are
+      untuned.
+    predictors: Age, education, early-round perceived physical/mental health and functional
+      limitations, and recorded diagnosed conditions; full list in resolved config.
+      SEX/RACETHX and derived AgeBand audit columns are excluded from predictors.
+      No expenditure components or utilization totals are predictors.
+    preprocessing: Training-only imputation/scaling/encoding. Retain categorical reserved
+      codes, including inapplicable, as explicit categories; negative numeric measurements
+      are missing. Normalize training weights to mean one for fitting; use original
+      survey weights for evaluation.
+    missingness_policy: Retain explicit Unknown audit categories where supported.
+      Interpret recorded codes using source documentation.
+    audit_group_definitions: Use the configured primary, secondary and intersectional
+      attributes. Age bands, if configured, are research choices rather than mandatory
+      reporting-guideline categories.
+    data_availability_statement: Public source data are cached locally; input provenance
+      and software versions accompany evidence.
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    funding: null
+    competing_interests: null
+    model_target: Conditional mean of annual total expenditure TOTEXP23 in USD, including
+      zero spending. Predictors come from the same-year consolidated file; round-31
+      fields and ever-diagnosed conditions do not establish start-of-year availability.
+    modelling_reference: 'Adapted modelling strategy: scikit-learn Tweedie regression
+      on insurance claims; compound Poisson-Gamma GLM with log link. MEPS survey weights
+      are population weights, not insurance exposure.'
+    modelling_reference_url: https://scikit-learn.org/1.4/auto_examples/linear_model/plot_tweedie_regression_insurance_claims.html
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    output_dir: outputs/reports/regression/meps_expenditure
+    notices:
+    - Source-derived example context is supplied for a retrospective research audit.
+      Institutional attestations remain for the analyst to complete.
+  methods:
+  - baseline
+task:
+  type: regression
+  regression_estimand: mean
+dataset:
+  name: meps_expenditure
+  label: TOTEXP23
+  sensitive_attr: SEX
+  group_id: DUID
+  sample_weight: PERWT23F
+  extra_attributes:
+  - RACETHX
+  - AgeBand
+  age_column: AGE31X
+  predictor_columns:
+  - AGE31X
+  - EDUCYR
+  - HIDEG
+  - RTHLTH31
+  - MNHLTH31
+  - ADLHLP31
+  - IADLHP31
+  - ACTLIM31
+  - WLKLIM31
+  - HIBPDX
+  - CHDDX
+  - ANGIDX
+  - MIDX
+  - OHRTDX
+  - STRKDX
+  - EMPHDX
+  - CHBRON31
+  - CHOLDX
+  - CANCERDX
+  - DIABDX_M18
+  - ARTHDX
+  - ASTHDX
+  categorical_columns:
+  - HIDEG
+  - RTHLTH31
+  - MNHLTH31
+  - ADLHLP31
+  - IADLHP31
+  - ACTLIM31
+  - WLKLIM31
+  - HIBPDX
+  - CHDDX
+  - ANGIDX
+  - MIDX
+  - OHRTDX
+  - STRKDX
+  - EMPHDX
+  - CHBRON31
+  - CHOLDX
+  - CANCERDX
+  - DIABDX_M18
+  - ARTHDX
+  - ASTHDX
+  processed_dir: data/processed
+  raw_dir: data/raw
+  split:
+    train: 0.64
+    val: 0.16
+    test: 0.2
+  outcome_unit: USD
+model:
+  fit_weight_normalization: mean_one
+  name: tweedie
+  params:
+    power: 1.5
+    alpha: 0.1
+    link: log
+    solver: newton-cholesky
+    max_iter: 300
+  calibration: none
+tuning:
+  scoring: rmse
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+threshold:
+  strategy: auto
+  value: 0.5
+method:
+  name: baseline
+  params: {}

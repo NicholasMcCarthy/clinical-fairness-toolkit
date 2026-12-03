@@ -1,0 +1,142 @@
+seed: 42
+dataset:
+  force_rebuild: true
+  name: meps
+  workspace_source: true
+  processed_dir: data/processed
+  raw_dir: data/raw
+  split:
+    train: 0.64
+    val: 0.16
+    test: 0.2
+  outcome_unit: not applicable
+features:
+  include_sensitive: false
+  audit_only:
+  - race
+  sensitive_combo: null
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive: []
+  intersectional: []
+reporting:
+  project:
+    name: MEPS 2015 healthcare utilization — post-processing comparison
+    intended_use: Historical unweighted sample audit of high/low utilization; no claim
+      to measure unmet need or future disease risk.
+    target_population: AIF360 panel-19 selection from MEPS HC-181, 2015; constructed
+      non-Hispanic White versus all-other race/ethnicity groups.
+    clinical_setting: Historical public research data; no prospective deployment.
+    prediction_horizon: 2015 composite utilization of office/outpatient/emergency
+      visits, inpatient nights and home-health days; high utilization is at least
+      ten.
+    decision_consequence: Research comparison only; no clinical action or human review
+      service is deployed.
+    intended_users:
+    - clinical researchers
+    - model auditors
+  attestations:
+    source_documentation: https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-181
+    prediction_origin: Person-row sample partitions. The AIF360 binary adapter does
+      not retain a dwelling key; household independence and survey-population inference
+      are not established.
+    evaluation_design: Prespecified seed 42 and approximately 64% training, 16% validation
+      and 20% test; grouping follows the recorded dataset contract. Base models are
+      untuned. Postprocessors fit validation only; all comparisons use the untouched
+      test cohort.
+    predictors: The resolved predictor list and model parameters are recorded in evidence.
+      Sensitive/audit attributes are excluded in native baselines.
+    preprocessing: Fit imputation and encoding/scaling on training only; do not impute
+      outcomes or event indicators.
+    missingness_policy: Retain explicit Unknown audit categories where supported.
+      Interpret recorded codes using source documentation.
+    audit_group_definitions: Use the configured primary, secondary and intersectional
+      attributes. Age bands, if configured, are research choices rather than mandatory
+      reporting-guideline categories.
+    data_availability_statement: Public source data are cached locally; input provenance
+      and software versions accompany evidence.
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    funding: null
+    competing_interests: null
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    notices:
+    - Source-derived example context is supplied for a retrospective research audit.
+      Institutional attestations remain for the analyst to complete.
+    - Intervention settings are prespecified comparisons, not test-selected winners.
+      Sensitivity floors and deferral budgets are illustrative. AIF360 reference-group
+      roles are algorithm conventions, not clinical privilege declarations; positive
+      labels are the recorded outcome/risk flag.
+    output_dir: outputs/comparisons/binary/meps
+  methods:
+  - baseline
+  - thresh_eopp
+  - thresh_dp
+  - postproc_min_sensitivity
+  - deferral_uncertainty
+  - fairlearn_dp
+  - fairlearn_eopp
+  - fairlearn_eodds
+  - aif360_eodds_lp
+  - aif360_calibrated_eodds
+  - aif360_reject_option
+  - postproc_min_specificity
+  - postproc_min_npv
+  - postproc_min_ppv
+  method_configs:
+    postproc_min_specificity:
+      min_tnr: 0.9
+      min_denominator: 5
+    postproc_min_npv:
+      min_npv: 0.9
+      min_denominator: 5
+    postproc_min_ppv:
+      min_ppv: 0.5
+      min_denominator: 5
+    postproc_min_sensitivity:
+      min_tpr: 0.9
+    deferral_uncertainty:
+      coverage: 0.9
+    fairlearn_dp:
+      objective: balanced_accuracy_score
+      tol: 0.02
+    fairlearn_eopp:
+      objective: balanced_accuracy_score
+      tol: 0.02
+    fairlearn_eodds:
+      objective: balanced_accuracy_score
+      tol: null
+    aif360_eodds_lp:
+      reference_group: White
+    aif360_calibrated_eodds:
+      reference_group: White
+      cost_constraint: weighted
+    aif360_reject_option:
+      reference_group: White
+      tol: 0.05
+      num_class_thresh: 50
+      num_roc_margin: 15
+task:
+  type: binary
+threshold:
+  strategy: youden
+  value: 0.5
+model:
+  name: logreg
+  params:
+    C: 1.0
+    solver: lbfgs
+    max_iter: 1000
+  calibration: none
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+method:
+  name: baseline
+  params: {}

@@ -1,0 +1,212 @@
+# Benchmark all synthetic scenarios with multiseed + CF parameter ranges.
+
+base:
+  seed: 42
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+  dataset:
+    raw_dir: data/raw
+    processed_dir: data/processed
+    n: 5000
+  features:
+    include_sensitive: true
+  model:
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: true
+    tail_slices: [0.05, 0.10, 0.20]
+    collapse:
+      f1_min: 0.10
+      recall_min: 0.10
+      specificity_min: 0.10
+
+matrix:
+  seeds: [42, 1337, 1988, 2001, 9001]
+  datasets:
+    - name: synthetic
+      config:
+        dataset:
+          scenario: spurious
+          variant: spurious
+    - name: synthetic
+      config:
+        dataset:
+          scenario: causal
+          variant: causal
+    - name: synthetic
+      config:
+        dataset:
+          scenario: proxy
+          variant: proxy
+    - name: synthetic
+      config:
+        dataset:
+          scenario: interaction
+          variant: interaction
+    - name: synthetic
+      config:
+        dataset:
+          scenario: balanced
+          variant: balanced
+    - name: synthetic
+      config:
+        dataset:
+          scenario: imbalanced
+          variant: imbalanced
+    - name: synthetic
+      config:
+        dataset:
+          scenario: structural_bias
+          variant: structural_bias
+    - name: synthetic
+      config:
+        dataset:
+          scenario: multiclass
+          variant: multiclass
+  models:
+    - name: logreg
+    - name: hgb
+  methods:
+    - baseline
+    - reweight_group
+    - reweight_group_label
+    - reweight_aif360
+    - postproc_eopp
+    - postproc_eopp_slack
+    - postproc_dp_randomized
+    - thresh_delta_aware
+    - postproc_dp
+    - postproc_eopp
+    - postproc_eodds
+    - postproc_cost_sensitive
+    - postproc_dp_randomized
+    - postproc_dp_slack
+    - postproc_dp_slack_opt
+    - postproc_eopp_randomized
+    - postproc_eopp_slack
+    - postproc_eopp_slack_opt
+    - postproc_eodds_randomized
+    - postproc_eodds_slack
+    - postproc_eodds_slack_opt
+    - postproc_dp_reject_error
+    - postproc_dp_reject_error_opt
+    - postproc_eopp_reject_error
+    - postproc_eopp_reject_error_opt
+    - postproc_eodds_reject_error
+    - postproc_eodds_reject_error_opt
+    - postproc_dp_slack_reject_error
+    - postproc_dp_slack_reject_error_opt
+    - postproc_eopp_slack_reject_error
+    - postproc_eopp_slack_reject_error_opt
+    - postproc_eodds_slack_reject_error
+    - postproc_eodds_slack_reject_error_opt
+    - postproc_min_sensitivity
+    - postproc_min_sensitivity_reject_error
+    - postproc_min_specificity
+    - postproc_min_ppv
+    - postproc_min_npv
+    - fairlearn_dp
+    - fairlearn_eopp
+    - fairlearn_eodds
+    - aif360_dp
+    - aif360_eopp
+    - aif360_eodds
+    - aif360_calibrated_eodds
+    - aif360_eodds_lp
+    - cf_swap
+    - cf_avg
+    - cf_avg
+    - cf_avg
+    - cf_avg
+    - cf_avg
+    - cf_avg
+    - cf_avg
+    - cf_worstcase_min
+    - cf_sensitivity
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.00001
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.0001
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.0005
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.001
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.005
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.02
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.05
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.1
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.2
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            target_metric: auroc
+            epsilon: 0.0
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            target_metric: auroc
+            epsilon: 0.01
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            target_metric: auroc
+            epsilon: 0.02
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            target_metric: auroc
+            epsilon: 0.05
+    - deferral_delta
+    - deferral_error_risk
+    - deferral_uncertainty

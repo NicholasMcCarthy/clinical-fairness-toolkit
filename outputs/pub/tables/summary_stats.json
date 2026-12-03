@@ -1,0 +1,86 @@
+{
+  "adult": {
+    "min_dp_gap": 0.0101012836519002,
+    "median_dp_gap": 0.24684129741251964,
+    "min_eo_gap": 0.0599427454266163,
+    "median_eo_gap": 0.3687664399745473,
+    "best_auroc": 0.95220201885543
+  },
+  "compas": {
+    "min_dp_gap": 0.0057555794939785,
+    "median_dp_gap": 0.1715625469974695,
+    "min_eo_gap": 0.0353097085770353,
+    "median_eo_gap": 0.2392713700737477,
+    "best_auroc": 0.7788949090957044
+  },
+  "diabetes_uci": {
+    "min_dp_gap": 0.000289518594419,
+    "median_dp_gap": 0.0718244674582743,
+    "min_eo_gap": 0.0027525461051472,
+    "median_eo_gap": 0.1539409049901327,
+    "best_auroc": 0.6756939433181992
+  },
+  "fairlearn_bank_marketing": {
+    "min_dp_gap": 0.0026918742957305,
+    "median_dp_gap": 0.316242744446699,
+    "min_eo_gap": 0.064549518056859,
+    "median_eo_gap": 0.38401915947511733,
+    "best_auroc": 0.9654682464086032
+  },
+  "fairlearn_credit_card": {
+    "min_dp_gap": 0.0001529120420097,
+    "median_dp_gap": 0.03336093209213505,
+    "min_eo_gap": 0.0081247663824089,
+    "median_eo_gap": 0.05652786438485875,
+    "best_auroc": 0.7926761636740844
+  },
+  "folktables_acs_employment": {
+    "min_dp_gap": 0.0057215895707735,
+    "median_dp_gap": 0.10201368035287295,
+    "min_eo_gap": 0.0095331439224666,
+    "median_eo_gap": 0.13741528418558854,
+    "best_auroc": 0.9222682282336976
+  },
+  "folktables_acs_health_insurance": {
+    "min_dp_gap": 0.0,
+    "median_dp_gap": 0.0857913598853845,
+    "min_eo_gap": 0.0,
+    "median_eo_gap": 0.1730807853035488,
+    "best_auroc": 0.7052800943809094
+  },
+  "folktables_acs_income": {
+    "min_dp_gap": 0.0049377057537932,
+    "median_dp_gap": 0.19466284942556367,
+    "min_eo_gap": 0.0147276733884614,
+    "median_eo_gap": 0.22485674529050909,
+    "best_auroc": 0.9287618623833184
+  },
+  "german_credit": {
+    "min_dp_gap": 0.0,
+    "median_dp_gap": 0.050117731504155646,
+    "min_eo_gap": 0.0,
+    "median_eo_gap": 0.16439393939393937,
+    "best_auroc": 0.8267178830559111
+  },
+  "heart_failure_clinical": {
+    "min_dp_gap": NaN,
+    "median_dp_gap": NaN,
+    "min_eo_gap": NaN,
+    "median_eo_gap": NaN,
+    "best_auroc": 0.917275315424354
+  },
+  "support2": {
+    "min_dp_gap": 0.0007602556748544,
+    "median_dp_gap": 0.1224745346413879,
+    "min_eo_gap": 0.0140533045477333,
+    "median_eo_gap": 0.1029937495461309,
+    "best_auroc": 0.9161633817374508
+  },
+  "synthetic": {
+    "min_dp_gap": 0.0005013654207202,
+    "median_dp_gap": 0.10371414075999845,
+    "min_eo_gap": 0.0068090663184404,
+    "median_eo_gap": 0.0884068277693744,
+    "best_auroc": 0.8525518523365766
+  }
+}

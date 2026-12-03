@@ -1,0 +1,705 @@
+# Parameter sweep: exhaustive grid over all parameterized methods across all
+# available datasets. select_guardrail_defaults.py selects optimal params
+# *per dataset* independently, so the sweep must cover every dataset to produce
+# useful defaults for all of them — not just adult/synthetic.
+#
+# NOTE: guardrail_param_sweep.py (scripts/) is a faster alternative for the
+# postproc/deferral family: it reuses base artifacts in-memory across all param
+# variants for a given (dataset, model, seed), avoiding repeated model training.
+# Use that script for rapid iteration; use this config when you want the full
+# sweep recorded in outputs/runs/ alongside regular benchmark runs.
+#
+# Approximate run count: ~215 method entries x 12 datasets x 2 models x 3 seeds
+# ~ 15,480 runs. Use --skip-existing to resume interrupted runs.
+#
+# Usage:
+#   python -m cft.cli benchmark --config configs/benchmarks/param_sweep_complete.yaml
+#   python -m cft.cli benchmark --config configs/benchmarks/param_sweep_complete.yaml --skip-existing
+#
+# After completion, select optimal params per dataset:
+#   python scripts/select_guardrail_defaults.py --results outputs/results.csv \
+#       --out outputs/defaults
+#   # Then manually update configs/benchmarks/recommended.yaml from outputs/defaults/
+
+base:
+  seed: 42
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+  dataset:
+    raw_dir: data/raw
+    processed_dir: data/processed
+  features:
+    include_sensitive: true
+  model:
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    compute_delta_baseline: true
+    secondary_sensitive: []
+    intersectional: []
+    min_group_n: 30
+
+matrix:
+  datasets:
+    - name: adult
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [sex, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [sex, race]
+    - name: compas
+    - name: folktables_acs_income
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: folktables_acs_employment
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: folktables_acs_health_insurance
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: german_credit
+    - name: diabetes_uci
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [gender, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [gender, race]
+    - name: heart_failure_clinical
+      config:
+        dataset:
+          extra_attributes: [smoking]
+        features:
+          sensitive_combo: [sex, smoking]
+        metrics:
+          secondary_sensitive: [smoking]
+          intersectional:
+            - [sex, smoking]
+    - name: support2
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [sex, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [sex, race]
+    - name: fairlearn_bank_marketing
+    - name: fairlearn_credit_card
+    - name: synthetic
+
+  models:
+    - name: logreg
+    - name: hgb
+
+  seeds: [42, 1337, 9001]
+
+  methods:
+    # === Baselines (anchors for comparison) ===
+    - baseline
+    - reweight_group
+    - reweight_group_label
+
+    # -----------------------------------------------------------------------
+    # POSTPROC: DEMOGRAPHIC PARITY — slack grid
+    # -----------------------------------------------------------------------
+    - name: postproc_dp_slack
+      config: { method: { params: { slack: 0.02 } } }
+    - name: postproc_dp_slack
+      config: { method: { params: { slack: 0.05 } } }
+    - name: postproc_dp_slack
+      config: { method: { params: { slack: 0.10 } } }
+    - name: postproc_dp_slack
+      config: { method: { params: { slack: 0.15 } } }
+    - name: postproc_dp_slack
+      config: { method: { params: { slack: 0.25 } } }
+
+    - name: postproc_dp_slack_opt
+      config: { method: { params: { slack: 0.02, opt_metric: balanced_accuracy } } }
+    - name: postproc_dp_slack_opt
+      config: { method: { params: { slack: 0.05, opt_metric: balanced_accuracy } } }
+    - name: postproc_dp_slack_opt
+      config: { method: { params: { slack: 0.10, opt_metric: balanced_accuracy } } }
+    - name: postproc_dp_slack_opt
+      config: { method: { params: { slack: 0.25, opt_metric: balanced_accuracy } } }
+    - name: postproc_dp_slack_opt
+      config: { method: { params: { slack: 0.05, opt_metric: sensitivity } } }
+    - name: postproc_dp_slack_opt
+      config: { method: { params: { slack: 0.25, opt_metric: sensitivity } } }
+
+    # DP — coverage grid
+    - name: postproc_dp_reject_error
+      config: { method: { params: { coverage: 0.80 } } }
+    - name: postproc_dp_reject_error
+      config: { method: { params: { coverage: 0.85 } } }
+    - name: postproc_dp_reject_error
+      config: { method: { params: { coverage: 0.90 } } }
+    - name: postproc_dp_reject_error
+      config: { method: { params: { coverage: 0.93 } } }
+    - name: postproc_dp_reject_error
+      config: { method: { params: { coverage: 0.95 } } }
+    - name: postproc_dp_reject_error
+      config: { method: { params: { coverage: 0.97 } } }
+    - name: postproc_dp_reject_error
+      config: { method: { params: { coverage: 0.99 } } }
+
+    - name: postproc_dp_reject_error_opt
+      config: { method: { params: { coverage: 0.85, opt_metric: balanced_accuracy } } }
+    - name: postproc_dp_reject_error_opt
+      config: { method: { params: { coverage: 0.90, opt_metric: balanced_accuracy } } }
+    - name: postproc_dp_reject_error_opt
+      config: { method: { params: { coverage: 0.95, opt_metric: balanced_accuracy } } }
+    - name: postproc_dp_reject_error_opt
+      config: { method: { params: { coverage: 0.90, opt_metric: sensitivity } } }
+
+    # DP — slack + coverage grid
+    - name: postproc_dp_slack_reject_error
+      config: { method: { params: { slack: 0.05, coverage: 0.90 } } }
+    - name: postproc_dp_slack_reject_error
+      config: { method: { params: { slack: 0.10, coverage: 0.90 } } }
+    - name: postproc_dp_slack_reject_error
+      config: { method: { params: { slack: 0.05, coverage: 0.95 } } }
+    - name: postproc_dp_slack_reject_error
+      config: { method: { params: { slack: 0.10, coverage: 0.95 } } }
+
+    - name: postproc_dp_slack_reject_error_opt
+      config: { method: { params: { slack: 0.05, coverage: 0.90, opt_metric: balanced_accuracy } } }
+    - name: postproc_dp_slack_reject_error_opt
+      config: { method: { params: { slack: 0.10, coverage: 0.90, opt_metric: balanced_accuracy } } }
+    - name: postproc_dp_slack_reject_error_opt
+      config: { method: { params: { slack: 0.05, coverage: 0.95, opt_metric: sensitivity } } }
+    - name: postproc_dp_slack_reject_error_opt
+      config: { method: { params: { slack: 0.10, coverage: 0.95, opt_metric: sensitivity } } }
+
+    # DP — randomized target-rate grid
+    - postproc_dp_randomized
+    - name: postproc_dp_randomized
+      config: { method: { params: { target_rate: 0.10 } } }
+    - name: postproc_dp_randomized
+      config: { method: { params: { target_rate: 0.20 } } }
+    - name: postproc_dp_randomized
+      config: { method: { params: { target_rate: 0.343 } } }
+
+    # -----------------------------------------------------------------------
+    # POSTPROC: EQUAL OPPORTUNITY — slack grid
+    # -----------------------------------------------------------------------
+    - name: postproc_eopp_slack
+      config: { method: { params: { slack: 0.02 } } }
+    - name: postproc_eopp_slack
+      config: { method: { params: { slack: 0.05 } } }
+    - name: postproc_eopp_slack
+      config: { method: { params: { slack: 0.08 } } }
+    - name: postproc_eopp_slack
+      config: { method: { params: { slack: 0.10 } } }
+    - name: postproc_eopp_slack
+      config: { method: { params: { slack: 0.15 } } }
+    - name: postproc_eopp_slack
+      config: { method: { params: { slack: 0.25 } } }
+
+    - name: postproc_eopp_slack_opt
+      config: { method: { params: { slack: 0.02, opt_metric: sensitivity } } }
+    - name: postproc_eopp_slack_opt
+      config: { method: { params: { slack: 0.05, opt_metric: sensitivity } } }
+    - name: postproc_eopp_slack_opt
+      config: { method: { params: { slack: 0.10, opt_metric: sensitivity } } }
+    - name: postproc_eopp_slack_opt
+      config: { method: { params: { slack: 0.25, opt_metric: sensitivity } } }
+    - name: postproc_eopp_slack_opt
+      config: { method: { params: { slack: 0.05, opt_metric: balanced_accuracy } } }
+    - name: postproc_eopp_slack_opt
+      config: { method: { params: { slack: 0.25, opt_metric: balanced_accuracy } } }
+
+    # EqOpp — coverage grid
+    - name: postproc_eopp_reject_error
+      config: { method: { params: { coverage: 0.80 } } }
+    - name: postproc_eopp_reject_error
+      config: { method: { params: { coverage: 0.85 } } }
+    - name: postproc_eopp_reject_error
+      config: { method: { params: { coverage: 0.90 } } }
+    - name: postproc_eopp_reject_error
+      config: { method: { params: { coverage: 0.93 } } }
+    - name: postproc_eopp_reject_error
+      config: { method: { params: { coverage: 0.95 } } }
+    - name: postproc_eopp_reject_error
+      config: { method: { params: { coverage: 0.97 } } }
+    - name: postproc_eopp_reject_error
+      config: { method: { params: { coverage: 0.99 } } }
+
+    - name: postproc_eopp_reject_error_opt
+      config: { method: { params: { coverage: 0.85, opt_metric: sensitivity } } }
+    - name: postproc_eopp_reject_error_opt
+      config: { method: { params: { coverage: 0.90, opt_metric: sensitivity } } }
+    - name: postproc_eopp_reject_error_opt
+      config: { method: { params: { coverage: 0.95, opt_metric: sensitivity } } }
+    - name: postproc_eopp_reject_error_opt
+      config: { method: { params: { coverage: 0.90, opt_metric: balanced_accuracy } } }
+
+    # EqOpp — slack + coverage grid
+    - name: postproc_eopp_slack_reject_error
+      config: { method: { params: { slack: 0.05, coverage: 0.90 } } }
+    - name: postproc_eopp_slack_reject_error
+      config: { method: { params: { slack: 0.10, coverage: 0.90 } } }
+    - name: postproc_eopp_slack_reject_error
+      config: { method: { params: { slack: 0.05, coverage: 0.95 } } }
+    - name: postproc_eopp_slack_reject_error
+      config: { method: { params: { slack: 0.10, coverage: 0.95 } } }
+
+    - name: postproc_eopp_slack_reject_error_opt
+      config: { method: { params: { slack: 0.05, coverage: 0.90, opt_metric: sensitivity } } }
+    - name: postproc_eopp_slack_reject_error_opt
+      config: { method: { params: { slack: 0.10, coverage: 0.90, opt_metric: sensitivity } } }
+    - name: postproc_eopp_slack_reject_error_opt
+      config: { method: { params: { slack: 0.05, coverage: 0.95, opt_metric: sensitivity } } }
+    - name: postproc_eopp_slack_reject_error_opt
+      config: { method: { params: { slack: 0.10, coverage: 0.95, opt_metric: sensitivity } } }
+
+    # EqOpp — randomized
+    - name: postproc_eopp_randomized
+      config: { method: { params: { target_mode: max } } }
+    - name: postproc_eopp_randomized
+      config: { method: { params: { target_mode: mean } } }
+
+    # -----------------------------------------------------------------------
+    # POSTPROC: EQUALIZED ODDS — slack grid
+    # -----------------------------------------------------------------------
+    - name: postproc_eodds_slack
+      config: { method: { params: { slack: 0.02 } } }
+    - name: postproc_eodds_slack
+      config: { method: { params: { slack: 0.05 } } }
+    - name: postproc_eodds_slack
+      config: { method: { params: { slack: 0.10, fpr_slack: 0.10 } } }
+    - name: postproc_eodds_slack
+      config: { method: { params: { slack: 0.15, fpr_slack: 0.15 } } }
+    - name: postproc_eodds_slack
+      config: { method: { params: { slack: 0.25, fpr_slack: 0.25 } } }
+
+    - name: postproc_eodds_slack_opt
+      config: { method: { params: { slack: 0.05, opt_metric: balanced_accuracy } } }
+    - name: postproc_eodds_slack_opt
+      config: { method: { params: { slack: 0.10, fpr_slack: 0.10, opt_metric: balanced_accuracy } } }
+    - name: postproc_eodds_slack_opt
+      config: { method: { params: { slack: 0.25, fpr_slack: 0.25, opt_metric: balanced_accuracy } } }
+    - name: postproc_eodds_slack_opt
+      config: { method: { params: { slack: 0.25, fpr_slack: 0.25, opt_metric: sensitivity } } }
+
+    # EqOdds — coverage grid
+    - name: postproc_eodds_reject_error
+      config: { method: { params: { coverage: 0.80 } } }
+    - name: postproc_eodds_reject_error
+      config: { method: { params: { coverage: 0.85 } } }
+    - name: postproc_eodds_reject_error
+      config: { method: { params: { coverage: 0.90 } } }
+    - name: postproc_eodds_reject_error
+      config: { method: { params: { coverage: 0.93 } } }
+    - name: postproc_eodds_reject_error
+      config: { method: { params: { coverage: 0.95 } } }
+    - name: postproc_eodds_reject_error
+      config: { method: { params: { coverage: 0.97 } } }
+    - name: postproc_eodds_reject_error
+      config: { method: { params: { coverage: 0.99 } } }
+
+    - name: postproc_eodds_reject_error_opt
+      config: { method: { params: { coverage: 0.85, opt_metric: balanced_accuracy } } }
+    - name: postproc_eodds_reject_error_opt
+      config: { method: { params: { coverage: 0.90, opt_metric: balanced_accuracy } } }
+    - name: postproc_eodds_reject_error_opt
+      config: { method: { params: { coverage: 0.95, opt_metric: balanced_accuracy } } }
+    - name: postproc_eodds_reject_error_opt
+      config: { method: { params: { coverage: 0.90, fpr_slack: 0.0, opt_metric: sensitivity } } }
+
+    # EqOdds — slack + coverage grid
+    - name: postproc_eodds_slack_reject_error
+      config: { method: { params: { slack: 0.05, coverage: 0.90 } } }
+    - name: postproc_eodds_slack_reject_error
+      config: { method: { params: { slack: 0.10, fpr_slack: 0.10, coverage: 0.90 } } }
+    - name: postproc_eodds_slack_reject_error
+      config: { method: { params: { slack: 0.05, coverage: 0.95 } } }
+    - name: postproc_eodds_slack_reject_error
+      config: { method: { params: { slack: 0.10, fpr_slack: 0.10, coverage: 0.95 } } }
+
+    - name: postproc_eodds_slack_reject_error_opt
+      config: { method: { params: { slack: 0.05, coverage: 0.90, opt_metric: balanced_accuracy } } }
+    - name: postproc_eodds_slack_reject_error_opt
+      config: { method: { params: { slack: 0.10, fpr_slack: 0.10, coverage: 0.90, opt_metric: balanced_accuracy } } }
+    - name: postproc_eodds_slack_reject_error_opt
+      config: { method: { params: { slack: 0.10, fpr_slack: 0.10, coverage: 0.95, opt_metric: sensitivity } } }
+
+    # EqOdds — randomized
+    - name: postproc_eodds_randomized
+      config: { method: { params: { mode: mean } } }
+    - name: postproc_eodds_randomized
+      config: { method: { params: { mode: max } } }
+
+    # -----------------------------------------------------------------------
+    # CLINICAL FLOOR CONSTRAINTS
+    # -----------------------------------------------------------------------
+    - name: postproc_min_sensitivity
+      config: { method: { params: { min_tpr: 0.80 } } }
+    - name: postproc_min_sensitivity
+      config: { method: { params: { min_tpr: 0.85 } } }
+    - name: postproc_min_sensitivity
+      config: { method: { params: { min_tpr: 0.90 } } }
+    - name: postproc_min_sensitivity
+      config: { method: { params: { min_tpr: 0.95 } } }
+
+    - name: postproc_min_sensitivity_reject_error
+      config: { method: { params: { min_tpr: 0.85, coverage: 0.90 } } }
+    - name: postproc_min_sensitivity_reject_error
+      config: { method: { params: { min_tpr: 0.90, coverage: 0.90 } } }
+    - name: postproc_min_sensitivity_reject_error
+      config: { method: { params: { min_tpr: 0.90, coverage: 0.95 } } }
+    - name: postproc_min_sensitivity_reject_error
+      config: { method: { params: { min_tpr: 0.95, coverage: 0.90 } } }
+
+    - name: postproc_min_specificity
+      config: { method: { params: { min_tnr: 0.70 } } }
+    - name: postproc_min_specificity
+      config: { method: { params: { min_tnr: 0.80 } } }
+    - name: postproc_min_specificity
+      config: { method: { params: { min_tnr: 0.90 } } }
+
+    - name: postproc_min_ppv
+      config: { method: { params: { min_ppv: 0.30 } } }
+    - name: postproc_min_ppv
+      config: { method: { params: { min_ppv: 0.50 } } }
+    - name: postproc_min_ppv
+      config: { method: { params: { min_ppv: 0.70 } } }
+
+    - name: postproc_min_npv
+      config: { method: { params: { min_npv: 0.70 } } }
+    - name: postproc_min_npv
+      config: { method: { params: { min_npv: 0.80 } } }
+    - name: postproc_min_npv
+      config: { method: { params: { min_npv: 0.90 } } }
+
+    # -----------------------------------------------------------------------
+    # COST-SENSITIVE + DELTA-AWARE
+    # -----------------------------------------------------------------------
+    - name: postproc_cost_sensitive
+      config: { method: { params: { fn_cost: 2, fp_cost: 1 } } }
+    - name: postproc_cost_sensitive
+      config: { method: { params: { fn_cost: 5, fp_cost: 1 } } }
+    - name: postproc_cost_sensitive
+      config: { method: { params: { fn_cost: 10, fp_cost: 1 } } }
+
+    - name: thresh_delta_aware
+      config: { method: { params: { alpha: 0.05, mode: linear } } }
+    - name: thresh_delta_aware
+      config: { method: { params: { alpha: 0.10, mode: linear } } }
+    - name: thresh_delta_aware
+      config: { method: { params: { alpha: 0.15, mode: linear } } }
+    - name: thresh_delta_aware
+      config: { method: { params: { alpha: 0.20, mode: linear } } }
+
+    # -----------------------------------------------------------------------
+    # SCORE REPAIR
+    # -----------------------------------------------------------------------
+    - postproc_recalibrate_group
+
+    - name: postproc_ot_repair
+      config: { method: { params: { repair_amount: 0.25, weights: empirical } } }
+    - name: postproc_ot_repair
+      config: { method: { params: { repair_amount: 0.50, weights: empirical } } }
+    - name: postproc_ot_repair
+      config: { method: { params: { repair_amount: 0.75, weights: empirical } } }
+    - name: postproc_ot_repair
+      config: { method: { params: { repair_amount: 1.00, weights: empirical } } }
+    - name: postproc_ot_repair
+      config: { method: { params: { repair_amount: 0.50, weights: empirical, recalibrate: group } } }
+    - name: postproc_ot_repair
+      config: { method: { params: { repair_amount: 1.00, weights: empirical, recalibrate: group } } }
+
+    - name: postproc_score_projection
+      config: { method: { params: { criterion: dp, tol: 0.0 } } }
+    - name: postproc_score_projection
+      config: { method: { params: { criterion: dp, tol: 0.02 } } }
+    - name: postproc_score_projection
+      config: { method: { params: { criterion: eopp, tol: 0.0 } } }
+    - name: postproc_score_projection
+      config: { method: { params: { criterion: eopp, tol: 0.02 } } }
+
+    - name: postproc_fst
+      config: { method: { params: { criterion: eopp, epsilon: 0.02 } } }
+    - name: postproc_fst
+      config: { method: { params: { criterion: eopp, epsilon: 0.05 } } }
+    - name: postproc_fst
+      config: { method: { params: { criterion: eopp, epsilon: 0.10 } } }
+
+    - name: postproc_fairprojection
+      config: { method: { params: { criterion: eopp, epsilon: 0.02 } } }
+    - name: postproc_fairprojection
+      config: { method: { params: { criterion: eopp, epsilon: 0.05 } } }
+    - name: postproc_fairprojection
+      config: { method: { params: { criterion: eopp, epsilon: 0.10 } } }
+
+    # -----------------------------------------------------------------------
+    # MULTI-GROUP POST-PROCESSING
+    # -----------------------------------------------------------------------
+    - name: postproc_multicalib
+      config: { method: { params: { bins: 5,  alpha: 0.02, min_cell_n: 30 } } }
+    - name: postproc_multicalib
+      config: { method: { params: { bins: 10, alpha: 0.02, min_cell_n: 50 } } }
+    - name: postproc_multicalib
+      config: { method: { params: { bins: 10, alpha: 0.05, min_cell_n: 50 } } }
+    - name: postproc_multicalib
+      config: { method: { params: { bins: 20, alpha: 0.02, min_cell_n: 50 } } }
+
+    - name: postproc_multiaccuracy
+      config: { method: { params: { auditor: tree, features: x_plus_a } } }
+    - name: postproc_multiaccuracy
+      config: { method: { params: { auditor: tree, features: x } } }
+
+    # -----------------------------------------------------------------------
+    # COUNTERFACTUAL: cf_avg weight x logit grid
+    # -----------------------------------------------------------------------
+    - name: cf_avg
+      config: { method: { params: { weights: uniform } } }
+    - name: cf_avg
+      config: { method: { params: { weights: empirical } } }
+    - name: cf_avg
+      config: { method: { params: { weights: conditional, temperature: 0.5 } } }
+    - name: cf_avg
+      config: { method: { params: { weights: conditional, temperature: 1.0 } } }
+    - name: cf_avg
+      config: { method: { params: { weights: conditional, temperature: 2.0 } } }
+    - name: cf_avg
+      config: { method: { params: { weights: uniform, use_logits: true } } }
+    - name: cf_avg
+      config: { method: { params: { weights: empirical, use_logits: true } } }
+    - name: cf_avg
+      config: { method: { params: { weights: conditional, use_logits: true, temperature: 0.5 } } }
+    - name: cf_avg
+      config: { method: { params: { weights: conditional, use_logits: true, temperature: 1.0 } } }
+    - name: cf_avg
+      config: { method: { params: { weights: conditional, use_logits: true, temperature: 2.0 } } }
+    - name: cf_avg
+      config: { method: { params: { weights: learned, epsilon: 0.01 } } }
+    - name: cf_avg
+      config: { method: { params: { weights: learned, epsilon: 0.02 } } }
+    - name: cf_avg
+      config: { method: { params: { weights: learned, epsilon: 0.05 } } }
+
+    - name: cf_swap
+      config: { method: { params: { reference: majority } } }
+
+    # cf_dro_kl: tau grid
+    - name: cf_dro_kl
+      config: { method: { params: { tau: 0.001, weight_source: empirical } } }
+    - name: cf_dro_kl
+      config: { method: { params: { tau: 0.005, weight_source: empirical } } }
+    - name: cf_dro_kl
+      config: { method: { params: { tau: 0.02,  weight_source: empirical } } }
+    - name: cf_dro_kl
+      config: { method: { params: { tau: 0.05,  weight_source: empirical } } }
+    - name: cf_dro_kl
+      config: { method: { params: { tau: 0.10,  weight_source: empirical } } }
+    - name: cf_dro_kl
+      config: { method: { params: { tau: 0.20,  weight_source: empirical } } }
+
+    # cf_dro_kl_constrained: epsilon grid x target_metric
+    - name: cf_dro_kl_constrained
+      config: { method: { params: { epsilon: 0.01 } } }
+    - name: cf_dro_kl_constrained
+      config: { method: { params: { epsilon: 0.02 } } }
+    - name: cf_dro_kl_constrained
+      config: { method: { params: { epsilon: 0.05 } } }
+    - name: cf_dro_kl_constrained
+      config: { method: { params: { epsilon: 0.10 } } }
+    - name: cf_dro_kl_constrained
+      config: { method: { params: { epsilon: 0.01, target_metric: auroc } } }
+    - name: cf_dro_kl_constrained
+      config: { method: { params: { epsilon: 0.02, target_metric: auroc } } }
+    - name: cf_dro_kl_constrained
+      config: { method: { params: { epsilon: 0.05, target_metric: auroc } } }
+
+    - cf_worstcase_min
+    - cf_sensitivity
+
+    # cf_transport
+    - name: cf_transport
+      config: { method: { params: { aggregate: avg, weights: empirical } } }
+    - name: cf_transport
+      config: { method: { params: { aggregate: sensitivity } } }
+
+    # -----------------------------------------------------------------------
+    # DEFERRAL: coverage grid x mode/signal
+    # -----------------------------------------------------------------------
+    - name: deferral_delta
+      config: { method: { params: { mode: default, coverage: 0.80 } } }
+    - name: deferral_delta
+      config: { method: { params: { mode: default, coverage: 0.85 } } }
+    - name: deferral_delta
+      config: { method: { params: { mode: default, coverage: 0.90 } } }
+    - name: deferral_delta
+      config: { method: { params: { mode: default, coverage: 0.93 } } }
+    - name: deferral_delta
+      config: { method: { params: { mode: default, coverage: 0.95 } } }
+    - name: deferral_delta
+      config: { method: { params: { mode: default, coverage: 0.97 } } }
+    - name: deferral_delta
+      config: { method: { params: { mode: default, coverage: 0.99 } } }
+    - name: deferral_delta
+      config: { method: { params: { mode: cascade, coverage: 0.85 } } }
+    - name: deferral_delta
+      config: { method: { params: { mode: cascade, coverage: 0.90 } } }
+    - name: deferral_delta
+      config: { method: { params: { mode: cascade, coverage: 0.95 } } }
+    - name: deferral_delta
+      config: { method: { params: { signal: transport, coverage: 0.85 } } }
+    - name: deferral_delta
+      config: { method: { params: { signal: transport, coverage: 0.90 } } }
+    - name: deferral_delta
+      config: { method: { params: { signal: transport, coverage: 0.95 } } }
+    - name: deferral_delta
+      config: { method: { params: { signal: flip, coverage: 0.80 } } }
+    - name: deferral_delta
+      config: { method: { params: { signal: flip, coverage: 0.90 } } }
+    - name: deferral_delta
+      config: { method: { params: { signal: flip, coverage: 0.95 } } }
+
+    - name: deferral_error_risk
+      config: { method: { params: { risk_mode: balanced, coverage: 0.80 } } }
+    - name: deferral_error_risk
+      config: { method: { params: { risk_mode: balanced, coverage: 0.85 } } }
+    - name: deferral_error_risk
+      config: { method: { params: { risk_mode: balanced, coverage: 0.90 } } }
+    - name: deferral_error_risk
+      config: { method: { params: { risk_mode: balanced, coverage: 0.95 } } }
+    - name: deferral_error_risk
+      config: { method: { params: { risk_mode: fp, coverage: 0.85 } } }
+    - name: deferral_error_risk
+      config: { method: { params: { risk_mode: fp, coverage: 0.90 } } }
+    - name: deferral_error_risk
+      config: { method: { params: { risk_mode: fp, coverage: 0.95 } } }
+
+    - name: deferral_uncertainty
+      config: { method: { params: { signal: margin, coverage: 0.80 } } }
+    - name: deferral_uncertainty
+      config: { method: { params: { signal: margin, coverage: 0.85 } } }
+    - name: deferral_uncertainty
+      config: { method: { params: { signal: margin, coverage: 0.90 } } }
+    - name: deferral_uncertainty
+      config: { method: { params: { signal: margin, coverage: 0.95 } } }
+    - name: deferral_uncertainty
+      config: { method: { params: { signal: entropy, coverage: 0.85 } } }
+    - name: deferral_uncertainty
+      config: { method: { params: { signal: entropy, coverage: 0.90 } } }
+    - name: deferral_uncertainty
+      config: { method: { params: { signal: entropy, coverage: 0.95 } } }
+
+    # null control
+    - name: deferral_random
+      config: { method: { params: { coverage: 0.80 } } }
+    - name: deferral_random
+      config: { method: { params: { coverage: 0.85 } } }
+    - name: deferral_random
+      config: { method: { params: { coverage: 0.90 } } }
+    - name: deferral_random
+      config: { method: { params: { coverage: 0.95 } } }
+
+    # -----------------------------------------------------------------------
+    # FAIRLEARN: objective x tol grid
+    # -----------------------------------------------------------------------
+    - name: fairlearn_dp
+      config: { method: { params: { objective: balanced_accuracy, tol: 0.02 } } }
+    - name: fairlearn_dp
+      config: { method: { params: { objective: balanced_accuracy, tol: 0.05 } } }
+    - name: fairlearn_dp
+      config: { method: { params: { objective: balanced_accuracy, tol: 0.10 } } }
+    - name: fairlearn_dp
+      config: { method: { params: { objective: sensitivity, tol: 0.02 } } }
+    - name: fairlearn_dp
+      config: { method: { params: { objective: sensitivity, tol: 0.05 } } }
+    - name: fairlearn_dp
+      config: { method: { params: { objective: accuracy, tol: 0.05 } } }
+
+    - name: fairlearn_eopp
+      config: { method: { params: { objective: balanced_accuracy, tol: 0.02 } } }
+    - name: fairlearn_eopp
+      config: { method: { params: { objective: balanced_accuracy, tol: 0.05 } } }
+    - name: fairlearn_eopp
+      config: { method: { params: { objective: sensitivity, tol: 0.02 } } }
+    - name: fairlearn_eopp
+      config: { method: { params: { objective: sensitivity, tol: 0.05 } } }
+    - name: fairlearn_eopp
+      config: { method: { params: { objective: accuracy, tol: 0.05 } } }
+
+    - name: fairlearn_eodds
+      config: { method: { params: { objective: balanced_accuracy } } }
+    - name: fairlearn_eodds
+      config: { method: { params: { objective: sensitivity } } }
+    - name: fairlearn_eodds
+      config: { method: { params: { objective: accuracy } } }
+
+    # -----------------------------------------------------------------------
+    # AIF360: tol grid + cost_constraint variants
+    # -----------------------------------------------------------------------
+    - name: aif360_dp
+      config: { method: { params: { tol: 0.02 } } }
+    - name: aif360_dp
+      config: { method: { params: { tol: 0.05 } } }
+    - name: aif360_dp
+      config: { method: { params: { tol: 0.10 } } }
+
+    - name: aif360_eopp
+      config: { method: { params: { tol: 0.02 } } }
+    - name: aif360_eopp
+      config: { method: { params: { tol: 0.05 } } }
+    - name: aif360_eopp
+      config: { method: { params: { tol: 0.10 } } }
+
+    - name: aif360_eodds
+      config: { method: { params: { tol: 0.02 } } }
+    - name: aif360_eodds
+      config: { method: { params: { tol: 0.05 } } }
+    - name: aif360_eodds
+      config: { method: { params: { tol: 0.10 } } }
+
+    - aif360_eodds_lp
+
+    - name: aif360_calibrated_eodds
+      config: { method: { params: { cost_constraint: weighted } } }
+    - name: aif360_calibrated_eodds
+      config: { method: { params: { cost_constraint: fnr } } }
+    - name: aif360_calibrated_eodds
+      config: { method: { params: { cost_constraint: fpr } } }
+
+    - name: aif360_reject_option
+      config: { method: { params: { tol: 0.02 } } }
+    - name: aif360_reject_option
+      config: { method: { params: { tol: 0.05 } } }
+    - name: aif360_reject_option
+      config: { method: { params: { tol: 0.10 } } }

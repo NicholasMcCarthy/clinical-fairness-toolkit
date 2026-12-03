@@ -1,0 +1,19 @@
+seed: 42
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+dataset:
+  name: fairlearn_bank_marketing
+  raw_dir: data/raw
+  processed_dir: data/processed
+features:
+  include_sensitive: true
+model:
+  name: logreg
+  params: {}
+  calibration: none
+threshold:
+  strategy: youden
+  value: 0.5
+metrics:
+  compute_delta_baseline: true

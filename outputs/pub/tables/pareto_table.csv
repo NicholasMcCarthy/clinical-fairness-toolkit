@@ -1,0 +1,91 @@
+dataset,model,method,params,dp_gap,auroc
+adult,hgb,deferral_error_risk,"coverage=0.85, coverage_effective=0.854, score_threshold=0.48",0.2783214904605293,0.95220201885543
+adult,hgb,deferral_uncertainty,coverage=0.867,0.36297211930538,0.9472012403432004
+adult,hgb,aif360_calibrated_eodds,threshold=0.247,0.443377285799555,0.9278441903697924
+adult,hgb,postproc_min_npv,min_npv=0.8,0.4656096497864015,0.9277638865563604
+adult,hgb,postproc_eopp_randomized,,0.4915660631091249,0.9277638865563604
+adult,logreg,deferral_error_risk,"coverage=0.85, coverage_effective=0.854, score_threshold=0.48",0.2911247811248674,0.9385988386094284
+adult,logreg,postproc_min_sensitivity_reject_error,"coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9",0.3524918632384837,0.92996895989448
+adult,logreg,deferral_uncertainty,coverage=0.867,0.4098234547661236,0.9260111874879386
+adult,logreg,postproc_min_npv,min_npv=0.8,0.4444022813281436,0.906445715078484
+adult,logreg,postproc_eopp_randomized,,0.4916388220876479,0.9064457150784844
+compas,hgb,deferral_delta,"deploy_requires_A=1, coverage=0.875, delta_threshold=0.302",0.2991927950571603,0.7533490972464355
+compas,hgb,deferral_uncertainty,coverage=0.867,0.3460409178551567,0.7182032646609222
+compas,hgb,postproc_min_npv,min_npv=0.8,0.5349955771782398,0.7070737812911728
+compas,logreg,deferral_delta,"deploy_requires_A=1, coverage=0.875, delta_threshold=0.217",0.5247403061694204,0.7788949090957044
+compas,logreg,deferral_error_risk,"coverage=0.85, coverage_effective=0.854, score_threshold=0.48",0.559756223530627,0.7547822922983626
+diabetes_uci,hgb,deferral_uncertainty,coverage=0.867,0.1240180643646654,0.6756939433181992
+diabetes_uci,hgb,postproc_min_sensitivity,min_tpr=0.6,0.1530315652238912,0.66253952010089
+diabetes_uci,hgb,fairlearn_eopp,tol=0,0.1530944266647322,0.66253952010089
+diabetes_uci,hgb,fairlearn_dp,tol=0.1,0.1655386395980268,0.66253952010089
+diabetes_uci,hgb,postproc_min_ppv,min_ppv=0.8,0.1844146892899131,0.66253952010089
+diabetes_uci,hgb,postproc_min_npv,min_npv=0.8,0.2594211977871066,0.66253952010089
+diabetes_uci,hgb,postproc_min_sensitivity_reject_error,"coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9",0.3999818588263931,0.609630318068182
+diabetes_uci,logreg,deferral_uncertainty,coverage=0.867,0.2145156261094438,0.6412869260638676
+diabetes_uci,logreg,postproc_min_ppv,min_ppv=0.8,0.2471836457776478,0.6301442885091854
+diabetes_uci,logreg,thresh_delta_aware,"alpha=0.15, center_q=0.5, delta_center=0.0109, delta_scale=0.0695, q_high=0.9, q_low=0.1, thr_max=0.99, thr_min=0.01",0.5006708021642408,0.6301442885091854
+fairlearn_bank_marketing,hgb,deferral_error_risk,"coverage=0.85, coverage_effective=0.854, score_threshold=0.48",0.6170592515554082,0.9654682464086032
+fairlearn_bank_marketing,hgb,deferral_uncertainty,coverage=0.867,0.6396774818599279,0.9465868823532344
+fairlearn_bank_marketing,logreg,postproc_eodds_slack_reject_error_opt,"coverage=0.9, coverage_effective=0.905, score_threshold=0.591, slack=0.1, feasible_all=1, feasible_groups=2, total_groups=2, max_violation=0.0534, fpr_slack=0.1",0.3713959988231832,0.9454566402887212
+fairlearn_bank_marketing,logreg,postproc_min_sensitivity_reject_error,"coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9",0.4428876140041188,0.9454566402887212
+fairlearn_bank_marketing,logreg,postproc_eodds_reject_error,"coverage=0.9, coverage_effective=0.9, score_threshold=0.578",0.4550495106838844,0.945280240895706
+fairlearn_bank_marketing,logreg,postproc_eodds_reject_error_opt,"coverage=0.9, coverage_effective=0.9, score_threshold=0.578, slack=0, feasible_all=0, feasible_groups=0, total_groups=2, max_violation=0.0281, fpr_slack=0",0.4550495106838844,0.945280240895706
+fairlearn_bank_marketing,logreg,deferral_error_risk,"coverage=0.85, coverage_effective=0.854, score_threshold=0.48",0.7845472276400112,0.9426348172276512
+fairlearn_credit_card,hgb,deferral_uncertainty,coverage=0.867,0.0674965588126793,0.7926761636740844
+fairlearn_credit_card,hgb,postproc_multiaccuracy,"deploy_requires_A=0.5, decision_threshold=0.247, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20",0.0732467329036878,0.7745108609160054
+fairlearn_credit_card,hgb,aif360_calibrated_eodds,threshold=0.247,0.1355024465926721,0.7734246539926345
+fairlearn_credit_card,hgb,cf_transport,"deploy_requires_A=1, delta_ot_test=0.152, delta_ot_val=0.145, n_transported_features=22",0.1799327187015157,0.7568299139042693
+fairlearn_credit_card,logreg,postproc_multiaccuracy,"deploy_requires_A=0.5, decision_threshold=0.246, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20",0.0839319280343716,0.7593488326138528
+fairlearn_credit_card,logreg,deferral_uncertainty,coverage=0.867,0.0911666683321422,0.7272559778145513
+fairlearn_credit_card,logreg,aif360_eopp,"tol=0.1, high_class_thresh=0.99, low_class_thresh=0.01, num_class_thresh=100, num_roc_margin=50",0.1092575187969924,0.717511266905991
+fairlearn_credit_card,logreg,aif360_dp,"tol=0.1, high_class_thresh=0.99, low_class_thresh=0.01, num_class_thresh=100, num_roc_margin=50",0.1092575187969924,0.717511266905991
+fairlearn_credit_card,logreg,aif360_eodds,"tol=0.1, high_class_thresh=0.99, low_class_thresh=0.01, num_class_thresh=100, num_roc_margin=50",0.1092575187969924,0.717511266905991
+fairlearn_credit_card,logreg,aif360_calibrated_eodds,threshold=0.247,0.2109496210765007,0.717511266905991
+folktables_acs_employment,hgb,deferral_delta,"deploy_requires_A=1, coverage=0.875, delta_threshold=0.247",0.1304015192966344,0.9222682282336976
+folktables_acs_employment,hgb,postproc_min_npv,min_npv=0.8,0.1319785770784345,0.901170677228678
+folktables_acs_employment,hgb,postproc_min_ppv,min_ppv=0.8,0.1774782551596573,0.901170677228678
+folktables_acs_employment,hgb,postproc_min_specificity,min_tnr=0.95,0.1774782551596573,0.901170677228678
+folktables_acs_employment,logreg,postproc_multiaccuracy,"deploy_requires_A=0.5, decision_threshold=0.45, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20",0.1194434302775588,0.8779865878021554
+folktables_acs_employment,logreg,deferral_uncertainty,coverage=0.867,0.1877128980033535,0.8622602621010043
+folktables_acs_employment,logreg,postproc_recalibrate_group,"deploy_requires_A=1, decision_threshold=0.48, rethreshold=1, min_group_n=200",0.2081789852815724,0.8446847873790658
+folktables_acs_employment,logreg,cf_transport,"deploy_requires_A=1, delta_ot_test=0.294, delta_ot_val=0.293, n_transported_features=15",0.2773836411011943,0.8364620520998155
+folktables_acs_health_insurance,hgb,deferral_uncertainty,coverage=0.867,0.3147387382524599,0.7052800943809094
+folktables_acs_health_insurance,logreg,postproc_multiaccuracy,"deploy_requires_A=0.5, decision_threshold=0.141, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20",0.334523778759654,0.6562905896957055
+folktables_acs_health_insurance,logreg,deferral_uncertainty,coverage=0.867,0.3735525481488441,0.6498844371732834
+folktables_acs_health_insurance,logreg,postproc_recalibrate_group,"deploy_requires_A=1, decision_threshold=0.143, rethreshold=1, min_group_n=200",0.464354859223606,0.6402515856718766
+folktables_acs_health_insurance,logreg,thresh_delta_aware,"alpha=0.15, center_q=0.5, delta_center=0.0109, delta_scale=0.0695, q_high=0.9, q_low=0.1, thr_max=0.99, thr_min=0.01",0.6461422526044502,0.6389183408453384
+folktables_acs_income,hgb,deferral_delta,"deploy_requires_A=1, coverage=0.875, delta_threshold=0.233",0.2821306897489753,0.9287618623833184
+folktables_acs_income,hgb,deferral_uncertainty,coverage=0.867,0.3493287318964015,0.9268254025570632
+folktables_acs_income,logreg,deferral_uncertainty,coverage=0.867,0.3872147832526592,0.8816858214686617
+german_credit,hgb,deferral_error_risk,"coverage=0.85, coverage_effective=0.854, score_threshold=0.48",0.1291666666666666,0.8267178830559111
+german_credit,hgb,postproc_multiaccuracy,"deploy_requires_A=0.5, decision_threshold=0.729, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20",0.1449033182143709,0.7994281045751633
+german_credit,hgb,postproc_min_sensitivity,min_tpr=0.6,0.1616137502984005,0.7837009803921569
+german_credit,hgb,postproc_min_specificity,min_tnr=0.95,0.2210551444258773,0.7837009803921569
+german_credit,hgb,postproc_min_ppv,min_ppv=0.8,0.2210551444258773,0.7837009803921569
+german_credit,logreg,deferral_delta,"deploy_requires_A=1, coverage=0.875, delta_threshold=0.229",0.1691302541599014,0.8164467327199659
+german_credit,logreg,deferral_error_risk,"coverage=0.85, coverage_effective=0.854, score_threshold=0.48",0.2676892627412173,0.7774261603375527
+german_credit,logreg,postproc_min_ppv,min_ppv=0.8,0.356409644306517,0.7661356209150328
+german_credit,logreg,postproc_min_specificity,min_tnr=0.95,0.356409644306517,0.7661356209150328
+support2,hgb,deferral_uncertainty,coverage=0.867,0.1217370656534272,0.906812407829872
+support2,hgb,postproc_dp_reject_error_opt,"coverage=0.9, coverage_effective=0.9, score_threshold=0.578, slack=0, feasible_all=0, feasible_groups=0, total_groups=2, max_violation=0.0087",0.1740000941087897,0.8976629211159337
+support2,hgb,postproc_dp_reject_error,"coverage=0.9, coverage_effective=0.9, score_threshold=0.578, slack=0",0.1740000941087897,0.8976629211159337
+support2,hgb,postproc_eodds_reject_error_opt,"coverage=0.9, coverage_effective=0.9, score_threshold=0.578, slack=0, feasible_all=0, feasible_groups=0, total_groups=2, max_violation=0.0281, fpr_slack=0",0.1782095018508061,0.8976629211159337
+support2,hgb,postproc_eodds_reject_error,"coverage=0.9, coverage_effective=0.9, score_threshold=0.578",0.1782095018508062,0.8976629211159337
+support2,hgb,postproc_dp_slack_reject_error_opt,"coverage=0.9, coverage_effective=0.9, score_threshold=0.575, slack=0.1, feasible_all=1, feasible_groups=2, total_groups=2",0.1863566116923053,0.8976566545767358
+support2,hgb,postproc_dp_slack_reject_error,"coverage=0.9, coverage_effective=0.9, score_threshold=0.575, slack=0.1",0.2133817216369783,0.8976566545767358
+support2,hgb,postproc_min_sensitivity_reject_error,"coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9",0.3063805042145232,0.8972442595969993
+support2,logreg,deferral_error_risk,"coverage=0.85, coverage_effective=0.854, score_threshold=0.48",0.1364491977866969,0.9161633817374508
+support2,logreg,postproc_min_sensitivity_reject_error,"coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9",0.1699213783416986,0.9108797597008106
+support2,logreg,postproc_eopp_slack_reject_error,"coverage=0.99, coverage_effective=0.992, score_threshold=0.808, slack=0.05",0.1715869327501367,0.8924503902937361
+support2,logreg,postproc_eopp,"tol=0.25, slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2, max_violation=0.0178",0.1993693149183429,0.8917225694792098
+support2,logreg,postproc_dp,"tol=0.25, slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2",0.1993693149183429,0.89172256947921
+support2,logreg,postproc_eodds,"tol=0.25, slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2, max_violation=0.0178, fpr_slack=0.25",0.1993693149183429,0.8917225694792098
+support2,logreg,postproc_eodds_slack_opt,"slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2, max_violation=0.0178, fpr_slack=0.25",0.204694215344758,0.8917225694792098
+support2,logreg,postproc_eopp_randomized,,0.2254894884698703,0.8917225694792098
+support2,logreg,postproc_dp_slack_opt,"slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2",0.2499467408087003,0.8917225694792098
+support2,logreg,postproc_min_npv,min_npv=0.8,0.262210171965852,0.8917225694792098
+synthetic,hgb,deferral_delta,"deploy_requires_A=1, coverage=0.875, delta_threshold=0.277",0.1683404185877927,0.7758790469638424
+synthetic,hgb,deferral_uncertainty,coverage=0.867,0.3078669022262559,0.7704889662202734
+synthetic,hgb,postproc_recalibrate_group,"deploy_requires_A=1, decision_threshold=0.521, rethreshold=1, min_group_n=200",0.4091781874039937,0.7513802422179964
+synthetic,logreg,deferral_delta,"deploy_requires_A=1, coverage=0.875, delta_threshold=0.158",0.239179591641529,0.8525518523365766
+synthetic,logreg,deferral_uncertainty,coverage=0.867,0.3692362923061397,0.8127668647888785

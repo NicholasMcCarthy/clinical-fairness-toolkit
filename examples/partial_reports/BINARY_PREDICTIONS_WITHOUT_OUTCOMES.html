@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clinical Fairness Report — BINARY PREDICTIONS WITHOUT OUTCOMES</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1e293b; --muted:#64748b;
+    --line:#e5e8ec; --line2:#eef1f4; --brand:#2563eb; --brand-d:#1d4ed8;
+    --good:#16a34a; --warn:#ea580c; --bad:#dc2626; --info:#0891b2;
+    --radius:10px; --user-input:#2463a6;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    margin:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5;
+  }
+  body.font-consolas,body.font-hybrid{
+    font-family:Consolas,'Cascadia Mono','Liberation Mono',monospace;
+    line-height:1.6;
+  }
+  h1,h2,h3,.lbl{
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  .user-input,.user-input code,code.user-input{
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:#2463a6;
+  }
+  .subgroup-comparison{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);gap:16px;align-items:start;margin-top:12px;}
+  .subgroup-comparison.no-plot{grid-template-columns:minmax(0,1fr);}
+  .gap-table{font-size:11.5px;}
+  .gap-table th:first-child{width:75%;}
+  .subgroup-plot{min-width:0;}
+  .subgroup-plot img{width:100%;max-width:520px;}
+  @media(max-width:760px){.subgroup-comparison{grid-template-columns:1fr;}.subgroup-plot{max-width:520px;margin:auto;}}
+  .kv dd{min-width:0;overflow-wrap:anywhere;}
+  .wrap{max-width:1040px;margin:0 auto;padding:22px 20px 60px;}
+  header.top{margin-bottom:14px;}
+  h1{font-size:22px;margin:0 0 2px;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:12px;}
+  h2{font-size:15px;margin:26px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--line);
+     letter-spacing:-.01em;display:flex;align-items:center;gap:8px;}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;
+     width:20px;height:20px;background:var(--brand);color:#fff;border-radius:6px;
+     font-size:11px;font-weight:700;}
+  h3{font-size:13px;margin:14px 0 6px;color:var(--ink);}
+  .disc{background:#fffbeb;border:1px solid #fde68a;border-radius:var(--radius);
+     padding:9px 13px;font-size:11.5px;color:#78350f;margin:12px 0 18px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+     padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .lbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;
+     letter-spacing:.6px;margin-bottom:8px;}
+  /* KPI grid */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+     padding:11px 13px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .kpi .v{font-size:20px;font-weight:700;letter-spacing:-.02em;}
+  .kpi .k{font-size:11px;color:var(--muted);margin-top:1px;}
+  .kpi .hint{font-size:10px;color:var(--muted);margin-top:3px;}
+  .kpi.good{border-left:3px solid var(--good);}
+  .kpi.warn{border-left:3px solid var(--warn);}
+  .kpi.info{border-left:3px solid var(--info);}
+  .kpi.brand{border-left:3px solid var(--brand);}
+  /* tables */
+  table{border-collapse:collapse;width:100%;font-size:12px;}
+  th,td{border-bottom:1px solid var(--line2);padding:6px 9px;text-align:left;}
+  thead th{background:#f8fafc;color:var(--muted);font-weight:600;font-size:11px;
+     text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--line);}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  tbody tr:hover{background:#fafcff;}
+  .kv{display:grid;grid-template-columns:170px 1fr;gap:2px 12px;font-size:12.5px;}
+  .kv-row{display:contents;}
+  .kv dt{color:var(--muted);}
+  .kv dd{margin:0;}
+  /* two-column plot layout */
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:760px){.row{grid-template-columns:1fr;}}
+  .plot-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+     padding:10px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  /* badges */
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;
+     font-weight:600;white-space:nowrap;}
+  .b-complete{background:#dcfce7;color:#166534;}
+  .b-partial{background:#fef3c7;color:#92400e;}
+  .b-declared{background:#dbeafe;color:#1e40af;}
+  .b-expert{background:#ffedd5;color:#9a3412;}
+  .b-missing{background:#fee2e2;color:#991b1b;}
+  .b-na{background:#f1f5f9;color:#475569;}
+  .tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:10px;
+     font-weight:600;background:#eef2ff;color:#3730a3;margin-left:6px;}
+  .note{font-size:11px;color:var(--muted);margin-top:8px;}
+  td.metric-best{color:#14532d;background:#dcfce7;font-weight:700;}
+  td.metric-worst{color:#7f1d1d;background:#fee2e2;font-weight:700;}
+  .mitigation-table td:first-child{overflow-wrap:anywhere;}
+  .tradeoff-panel{margin-top:12px;}
+  .warnbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;
+     padding:7px 11px;font-size:11.5px;margin-bottom:6px;color:#7c2d12;}
+  ul.clean{margin:4px 0;padding-left:18px;}
+  ul.clean li{margin-bottom:3px;}
+  /* TOC */
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+     padding:10px 14px;margin-bottom:16px;columns:2;column-gap:24px;font-size:12px;}
+  nav.toc a{color:var(--brand-d);text-decoration:none;}
+  nav.toc a:hover{text-decoration:underline;}
+  nav.toc ol{margin:0;padding-left:18px;}
+  nav.toc li{margin-bottom:3px;break-inside:avoid;}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:10.5px;}
+  code{
+    font-family:Consolas,'Cascadia Mono','Liberation Mono',monospace;
+    color:#1e293b;background:transparent;padding:0;font-size:11px;
+  }
+  @media print{
+    @page{
+      size:A4;margin:12mm 12mm 16mm;
+      @bottom-left{content:"clinical-fairness-toolkit v0.4.0";font-family:Consolas,monospace;font-size:8.5px;color:#64748b;}
+      @bottom-right{content:"Page " counter(page) " / " counter(pages);font-family:Consolas,monospace;font-size:8.5px;color:#64748b;}
+    }
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{background:#fff;font-size:11px;}
+    .wrap{max-width:none;padding:0;}
+    .card,.kpi,.plot-card{box-shadow:none;background:#fff;border:1px solid #e5e8ec;border-radius:8px;}
+    .kpi.brand{border-left:3px solid #2563eb;}
+    .kpi.good{border-left:3px solid #16a34a;}
+    .kpi.warn{border-left:3px solid #ea580c;}
+    .kpi.info{border-left:3px solid #0891b2;}
+    .kpi,.plot-card,tr{break-inside:avoid;}
+    .card,table,.disc{break-inside:avoid;page-break-inside:avoid;}
+    /* Long evidence maps cannot fit a page; repeat headers and retain rows. */
+    .framework-card,.framework-card table{break-inside:auto;page-break-inside:auto;}
+    h2,h3{break-after:avoid;}
+    h2{display:block;}
+    .kpis{display:flex;flex-wrap:wrap;gap:8px;}
+    .kpi{width:calc(25% - 8px);margin-bottom:8px;}
+    .row{display:block;}
+    .row>.card,.row>.plot-card{margin-bottom:12px;}
+    .kv{display:block;font-size:10.5px;}
+    .kv-row{display:table;width:100%;table-layout:fixed;break-inside:avoid;}
+    .kv dt,.kv dd{display:table-cell;vertical-align:top;padding-bottom:4px;}
+    .kv dt{width:142px;padding-right:12px;}
+    .kv dd{margin:0;}
+    h2 .num{display:inline-block;background:#2563eb;color:#fff;border-radius:6px;text-align:center;line-height:20px;margin-right:8px;}
+    #model+.card,#provenance+.card,#limitations+.card,#limitations+.card+.card{break-inside:avoid;}
+    footer{display:none;}
+    .plot-card img{max-height:100mm;}
+    .tradeoff-panel img{max-height:none;}
+    .subgroup-comparison{display:table;width:100%;table-layout:fixed;break-inside:avoid;}
+    .gap-panel{display:table-cell;width:40%;padding-right:12px;vertical-align:top;}
+    .subgroup-plot{display:table-cell;width:60%;vertical-align:top;}
+    .subgroup-plot img{max-height:70mm;}
+    .gap-table{font-size:9px;}
+    table{font-size:9.5px;}
+    th,td{padding:5px;overflow-wrap:anywhere;}
+    thead{display:table-header-group;}
+    thead th{font-size:9px;letter-spacing:0;}
+    .badge{white-space:normal;font-size:8.5px;padding:2px 4px;}
+    .note{font-size:9px;}
+    code{overflow-wrap:anywhere;}
+    nav.toc{display:none;}
+  }
+</style>
+</head>
+<body class="font-hybrid">
+<div class="wrap">
+
+<header class="top">
+  <div class="sub">clinical-fairness-toolkit · v0.4.0</div>
+  <h1>Clinical Fairness Report</h1>
+  <div class="sub">
+    <span class="user-input">BINARY PREDICTIONS WITHOUT OUTCOMES</span>
+     · dataset: <code class="user-input">synthetic_binary</code>
+     · run <code>1142de5455fd</code>
+     · 2026-11-03T17:42:50.060856+00:00
+  </div>
+</header>
+
+
+
+<div class="disc" data-note-category="method_use" data-note-source="cft.method_metadata.report">Automated evidence report; this does not establish clinical validity.</div>
+
+<div class="disc" data-note-category="method_use" data-note-source="cft.method_metadata.supplied_text">Blue text identifies supplied configuration and context.</div>
+
+
+
+<nav class="toc">
+<ol>
+  <li><a href="#summary">Executive summary</a></li>
+  <li><a href="#context">Intended use &amp; context</a></li>
+  <li><a href="#data">Data &amp; cohort</a></li>
+  <li><a href="#model">Model specification</a></li>
+  <li><a href="#performance">Overall performance</a></li>
+  <li><a href="#subgroups">Subgroup performance &amp; fairness</a></li>
+  <li><a href="#utility">Clinical utility</a></li>
+
+  <li><a href="#framework">Framework evidence map</a></li>
+  <li><a href="#limitations">Limitations &amp; warnings</a></li>
+  <li><a href="#provenance">Provenance</a></li>
+</ol>
+</nav>
+
+<!-- Executive summary -->
+<h2 id="summary"><span class="num">1</span> Executive summary</h2>
+<div class="warnbox" data-note-category="method_use" data-note-source="cft.audit_coverage">
+<strong>Partial audit</strong>.
+240 records; 0 observed outcome records;
+240 usable predictions; 0 outcome/prediction pairs.
+Unavailable metrics are marked below with reasons. No predictive model or preprocessing was fitted in this audit.
+</div>
+<div class="kpis">
+
+  <div class="kpi brand">
+    <div class="v">Unavailable</div>
+    <div class="k">AUROC</div>
+    <div class="hint">Discrimination</div>
+  </div>
+
+  <div class="kpi brand">
+    <div class="v">Unavailable</div>
+    <div class="k">AUPRC</div>
+    <div class="hint">Precision–recall</div>
+  </div>
+
+  <div class="kpi good">
+    <div class="v">Unavailable</div>
+    <div class="k">Sensitivity</div>
+    <div class="hint">TPR at threshold</div>
+  </div>
+
+  <div class="kpi good">
+    <div class="v">Unavailable</div>
+    <div class="k">Specificity</div>
+    <div class="hint">TNR at threshold</div>
+  </div>
+
+  <div class="kpi info">
+    <div class="v">Unavailable</div>
+    <div class="k">Brier</div>
+    <div class="hint">Probability error</div>
+  </div>
+
+  <div class="kpi info">
+    <div class="v">Unavailable</div>
+    <div class="k">EOpp gap</div>
+    <div class="hint">Sensitivity disparity</div>
+  </div>
+
+  <div class="kpi info">
+    <div class="v">1.000</div>
+    <div class="k">DP gap</div>
+    <div class="hint">Selection disparity</div>
+  </div>
+
+</div>
+
+
+<!-- Context -->
+<h2 id="context"><span class="num">2</span> Intended use &amp; context</h2>
+<div class="card">
+  <dl class="kv">
+    <div class="kv-row"><dt>Intended use</dt><dd class="user-input">Synthetic demonstration of report input contracts. These are not clinical data or a clinical benchmark.</dd></div>
+    <div class="kv-row"><dt>Target population</dt><dd class="user-input">Explicitly simulated records; no patients.</dd></div>
+
+
+    <div class="kv-row"><dt>Decision consequence</dt><dd class="user-input">No clinical action.</dd></div>
+
+
+  </dl>
+</div>
+
+<div class="card">
+  <div class="lbl">User attestations</div>
+  <dl class="kv">
+    <div class="kv-row"><dt>Data origin</dt><dd class="user-input">Deterministic synthetic fixtures generated with seed 42. Outcome columns are deliberately withheld in the prediction-only example. No model is fitted.</dd></div>
+  </dl>
+</div>
+
+
+<!-- Data -->
+
+<h2 id="data"><span class="num">3</span> Data &amp; cohort</h2>
+
+<div class="card"><div class="lbl">Supplied audit inputs</div>
+  <p>Supplied evaluation records: 240; calibration: 0. Model training cohort: not supplied.</p>
+  <table><thead><tr><th>Group (Sex)</th><th>N</th></tr></thead><tbody>
+  <tr><td>F</td><td>120</td></tr><tr><td>M</td><td>120</td></tr>
+  </tbody></table>
+</div>
+
+
+
+<!-- Model -->
+
+
+<div class="card"><div class="lbl">Resolved input roles</div><table><thead><tr><th>Role</th><th>Column</th><th>Observed values</th><th>Status</th></tr></thead><tbody>
+<tr><td>label</td><td class="user-input">outcome</td><td>0</td><td>Unavailable</td></tr><tr><td>sensitive_attr</td><td class="user-input">Sex</td><td>240</td><td>Column present</td></tr>
+</tbody></table>
+<p>Outcome classes: 0, 1; positive class: 1.</p>
+</div>
+<div class="card"><div class="lbl">Observed dataset summaries</div>
+<p>Outcome records observed: 0; missing: 240. 0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</p>
+<p class="note">unweighted empirical record quantiles. Outcome distributions describe this dataset; they are not model fairness estimates.</p></div>
+<div class="card"><h3>Sex <span class="tag">primary</span></h3>
+<table><thead><tr><th>Group</th><th>N</th><th>Share</th><th>Outcome observed</th><th>Predictions</th><th>Observed outcome summary</th></tr></thead><tbody>
+<tr><td>F</td><td>120</td><td>50.0%</td><td>0</td><td>120</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr><tr><td>M</td><td>120</td><td>50.0%</td><td>0</td><td>120</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr>
+</tbody></table></div><div class="card"><h3>AgeBand <span class="tag">secondary</span></h3>
+<table><thead><tr><th>Group</th><th>N</th><th>Share</th><th>Outcome observed</th><th>Predictions</th><th>Observed outcome summary</th></tr></thead><tbody>
+<tr><td>18–44</td><td>80</td><td>33.3%</td><td>0</td><td>80</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr><tr><td>45–64</td><td>80</td><td>33.3%</td><td>0</td><td>80</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr><tr><td>65+</td><td>80</td><td>33.3%</td><td>0</td><td>80</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr>
+</tbody></table></div><div class="card"><h3>Sex|AgeBand <span class="tag">intersectional</span></h3>
+<table><thead><tr><th>Group</th><th>N</th><th>Share</th><th>Outcome observed</th><th>Predictions</th><th>Observed outcome summary</th></tr></thead><tbody>
+<tr><td>F|18–44</td><td>40</td><td>16.7%</td><td>0</td><td>40</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr><tr><td>F|45–64</td><td>40</td><td>16.7%</td><td>0</td><td>40</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr><tr><td>F|65+</td><td>40</td><td>16.7%</td><td>0</td><td>40</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr><tr><td>M|18–44</td><td>40</td><td>16.7%</td><td>0</td><td>40</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr><tr><td>M|45–64</td><td>40</td><td>16.7%</td><td>0</td><td>40</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr><tr><td>M|65+</td><td>40</td><td>16.7%</td><td>0</td><td>40</td><td>0: 0 (prevalence unavailable); 1: 0 (prevalence unavailable)</td></tr>
+</tbody></table></div>
+<div class="card"><div class="lbl">Column completeness</div><table><thead><tr><th>Column</th><th>Observed</th><th>Missing</th><th>Distinct observed values</th></tr></thead><tbody>
+<tr><td>Sex</td><td>240</td><td>0</td><td>2</td></tr><tr><td>AgeBand</td><td>240</td><td>0</td><td>3</td></tr><tr><td>model_prob</td><td>240</td><td>0</td><td>2</td></tr>
+</tbody></table></div>
+
+
+<h2 id="model"><span class="num">4</span> Model specification</h2>
+
+<div class="card">
+  <dl class="kv">
+    <div class="kv-row"><dt>Model type</dt><dd class="user-input">Supplied predictions</dd></div>
+    <div class="kv-row"><dt>Hyperparameters</dt><dd class="user-input"><code>Not recorded</code></dd></div>
+    <div class="kv-row"><dt>Probability calibration</dt><dd class="user-input">Not recorded</dd></div>
+    <div class="kv-row"><dt>Sensitive attribute in features</dt><dd class="user-input">Not recorded</dd></div>
+    <div class="kv-row"><dt>Threshold strategy</dt><dd><span class="user-input">fixed</span> (operating point = <span class="user-input">0.5000</span>)</dd></div>
+  </dl>
+</div>
+
+<!-- Overall performance -->
+
+
+
+<div class="card"><div class="lbl">Audit and requested-method status</div>
+<table><thead><tr><th>Method</th><th>Status</th><th>Reason</th></tr></thead><tbody>
+<tr><td>baseline</td><td>executed</td><td></td></tr>
+</tbody></table></div>
+
+<h2 id="performance"><span class="num">5</span> Overall performance</h2>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Metric</th><th class="num">Value</th><th>Notes</th></tr></thead>
+    <tbody>
+
+<tr><td>AUROC</td><td class="num">Unavailable</td><td class="note" style="margin:0"></td></tr>
+
+<tr><td>average_precision</td><td class="num">Unavailable</td><td class="note" style="margin:0"></td></tr>
+
+<tr><td>Accuracy</td><td class="num">Unavailable</td><td class="note" style="margin:0"></td></tr>
+
+<tr><td>Sensitivity (recall)</td><td class="num">Unavailable</td><td class="note" style="margin:0"></td></tr>
+
+<tr><td>Specificity</td><td class="num">Unavailable</td><td class="note" style="margin:0"></td></tr>
+
+<tr><td>PPV (precision)</td><td class="num">Unavailable</td><td class="note" style="margin:0"></td></tr>
+
+<tr><td>NPV</td><td class="num">Unavailable</td><td class="note" style="margin:0"></td></tr>
+
+<tr><td>Brier score</td><td class="num">Unavailable</td><td class="note" style="margin:0"></td></tr>
+
+<tr><td>ece</td><td class="num">Unavailable</td><td class="note" style="margin:0"></td></tr>
+
+<tr><td>Selection rate</td><td class="num">0.5000</td><td class="note" style="margin:0">N used=240</td></tr>
+
+    </tbody>
+  </table>
+</div>
+<div class="card"><div class="lbl">Unavailable evidence — reasons</div><table><thead><tr><th>Evidence</th><th>Reason</th></tr></thead><tbody>
+<tr><td>auroc, average_precision, accuracy, recall, specificity, precision, npv, brier, ece</td><td>No observed outcome/prediction pairs are available.</td></tr><tr><td>calibration</td><td>Observed outcomes and supported outcome probabilities/calibration-bin support are required.</td></tr><tr><td>clinical_utility</td><td>Clinical utility was not estimated; a justified decision/harm model and suitable outcome support are required.</td></tr>
+</tbody></table></div>
+
+
+
+
+<div class="warnbox" data-note-category="data_warning" data-note-source="cft.partial_audit_coverage">Outcome-dependent metrics use available outcome/prediction pairs (0/240 records). Selection/distribution summaries use all usable predictions; missingness may bias comparisons.</div>
+
+<!-- Subgroups -->
+<h2 id="subgroups"><span class="num">6</span> Subgroup performance &amp; fairness</h2>
+
+
+<div class="card">
+  <h3 style="margin-top:0">Sex <span class="tag">primary</span></h3>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Group</th><th class="num">N</th><th class="num">Selection</th></tr></thead>
+    <tbody>
+
+      <tr><td>F</td>
+        <td class="num">120</td><td class="num">1.000</td></tr>
+
+      <tr><td>M</td>
+        <td class="num">120</td><td class="num">0.000</td></tr>
+
+    </tbody>
+  </table>
+  </div>
+  <div class="subgroup-comparison no-plot">
+    <div class="gap-panel">
+      <table class="gap-table">
+        <thead><tr><th>Fairness measure</th><th class="num">Value</th></tr></thead>
+        <tbody><tr><td>Demographic parity gap</td><td class="num">1.000</td></tr></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <p class="note">F: 120 predictions, 0 outcomes, 0 pairs; M: 120 predictions, 0 outcomes, 0 pairs</p>
+  <table><thead><tr><th>Unavailable metrics</th><th>Groups</th><th>Reason</th></tr></thead><tbody>
+  <tr><td>tpr, fpr, tnr, precision, npv, accuracy, auroc, brier, ece</td><td>F, M</td><td>Same requirement as the unavailable-evidence table above.</td></tr><tr><td>eopp_gap, specificity_gap, precision_gap, eodds_gap, worst_group_accuracy</td><td></td><td>Same requirement as the unavailable-evidence table above.</td></tr><tr><td>group_ece_gap</td><td></td><td>Not calculated in the recorded gap evidence; no estimate is inferred from absent results.</td></tr>
+  </tbody></table>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">AgeBand <span class="tag">secondary</span></h3>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Group</th><th class="num">N</th><th class="num">Selection</th></tr></thead>
+    <tbody>
+
+      <tr><td>18–44</td>
+        <td class="num">80</td><td class="num">0.500</td></tr>
+
+      <tr><td>45–64</td>
+        <td class="num">80</td><td class="num">0.500</td></tr>
+
+      <tr><td>65+</td>
+        <td class="num">80</td><td class="num">0.500</td></tr>
+
+    </tbody>
+  </table>
+  </div>
+  <div class="subgroup-comparison no-plot">
+    <div class="gap-panel">
+      <table class="gap-table">
+        <thead><tr><th>Fairness measure</th><th class="num">Value</th></tr></thead>
+        <tbody><tr><td>Demographic parity gap</td><td class="num">0.000</td></tr></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <p class="note">18–44: 80 predictions, 0 outcomes, 0 pairs; 45–64: 80 predictions, 0 outcomes, 0 pairs; 65+: 80 predictions, 0 outcomes, 0 pairs</p>
+  <table><thead><tr><th>Unavailable metrics</th><th>Groups</th><th>Reason</th></tr></thead><tbody>
+  <tr><td>tpr, fpr, tnr, precision, npv, accuracy, auroc, brier, ece</td><td>18–44, 45–64, 65+</td><td>Same requirement as the unavailable-evidence table above.</td></tr><tr><td>eopp_gap, specificity_gap, precision_gap, eodds_gap, worst_group_accuracy</td><td></td><td>Same requirement as the unavailable-evidence table above.</td></tr><tr><td>group_ece_gap</td><td></td><td>Not calculated in the recorded gap evidence; no estimate is inferred from absent results.</td></tr>
+  </tbody></table>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">Sex|AgeBand <span class="tag">intersectional</span></h3>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Group</th><th class="num">N</th><th class="num">Selection</th></tr></thead>
+    <tbody>
+
+      <tr><td>F|18–44</td>
+        <td class="num">40</td><td class="num">1.000</td></tr>
+
+      <tr><td>F|45–64</td>
+        <td class="num">40</td><td class="num">1.000</td></tr>
+
+      <tr><td>F|65+</td>
+        <td class="num">40</td><td class="num">1.000</td></tr>
+
+      <tr><td>M|18–44</td>
+        <td class="num">40</td><td class="num">0.000</td></tr>
+
+      <tr><td>M|45–64</td>
+        <td class="num">40</td><td class="num">0.000</td></tr>
+
+      <tr><td>M|65+</td>
+        <td class="num">40</td><td class="num">0.000</td></tr>
+
+    </tbody>
+  </table>
+  </div>
+  <div class="subgroup-comparison no-plot">
+    <div class="gap-panel">
+      <table class="gap-table">
+        <thead><tr><th>Fairness measure</th><th class="num">Value</th></tr></thead>
+        <tbody><tr><td>Demographic parity gap</td><td class="num">1.000</td></tr></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <p class="note">F|18–44: 40 predictions, 0 outcomes, 0 pairs; F|45–64: 40 predictions, 0 outcomes, 0 pairs; F|65+: 40 predictions, 0 outcomes, 0 pairs; M|18–44: 40 predictions, 0 outcomes, 0 pairs; M|45–64: 40 predictions, 0 outcomes, 0 pairs; M|65+: 40 predictions, 0 outcomes, 0 pairs</p>
+  <table><thead><tr><th>Unavailable metrics</th><th>Groups</th><th>Reason</th></tr></thead><tbody>
+  <tr><td>tpr, fpr, tnr, precision, npv, accuracy, auroc, brier, ece</td><td>F|18–44, F|45–64, F|65+, M|18–44, M|45–64, M|65+</td><td>Same requirement as the unavailable-evidence table above.</td></tr><tr><td>eopp_gap, specificity_gap, precision_gap, eodds_gap, worst_group_accuracy</td><td></td><td>Same requirement as the unavailable-evidence table above.</td></tr><tr><td>group_ece_gap</td><td></td><td>Not calculated in the recorded gap evidence; no estimate is inferred from absent results.</td></tr>
+  </tbody></table>
+</div>
+
+
+
+<!-- Clinical utility -->
+<h2 id="utility"><span class="num">7</span> Clinical utility</h2>
+<div class="card">
+  <p>Not estimated.</p>
+
+</div>
+
+<!-- Mitigation -->
+
+
+
+
+<!-- Framework map -->
+
+<h2 id="framework"><span class="num">8</span> Framework evidence map: TRIPOD+AI</h2>
+<div class="card framework-card">
+  <div class="legend">
+    <span class="badge b-complete">Computed evidence</span>
+    <span class="badge b-partial">Partial</span>
+    <span class="badge b-declared">Declared</span>
+    <span class="badge b-expert">Expert Judgement Required</span>
+    <span class="badge b-missing">Missing</span>
+    <span class="badge b-na">Not Applicable</span>
+  </div>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr>
+      <th>Item</th><th>Requirement</th><th>Status</th><th>Origin</th>
+      <th>Report location</th><th>Output</th>
+    </tr></thead>
+    <tbody>
+
+      <tr>
+        <td><strong>1</strong><br><span class="note" style="margin:0">Title</span></td>
+        <td class="note" style="margin:0">Identify the study as developing or validating a prediction model using AI</td>
+        <td><span class="badge b-declared">Declared</span></td>
+        <td class="note" style="margin:0">config: reporting.project</td>
+        <td class="note" style="margin:0">Intended Use &amp; Context</td>
+        <td class="note user-input" style="margin:0">Synthetic demonstration of report input contracts. These are not clinical data or a clini…</td>
+      </tr>
+
+      <tr>
+        <td><strong>2</strong><br><span class="note" style="margin:0">Abstract</span></td>
+        <td class="note" style="margin:0">Provide a structured summary including objectives, methods, results and conclusions</td>
+        <td><span class="badge b-expert">Expert Judgement Required</span></td>
+        <td class="note" style="margin:0">Human assessment required</td>
+        <td class="note" style="margin:0">—</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>3a</strong><br><span class="note" style="margin:0">Background and rationale</span></td>
+        <td class="note" style="margin:0">Explain the clinical context and rationale for the prediction model</td>
+        <td><span class="badge b-declared">Declared</span></td>
+        <td class="note" style="margin:0">config: reporting.project</td>
+        <td class="note" style="margin:0">Intended Use &amp; Context</td>
+        <td class="note user-input" style="margin:0">Synthetic demonstration of report input contracts. These are not clinical data or a clini…</td>
+      </tr>
+
+      <tr>
+        <td><strong>3b</strong><br><span class="note" style="margin:0">Known health inequalities</span></td>
+        <td class="note" style="margin:0">Describe known health inequalities relevant to the clinical context</td>
+        <td><span class="badge b-declared">Declared</span></td>
+        <td class="note" style="margin:0">config: reporting.attestations</td>
+        <td class="note" style="margin:0">Intended Use &amp; Context</td>
+        <td class="note user-input" style="margin:0">Synthetic demonstration of report input contracts. These are not clinical data or a clini…</td>
+      </tr>
+
+      <tr>
+        <td><strong>4a</strong><br><span class="note" style="margin:0">Objectives</span></td>
+        <td class="note" style="margin:0">Specify objectives including whether developing, validating, or updating</td>
+        <td><span class="badge b-declared">Declared</span></td>
+        <td class="note" style="margin:0">config: reporting.project</td>
+        <td class="note" style="margin:0">Intended Use &amp; Context</td>
+        <td class="note user-input" style="margin:0">Synthetic demonstration of report input contracts. These are not clinical data or a clini…</td>
+      </tr>
+
+      <tr>
+        <td><strong>4b</strong><br><span class="note" style="margin:0">Intended use and users</span></td>
+        <td class="note" style="margin:0">Describe the intended use, target population, setting and intended users</td>
+        <td><span class="badge b-declared">Declared</span></td>
+        <td class="note" style="margin:0">config: reporting.project</td>
+        <td class="note" style="margin:0">Intended Use &amp; Context</td>
+        <td class="note user-input" style="margin:0">Synthetic demonstration of report input contracts. These are not clinical data or a clini…</td>
+      </tr>
+
+      <tr>
+        <td><strong>5a</strong><br><span class="note" style="margin:0">Data source</span></td>
+        <td class="note" style="margin:0">Describe the data source, setting, dates, and how participants were identified</td>
+        <td><span class="badge b-complete">Computed evidence</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Data &amp; Cohort</td>
+        <td class="note" style="margin:0">240 evaluation records; 2 groups</td>
+      </tr>
+
+      <tr>
+        <td><strong>5b</strong><br><span class="note" style="margin:0">Representativeness</span></td>
+        <td class="note" style="margin:0">Describe how the study population represents the intended target population</td>
+        <td><span class="badge b-complete">Computed evidence</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Data &amp; Cohort</td>
+        <td class="note" style="margin:0">240 evaluation records; 2 groups</td>
+      </tr>
+
+      <tr>
+        <td><strong>6a</strong><br><span class="note" style="margin:0">Eligibility criteria</span></td>
+        <td class="note" style="margin:0">Specify eligibility criteria and any exclusions</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">—</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>7a</strong><br><span class="note" style="margin:0">Outcome definition</span></td>
+        <td class="note" style="margin:0">Define the outcome, how and when assessed, and ascertainment consistency</td>
+        <td><span class="badge b-complete">Computed evidence</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Data &amp; Cohort</td>
+        <td class="note" style="margin:0">240 evaluation records; 2 groups</td>
+      </tr>
+
+      <tr>
+        <td><strong>7b</strong><br><span class="note" style="margin:0">Outcome consistency across groups</span></td>
+        <td class="note" style="margin:0">Report whether outcome assessment was consistent across sociodemographic groups</td>
+        <td><span class="badge b-declared">Declared</span></td>
+        <td class="note" style="margin:0">config: reporting.attestations</td>
+        <td class="note" style="margin:0">Data &amp; Cohort</td>
+        <td class="note user-input" style="margin:0">Synthetic demonstration of report input contracts. These are not clinical data or a clini…</td>
+      </tr>
+
+      <tr>
+        <td><strong>8</strong><br><span class="note" style="margin:0">Predictors</span></td>
+        <td class="note" style="margin:0">Define all predictors, how assessed, and any feature engineering</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">Model Specification</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>9</strong><br><span class="note" style="margin:0">Sample size</span></td>
+        <td class="note" style="margin:0">Report sample size overall and per group with event counts</td>
+        <td><span class="badge b-complete">Computed evidence</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Data &amp; Cohort</td>
+        <td class="note" style="margin:0">240 evaluation records; 2 groups</td>
+      </tr>
+
+      <tr>
+        <td><strong>10a</strong><br><span class="note" style="margin:0">Missing data</span></td>
+        <td class="note" style="margin:0">Describe how missing data were handled</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">—</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>11</strong><br><span class="note" style="margin:0">Model specification</span></td>
+        <td class="note" style="margin:0">Describe the model type, architecture and hyperparameters</td>
+        <td><span class="badge b-declared">Declared</span></td>
+        <td class="note" style="margin:0">Supplied model/data specification or context</td>
+        <td class="note" style="margin:0">Model Specification</td>
+        <td class="note user-input" style="margin:0">Synthetic demonstration of report input contracts. These are not clinical data or a clini…</td>
+      </tr>
+
+      <tr>
+        <td><strong>12</strong><br><span class="note" style="margin:0">Preprocessing and feature engineering</span></td>
+        <td class="note" style="margin:0">Describe preprocessing steps, feature selection and handling of sensitive attributes</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">Model Specification</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>13a</strong><br><span class="note" style="margin:0">Validation strategy</span></td>
+        <td class="note" style="margin:0">Describe the validation strategy (internal, external, temporal)</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">Model Specification</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>14</strong><br><span class="note" style="margin:0">Fairness approaches</span></td>
+        <td class="note" style="margin:0">Describe fairness approaches and rationale for chosen definitions and methods</td>
+        <td><span class="badge b-partial">Partial</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Mitigation &amp; Trade-offs</td>
+        <td class="note" style="margin:0">0 method(s) compared</td>
+      </tr>
+
+      <tr>
+        <td><strong>15a</strong><br><span class="note" style="margin:0">Participant flow</span></td>
+        <td class="note" style="margin:0">Report participant flow, exclusions, and reasons</td>
+        <td><span class="badge b-complete">Computed evidence</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Data &amp; Cohort</td>
+        <td class="note" style="margin:0">240 evaluation records; 2 groups</td>
+      </tr>
+
+      <tr>
+        <td><strong>15b</strong><br><span class="note" style="margin:0">Predictor and outcome distributions by group</span></td>
+        <td class="note" style="margin:0">Summarise predictor and outcome availability across sociodemographic groups</td>
+        <td><span class="badge b-partial">Partial</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Data &amp; Cohort</td>
+        <td class="note" style="margin:0">240 evaluation records; 2 groups</td>
+      </tr>
+
+      <tr>
+        <td><strong>16</strong><br><span class="note" style="margin:0">Model performance</span></td>
+        <td class="note" style="margin:0">Report overall performance with confidence intervals</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">Overall Performance</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>16b</strong><br><span class="note" style="margin:0">Subgroup performance</span></td>
+        <td class="note" style="margin:0">Report performance in key subgroups with confidence intervals</td>
+        <td><span class="badge b-partial">Partial</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Subgroup Performance</td>
+        <td class="note" style="margin:0">3 attribute(s); gaps computed</td>
+      </tr>
+
+      <tr>
+        <td><strong>17</strong><br><span class="note" style="margin:0">Calibration</span></td>
+        <td class="note" style="margin:0">Report calibration (calibration plot, calibration-in-the-large, calibration slope)</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">Overall Performance</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>18</strong><br><span class="note" style="margin:0">Threshold and decision</span></td>
+        <td class="note" style="margin:0">Report the chosen threshold, rationale, and classification performance</td>
+        <td><span class="badge b-declared">Declared</span></td>
+        <td class="note" style="margin:0">Supplied model/data specification or context</td>
+        <td class="note" style="margin:0">Overall Performance</td>
+        <td class="note user-input" style="margin:0">Synthetic demonstration of report input contracts. These are not clinical data or a clini…</td>
+      </tr>
+
+      <tr>
+        <td><strong>19</strong><br><span class="note" style="margin:0">Clinical utility</span></td>
+        <td class="note" style="margin:0">Report clinical utility (decision curve analysis, net benefit)</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">Clinical Utility</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>20</strong><br><span class="note" style="margin:0">Fairness and disparity results</span></td>
+        <td class="note" style="margin:0">Report subgroup disparities, fairness gaps, and their uncertainty</td>
+        <td><span class="badge b-partial">Partial</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Subgroup Performance</td>
+        <td class="note" style="margin:0">3 attribute(s); gaps computed</td>
+      </tr>
+
+      <tr>
+        <td><strong>21</strong><br><span class="note" style="margin:0">Mitigation methods and trade-offs</span></td>
+        <td class="note" style="margin:0">Report inference-time mitigation results, trade-offs and residual gaps</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">Mitigation &amp; Trade-offs</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>22</strong><br><span class="note" style="margin:0">Model updating or recalibration</span></td>
+        <td class="note" style="margin:0">Report results of any model updating or recalibration</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">Mitigation &amp; Trade-offs</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>23</strong><br><span class="note" style="margin:0">Limitations</span></td>
+        <td class="note" style="margin:0">Discuss limitations including bias, uncertainty, generalisability and monitoring</td>
+        <td><span class="badge b-missing">Missing</span></td>
+        <td class="note" style="margin:0">Not provided in inputs</td>
+        <td class="note" style="margin:0">Limitations</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>24a</strong><br><span class="note" style="margin:0">Interpretation and implications</span></td>
+        <td class="note" style="margin:0">Give an overall interpretation considering objectives, limitations and similar studies</td>
+        <td><span class="badge b-expert">Expert Judgement Required</span></td>
+        <td class="note" style="margin:0">Human assessment required</td>
+        <td class="note" style="margin:0">—</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>24b</strong><br><span class="note" style="margin:0">Implications for clinical practice and policy</span></td>
+        <td class="note" style="margin:0">Discuss implications for clinical practice, deployment and policy</td>
+        <td><span class="badge b-expert">Expert Judgement Required</span></td>
+        <td class="note" style="margin:0">Human assessment required</td>
+        <td class="note" style="margin:0">—</td>
+        <td class="note" style="margin:0">—</td>
+      </tr>
+
+      <tr>
+        <td><strong>25</strong><br><span class="note" style="margin:0">Supplementary information</span></td>
+        <td class="note" style="margin:0">State availability of model, code, protocol and data</td>
+        <td><span class="badge b-partial">Partial</span></td>
+        <td class="note" style="margin:0">Calculated/recorded evidence; see item details</td>
+        <td class="note" style="margin:0">Provenance</td>
+        <td class="note" style="margin:0">hash 4873868b2256d80afb518f24bc3a8c0e56df152972f56a2a4d20c366dc1ee0d6</td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div>
+  <div class="legend" style="margin-top:12px">
+    <span class="badge b-complete">Computed evidence: 5</span><span class="badge b-partial">Partial: 5</span><span class="badge b-declared">Declared: 8</span><span class="badge b-expert">Expert Judgement Required: 3</span><span class="badge b-missing">Missing: 11</span>
+  </div>
+
+</div>
+
+
+<!-- Limitations -->
+<h2 id="limitations"><span class="num">9</span> Limitations &amp; warnings</h2>
+
+
+<!-- Provenance -->
+<h2 id="provenance"><span class="num">10</span> Provenance</h2>
+<div class="card">
+  <dl class="kv">
+    <div class="kv-row"><dt>Run ID</dt><dd><code>1142de5455fd</code></dd></div>
+    <div class="kv-row"><dt>Timestamp</dt><dd>2026-11-03T17:42:50.060856+00:00</dd></div>
+    <div class="kv-row"><dt>Audit seed</dt><dd class="user-input">42</dd></div>
+    <div class="kv-row"><dt>Config hash</dt><dd><code>4873868b2256d80afb518f24bc3a8c0e56df152972f56a2a4d20c366dc1ee0d6</code></dd></div>
+    <div class="kv-row"><dt>Schema version</dt><dd>1.3</dd></div>
+    <div class="kv-row"><dt>cft</dt><dd>0.4.0</dd></div><div class="kv-row"><dt>python</dt><dd>3.11.15</dd></div><div class="kv-row"><dt>platform</dt><dd>Windows-10-10.0.26300-SP0</dd></div><div class="kv-row"><dt>scikit_learn</dt><dd>1.4.2</dd></div><div class="kv-row"><dt>numpy</dt><dd>1.26.4</dd></div><div class="kv-row"><dt>pandas</dt><dd>2.2.3</dd></div><div class="kv-row"><dt>fairlearn</dt><dd>0.13.0</dd></div><div class="kv-row"><dt>aif360</dt><dd>0.6.1</dd></div>
+  </dl>
+</div>
+
+<footer>
+  Generated by clinical-fairness-toolkit v0.4.0 (cft).
+</footer>
+
+</div>
+</body>
+</html>

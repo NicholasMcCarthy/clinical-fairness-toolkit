@@ -1,0 +1,36 @@
+seed: 42
+features:
+  include_sensitive: false
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive:
+  - AgeBand
+  intersectional:
+  - - sex
+    - AgeBand
+reporting:
+  project:
+    name: Clinical Fairness Toolkit
+    intended_use: Retrospective research audit; no clinical deployment decision.
+    decision_consequence: No intervention is deployed. Metrics describe predictive
+      performance and disparity.
+  attestations: {}
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    output_dir: outputs/reports/regression
+  methods:
+  - baseline
+task:
+  type: regression
+dataset:
+  name: diabetes_progression
+  extra_attributes:
+  - AgeBand
+model:
+  name: ridge
+  params:
+    alpha: 1.0

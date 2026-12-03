@@ -1,0 +1,119 @@
+# Clinical fairness report configuration — Heart Failure mortality prediction
+#
+# Generates an evidence bundle and HTML report aligned with TRIPOD+AI.
+# Uses the UCI Heart Failure Clinical Records dataset (299 patients,
+# all-cause mortality during follow-up).
+#
+# Usage:
+#   python -m cft.cli report --config configs/report_heart_failure.yaml
+
+seed: 42
+
+dataset:
+  name: heart_failure_clinical
+  raw_dir: data/raw
+  processed_dir: data/processed
+  sensitive_attr: sex
+  label: DEATH_EVENT
+
+features:
+  include_sensitive: true
+
+model:
+  name: logreg
+  params:
+    C: 1.0
+  # Platt scaling (sigmoid) is a safe recalibration choice for this small
+  # cohort (n=299); isotonic would overfit.
+  calibration: sigmoid
+
+threshold:
+  strategy: youden
+  value: 0.5
+
+metrics:
+  compute_delta_baseline: true
+  secondary_sensitive: []
+  intersectional: []
+  min_group_n: 30
+
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+
+# --- Reporting configuration ---
+
+reporting:
+  project:
+    name: "Heart Failure Mortality Risk — Fairness Audit"
+    intended_use: >
+      Risk-stratify heart failure patients for intensive follow-up
+      and transitional care referral following hospital discharge.
+    intended_users:
+      - hospital_clinicians
+      - care_coordinators
+    target_population: >
+      Adults hospitalised with heart failure (NYHA class III-IV)
+      at a single tertiary centre.
+    clinical_setting: secondary_care
+    prediction_horizon: "Follow-up period (median ~130 days)"
+    decision_consequence: >
+      Patients identified as high-risk receive additional outpatient
+      monitoring and earlier follow-up appointments. False negatives
+      risk delayed intervention for deteriorating patients; false
+      positives incur additional clinic resource but low direct harm.
+
+  frameworks:
+    - tripod_ai
+
+  # A representative default across mitigation families. Methods that need an
+  # optional dependency (fairlearn, AIF360) fall back to baseline with a
+  # warning if it is not installed; sex is binary here so both apply.
+  methods:
+    - baseline                    # no mitigation
+    - reweight_group              # training-time reweighting
+    - postproc_eopp_slack         # threshold post-processing (equal opportunity)
+    - postproc_min_sensitivity    # clinical-floor guardrail
+    - postproc_recalibrate_group  # score repair (groupwise recalibration)
+    - cf_avg                      # counterfactual averaging
+    - deferral_uncertainty        # selective prediction / deferral
+    - fairlearn_eopp              # fairlearn baseline (optional dep)
+    - aif360_eodds                # AIF360 baseline (optional dep)
+
+  method_configs:
+    postproc_eopp_slack:
+      slack: 0.05
+    postproc_min_sensitivity:
+      min_tpr: 0.90
+    cf_avg:
+      weights: uniform
+    deferral_uncertainty:
+      signal: margin
+      coverage: 0.90
+
+  attestations:
+    ethics_approval: >
+      Retrospective analysis of publicly available de-identified data
+      (UCI Machine Learning Repository). No ethics approval required.
+    consent_or_waiver: "Not applicable (public dataset)"
+    patient_public_involvement: null
+    known_health_inequalities:
+      - >
+        Sex-based differences in heart failure presentation, diagnosis
+        and treatment are well-documented. Women tend to develop HF at
+        older ages, are more likely to have HFpEF, and are historically
+        under-represented in clinical trials.
+    outcome_assessment_consistent_across_groups: "unknown"
+    protocol_url: null
+    data_availability_statement: >
+      Data available from the UCI Machine Learning Repository
+      (dataset ID 519).
+    code_availability_statement: >
+      Analysis code available at
+      https://github.com/NicholasMcCarthy/clinical-fairness-toolkit
+
+  report:
+    formats:
+      - html
+      - json
+    output_dir: outputs/reports/heart_failure

@@ -1,0 +1,140 @@
+seed: 42
+features:
+  include_sensitive: false
+  predictor_columns:
+  - age
+  - kappa
+  - lambda
+  - creatinine
+  log1p_columns:
+  - kappa
+  - lambda
+  - creatinine
+  sensitive_combo: null
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive:
+  - AgeBand
+  intersectional:
+  - sex|AgeBand
+  bootstrap_samples: 200
+  horizons:
+  - 365
+  - 1095
+  - 1825
+  primary_horizon: 1825
+reporting:
+  project:
+    name: FLCHAIN survival — post-processing comparison
+    intended_use: Retrospective right-censored all-cause survival audit using explicitly
+      listed laboratory predictors.
+    decision_consequence: Research comparison only; no clinical action or human review
+      service is deployed.
+    target_population: Historical serum free-light-chain cohort, age 50 and older,
+      with positive recorded duration; three same-day deaths excluded.
+    clinical_setting: Historical public research data; no prospective deployment.
+    prediction_horizon: 365, 1095 and 1825 days after baseline; primary horizon 1825
+      days.
+    intended_users:
+    - clinical researchers
+    - model auditors
+  attestations:
+    source_documentation: https://scikit-survival.readthedocs.io/en/v0.23.1/api/generated/sksurv.datasets.load_flchain.html
+    prediction_origin: Baseline day zero. Exclude zero-duration source events without
+      adding epsilon or recoding them as censoring. Death, follow-up and future cause-of-death
+      fields are excluded from predictors.
+    evaluation_design: One prespecified inner-training parameter search; refit on
+      full outer training. Outer validation fits thresholds/interventions; test is
+      reserved for evaluation.
+    predictors: The resolved predictor list and model parameters are recorded in evidence.
+      Sensitive/audit attributes are excluded in native baselines.
+    preprocessing: Fit imputation and encoding/scaling on training only; do not impute
+      outcomes or event indicators.
+    missingness_policy: Retain explicit Unknown audit categories where supported.
+      Interpret recorded codes using source documentation.
+    audit_group_definitions: Use the configured primary, secondary and intersectional
+      attributes. Age bands, if configured, are research choices rather than mandatory
+      reporting-guideline categories.
+    data_availability_statement: Public source data are cached locally; input provenance
+      and software versions accompany evidence.
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    funding: null
+    competing_interests: null
+    censoring_assumptions: Pooled training censoring estimates transported to test;
+      independent censoring and sufficient horizon support are assumed, not established
+      by the source.
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    notices:
+    - Source-derived example context is supplied for a retrospective research audit.
+      Institutional attestations remain for the analyst to complete.
+    - CSD comparison explicitly opts into modelled linear tails and Monte Carlo KM
+      sampling; these are calibration assumptions, not observed events or clinical
+      fairness guarantees.
+    output_dir: outputs/public_examples/SURVIVAL_FLCHAIN _ SURVIVAL_FOREST
+  methods:
+  - baseline
+  - survival_multicalibration
+  - survival_csd
+task:
+  type: survival
+threshold:
+  strategy: fixed
+  value: 0.5
+tuning:
+  enabled: true
+  rounds: 1
+  selection_fraction: 0.2
+dataset:
+  name: custom
+  variant: FLCHAIN
+  train_csv: ./data/raw/survival_public/flchain/flchain.csv
+  sha256: e20e77ce5cbd8bac9c5e25894dec667d988d92f08451e81466f2936f171d5379
+  duration: futime
+  event: death
+  landmark_days: 0
+  time_unit: days
+  sensitive_attr: sex
+  sensitive_mapping:
+    F: Female
+    M: Male
+  extra_attributes:
+  - AgeBand
+  event_mapping:
+    alive: 0
+    dead: 1
+  processed_dir: data/processed
+  raw_dir: data/raw
+  split:
+    train: 0.64
+    val: 0.16
+    test: 0.2
+  outcome_unit: not applicable
+model:
+  name: survival_forest
+  params:
+    n_estimators: 100
+    min_samples_leaf: 15
+    min_samples_split: 20
+  calibration: none
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+method:
+  name: baseline
+  params: {}
+posthoc:
+  survival_multicalibration:
+    censoring_strata:
+    - sex
+  survival_csd:
+    allow_linear_tail: true
+    n_samples: 128
+provenance:
+  implementation_sha256: 7e560562291d99b2e2957d55bcb98fab475bbc8591abf3a06acb0365efa94338

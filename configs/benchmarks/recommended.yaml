@@ -1,0 +1,363 @@
+base:
+  seed: 42
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+  dataset:
+    raw_dir: data/raw
+    processed_dir: data/processed
+  features:
+    include_sensitive: true
+  model:
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: true
+    secondary_sensitive: []
+    intersectional: []
+matrix:
+  datasets:
+  - name: adult
+    config:
+      dataset:
+        extra_attributes:
+        - race
+      features:
+        sensitive_combo:
+        - sex
+        - race
+      metrics:
+        secondary_sensitive:
+        - race
+        intersectional:
+        - - sex
+          - race
+  - compas
+  - german_credit
+  - synthetic
+  models:
+  - name: logreg
+  - name: hgb
+  methods:
+  - name: aif360_calibrated_eodds
+    config:
+      method:
+        params:
+          cost_constraint: weighted
+          threshold: 0.2373974013680924
+  - name: aif360_dp
+    config:
+      method:
+        params:
+          high_class_thresh: 0.99
+          low_class_thresh: 0.01
+          num_class_thresh: 100
+          num_roc_margin: 50
+          tol: 0.1
+  - name: aif360_eodds
+    config:
+      method:
+        params:
+          high_class_thresh: 0.99
+          low_class_thresh: 0.01
+          num_class_thresh: 100
+          num_roc_margin: 50
+          tol: 0.1
+  - aif360_eodds_lp
+  - name: aif360_eopp
+    config:
+      method:
+        params:
+          high_class_thresh: 0.99
+          low_class_thresh: 0.01
+          num_class_thresh: 100
+          num_roc_margin: 50
+          tol: 0.1
+  - name: cf_avg
+    config:
+      method:
+        params:
+          temperature: 1.0
+          use_logits: false
+          weight_source: conditional
+          weights: conditional
+  - name: cf_dro_kl_constrained
+    config:
+      method:
+        params:
+          target_metric: auroc
+          target_value: 0.9239637245959168
+          weight_source: empirical
+  - cf_sensitivity
+  - name: cf_swap
+    config:
+      method:
+        params:
+          reference: majority
+  - cf_worstcase_min
+  - name: deferral_delta
+    config:
+      method:
+        params:
+          coverage: 0.85
+          mode: default
+  - name: deferral_error_risk
+    config:
+      method:
+        params:
+          coverage: 0.85
+          mode: balanced
+          risk_mode: balanced
+  - name: deferral_uncertainty
+    config:
+      method:
+        params:
+          coverage: 0.85
+          signal: margin
+  - name: fairlearn_dp
+    config:
+      method:
+        params:
+          objective: balanced_accuracy
+          tol: 0.1
+  - name: fairlearn_eodds
+    config:
+      method:
+        params:
+          objective: balanced_accuracy
+  - name: fairlearn_eopp
+    config:
+      method:
+        params:
+          objective: balanced_accuracy
+          tol: 0.05
+  - name: postproc_cost_sensitive
+    config:
+      method:
+        params:
+          fn_cost: 5.0
+          fp_cost: 1.0
+  - name: postproc_dp
+    config:
+      method:
+        params:
+          objective: balanced_accuracy
+          opt_metric: balanced_accuracy
+          slack: 0.25
+          solver: slack_opt
+          tol: 0.25
+  - name: postproc_dp_randomized
+    config:
+      method:
+        params:
+          target_rate: 0.3429163787145819
+  - name: postproc_dp_reject_error
+    config:
+      method:
+        params:
+          coverage: 0.9
+          mode: balanced
+          slack: 0.0
+  - name: postproc_dp_reject_error_opt
+    config:
+      method:
+        params:
+          coverage: 0.9
+          mode: balanced
+          objective: balanced_accuracy
+          opt_metric: sensitivity
+          slack: 0.0
+  - name: postproc_dp_slack
+    config:
+      method:
+        params:
+          slack: 0.1
+  - name: postproc_dp_slack_opt
+    config:
+      method:
+        params:
+          objective: balanced_accuracy
+          opt_metric: sensitivity
+          slack: 0.25
+  - name: postproc_dp_slack_reject_error
+    config:
+      method:
+        params:
+          coverage: 0.9
+          mode: balanced
+          slack: 0.1
+  - name: postproc_dp_slack_reject_error_opt
+    config:
+      method:
+        params:
+          coverage: 0.9
+          mode: balanced
+          objective: balanced_accuracy
+          opt_metric: sensitivity
+          slack: 0.1
+  - name: postproc_eopp_randomized
+    config:
+      method:
+        params:
+          target_mode: max
+  - name: postproc_eopp_reject_error
+    config:
+      method:
+        params:
+          coverage: 0.9
+          mode: balanced
+  - name: postproc_eopp_reject_error_opt
+    config:
+      method:
+        params:
+          coverage: 0.9
+          mode: balanced
+          objective: balanced_accuracy
+          opt_metric: sensitivity
+          slack: 0.0
+  - name: postproc_eopp_slack
+    config:
+      method:
+        params:
+          slack: 0.08
+  - name: postproc_eopp_slack_opt
+    config:
+      method:
+        params:
+          objective: balanced_accuracy
+          opt_metric: sensitivity
+          slack: 0.25
+  - name: postproc_eopp_slack_reject_error
+    config:
+      method:
+        params:
+          coverage: 0.9
+          mode: balanced
+          slack: 0.1
+  - name: postproc_eopp_slack_reject_error_opt
+    config:
+      method:
+        params:
+          coverage: 0.9
+          mode: balanced
+          objective: balanced_accuracy
+          opt_metric: sensitivity
+          slack: 0.1
+  - name: postproc_eodds
+    config:
+      method:
+        params:
+          fpr_slack: 0.25
+          objective: balanced_accuracy
+          opt_metric: balanced_accuracy
+          slack: 0.25
+          solver: slack_opt
+          tol: 0.25
+  - name: postproc_eodds_randomized
+    config:
+      method:
+        params:
+          mode: mean
+  - name: postproc_eodds_reject_error
+    config:
+      method:
+        params:
+          coverage: 0.9
+          mode: balanced
+  - name: postproc_eodds_reject_error_opt
+    config:
+      method:
+        params:
+          coverage: 0.9
+          fpr_slack: 0.0
+          mode: balanced
+          objective: balanced_accuracy
+          opt_metric: sensitivity
+          slack: 0.0
+  - name: postproc_eodds_slack
+    config:
+      method:
+        params:
+          fpr_slack: 0.1
+          slack: 0.1
+  - name: postproc_eodds_slack_opt
+    config:
+      method:
+        params:
+          fpr_slack: 0.25
+          objective: balanced_accuracy
+          opt_metric: sensitivity
+          slack: 0.25
+  - name: postproc_eodds_slack_reject_error
+    config:
+      method:
+        params:
+          coverage: 0.9
+          fpr_slack: 0.1
+          mode: balanced
+          slack: 0.1
+  - name: postproc_eodds_slack_reject_error_opt
+    config:
+      method:
+        params:
+          coverage: 0.9
+          fpr_slack: 0.1
+          mode: balanced
+          objective: balanced_accuracy
+          opt_metric: sensitivity
+          slack: 0.1
+  - name: postproc_eopp
+    config:
+      method:
+        params:
+          objective: balanced_accuracy
+          opt_metric: balanced_accuracy
+          slack: 0.25
+          solver: slack_opt
+          tol: 0.25
+  - name: postproc_min_npv
+    config:
+      method:
+        params:
+          min_npv: 0.8
+  - name: postproc_min_ppv
+    config:
+      method:
+        params:
+          min_ppv: 0.3
+  - name: postproc_min_sensitivity
+    config:
+      method:
+        params:
+          min_tpr: 0.85
+  - name: postproc_min_sensitivity_reject_error
+    config:
+      method:
+        params:
+          coverage: 0.9
+          min_tpr: 0.9
+          mode: balanced
+  - name: postproc_min_specificity
+    config:
+      method:
+        params:
+          min_tnr: 0.7
+  - name: thresh_delta_aware
+    config:
+      method:
+        params:
+          alpha: 0.15
+          center_q: 0.5
+          mode: linear
+          q_high: 0.9
+          q_low: 0.1
+          thr_max: 0.99
+          thr_min: 0.01
+  seeds:
+  - 42
+  - 1337
+  - 9001

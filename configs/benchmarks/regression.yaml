@@ -1,0 +1,145 @@
+base:
+  seed: 42
+  features:
+    include_sensitive: false
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: false
+    secondary_sensitive: []
+    intersectional: []
+  reporting:
+    project:
+      name: Clinical Fairness Toolkit
+      intended_use: Retrospective research audit; no clinical deployment decision.
+      decision_consequence: No intervention is deployed. Metrics describe predictive
+        performance and disparity.
+    attestations: {}
+    frameworks:
+    - tripod_ai
+    report:
+      font_family: hybrid
+      small_group_gaps: include_with_warning
+  task:
+    type: regression
+matrix:
+  datasets:
+  - name: diabetes_progression
+    config:
+      dataset:
+        extra_attributes:
+        - AgeBand
+      metrics:
+        secondary_sensitive:
+        - AgeBand
+        intersectional:
+        - - sex
+          - AgeBand
+  - name: meps_expenditure
+    config:
+      dataset:
+        label: TOTEXP23
+        sensitive_attr: SEX
+        group_id: DUID
+        sample_weight: PERWT23F
+        extra_attributes:
+        - RACETHX
+        - AgeBand
+        age_column: AGE31X
+        predictor_columns:
+        - AGE31X
+        - EDUCYR
+        - HIDEG
+        - RTHLTH31
+        - MNHLTH31
+        - ADLHLP31
+        - IADLHP31
+        - ACTLIM31
+        - WLKLIM31
+        - HIBPDX
+        - CHDDX
+        - ANGIDX
+        - MIDX
+        - OHRTDX
+        - STRKDX
+        - EMPHDX
+        - CHBRON31
+        - CHOLDX
+        - CANCERDX
+        - DIABDX_M18
+        - ARTHDX
+        - ASTHDX
+        categorical_columns:
+        - HIDEG
+        - RTHLTH31
+        - MNHLTH31
+        - ADLHLP31
+        - IADLHP31
+        - ACTLIM31
+        - WLKLIM31
+        - HIBPDX
+        - CHDDX
+        - ANGIDX
+        - MIDX
+        - OHRTDX
+        - STRKDX
+        - EMPHDX
+        - CHBRON31
+        - CHOLDX
+        - CANCERDX
+        - DIABDX_M18
+        - ARTHDX
+        - ASTHDX
+      metrics:
+        secondary_sensitive:
+        - RACETHX
+        - AgeBand
+        intersectional:
+        - - SEX
+          - RACETHX
+      reporting:
+        project:
+          intended_use: Illustrative contemporaneous conditional-mean annual expenditure
+            audit using demographic, health-status, function and diagnosed-condition
+            variables; not a prospective start-of-year forecast or a measure of clinical
+            need.
+      task:
+        regression_estimand: mean
+      model:
+        fit_weight_normalization: mean_one
+      tuning:
+        scoring: rmse
+    models:
+    - name: tweedie
+      config:
+        model:
+          params:
+            power: 1.5
+            alpha: 0.1
+            link: log
+            solver: newton-cholesky
+            max_iter: 300
+    - &id001
+      name: ridge
+      config:
+        model:
+          params:
+            alpha: 1.0
+    - &id002
+      name: hgb_regressor
+      config:
+        model:
+          params:
+            max_iter: 100
+            max_leaf_nodes: 15
+            l2_regularization: 1.0
+  models:
+  - *id001
+  - *id002
+  methods:
+  - baseline
+  seeds:
+  - 42
+  - 1337
+  - 9001
+core_only: true
+output_dir: outputs/tasks/regression

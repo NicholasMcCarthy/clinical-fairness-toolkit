@@ -1,0 +1,94 @@
+base:
+  seed: 42
+  features:
+    include_sensitive: false
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: false
+    secondary_sensitive: []
+    intersectional: []
+  reporting:
+    project:
+      name: Clinical Fairness Toolkit
+      intended_use: Retrospective research audit; no clinical deployment decision.
+      decision_consequence: No intervention is deployed. Metrics describe predictive
+        performance and disparity.
+    attestations: {}
+    frameworks:
+    - tripod_ai
+    report:
+      font_family: hybrid
+      small_group_gaps: include_with_warning
+  task:
+    type: multiclass
+  dataset:
+    extra_attributes: []
+matrix:
+  datasets:
+  - name: diabetes_multiclass
+    config:
+      dataset:
+        extra_attributes:
+        - race
+        predictor_columns:
+        - age
+        - time_in_hospital
+        - num_lab_procedures
+        - num_procedures
+        - num_medications
+        - number_outpatient
+        - number_emergency
+        - number_inpatient
+        - number_diagnoses
+        - admission_type_id
+        - admission_source_id
+        - change
+        - diabetesMed
+        - insulin
+        - A1Cresult
+        categorical_columns:
+        - admission_type_id
+        - admission_source_id
+      metrics:
+        secondary_sensitive:
+        - race
+        intersectional:
+        - - gender
+          - race
+      reporting:
+        project:
+          prediction_horizon: Recorded early/later/no readmission after discharge
+          intended_use: Exploratory discharge-time readmission audit with a fixed
+            compact predictor set; no admission-time or clinical deployment claim.
+  - name: hcv
+    config:
+      dataset:
+        extra_attributes:
+        - AgeBand
+      metrics:
+        secondary_sensitive:
+        - AgeBand
+        intersectional:
+        - - Sex
+          - AgeBand
+  models:
+  - name: logreg
+    config:
+      model:
+        params:
+          C: 1.0
+  - name: hgb
+    config:
+      model:
+        params:
+          max_iter: 100
+          max_leaf_nodes: 15
+          l2_regularization: 1.0
+  methods:
+  - baseline
+  seeds:
+  - 42
+  - 1337
+  - 9001
+core_only: true
+output_dir: outputs/tasks/multiclass

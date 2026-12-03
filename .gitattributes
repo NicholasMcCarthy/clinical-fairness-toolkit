@@ -1,0 +1,4 @@
+# Evidence digests describe these exact bytes on every checkout platform.
+examples/reports/*.html -text
+examples/partial_reports/*.html -text
+*.pdf binary

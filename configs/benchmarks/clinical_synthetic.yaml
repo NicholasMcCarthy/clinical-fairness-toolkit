@@ -1,0 +1,42 @@
+# Small, illustrative clinical scenarios. No real patients or validated tests.
+base:
+  seed: 42
+  dataset:
+    name: synthetic
+    n: 5000
+  features:
+    include_sensitive: true
+  model:
+    name: logreg
+    params: {}
+    calibration: none
+  threshold:
+    strategy: auto
+  metrics:
+    min_group_n: 30
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+
+matrix:
+  seeds: [42]
+  datasets:
+    - name: synthetic
+      config:
+        dataset: {scenario: clinical_rule_in, variant: clinical_rule_in}
+    - name: synthetic
+      config:
+        dataset: {scenario: clinical_rule_out, variant: clinical_rule_out}
+    - name: synthetic
+      config:
+        dataset: {scenario: clinical_screening, variant: clinical_screening}
+    - name: synthetic
+      config:
+        dataset: {scenario: clinical_confirmatory, variant: clinical_confirmatory}
+    - name: synthetic
+      config:
+        dataset: {scenario: clinical_triage, variant: clinical_triage}
+  models:
+    - name: logreg
+  methods:
+    - baseline

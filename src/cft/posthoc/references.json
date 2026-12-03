@@ -1,0 +1,97 @@
+{
+  "putzel2022": {
+    "paper": "https://arxiv.org/abs/2201.04461",
+    "implementation_scope": "Independent class-transition LP; SciPy replaces upstream CVXPY.",
+    "code_reused": false,
+    "repository": "https://github.com/scotthlee/fairness",
+    "commit": "c622cdce2b0a5d76aaeaa63fac1ba77e2f51b69a",
+    "license_observation": "Apache-2.0",
+    "reference_file": "balancers.py",
+    "code": "https://github.com/scotthlee/fairness/blob/c622cdce2b0a5d76aaeaa63fac1ba77e2f51b69a/balancers.py"
+  },
+  "alghamdi2022": {
+    "paper": "https://proceedings.neurips.cc/paper_files/paper/2022/file/fd5013ea0c3f96931dec77174eaf9d80-Paper-Conference.pdf",
+    "implementation_scope": "Independent KL(q||p) dual; SciPy L-BFGS replaces TensorFlow/ADMM. Native attribute-aware DP; conditional-score EO requires explicit assumption.",
+    "code_reused": false,
+    "repository": "https://github.com/HsiangHsu/Fair-Projection",
+    "commit": "5f478cafbc2e9f6d07d58636bc677ea269c1b905",
+    "license_observation": "MIT",
+    "reference_file": "fair-projection/enem/multi-group-multi-class/GroupFair.py",
+    "code": "https://github.com/HsiangHsu/Fair-Projection/blob/5f478cafbc2e9f6d07d58636bc677ea269c1b905/fair-projection/enem/multi-group-multi-class/GroupFair.py"
+  },
+  "xian2023": {
+    "paper": "https://proceedings.mlr.press/v202/xian23b.html",
+    "implementation_scope": "DP empirical Bayes-cost LP, shared with attribute-aware LinearPost; not an independent source of benchmark evidence.",
+    "code_reused": false,
+    "repository": "https://github.com/uiuctml/fair-classification",
+    "commit": "92ca8b3367d307a2030ec4361036ed659923c28c",
+    "license_observation": "MIT",
+    "reference_file": "postprocess.py",
+    "code": "https://github.com/uiuctml/fair-classification/blob/92ca8b3367d307a2030ec4361036ed659923c28c/postprocess.py"
+  },
+  "xian2024": {
+    "paper": "https://arxiv.org/abs/2405.04025",
+    "implementation_scope": "Independent attribute-aware primal/dual LP with SciPy HiGHS. No attribute-blind auxiliary group predictor is implemented.",
+    "code_reused": false,
+    "repository": "https://github.com/uiuctml/fair-classification",
+    "commit": "92ca8b3367d307a2030ec4361036ed659923c28c",
+    "license_observation": "MIT",
+    "reference_file": "postprocess.py",
+    "code": "https://github.com/uiuctml/fair-classification/blob/92ca8b3367d307a2030ec4361036ed659923c28c/postprocess.py"
+  },
+  "chzhen2020": {
+    "paper": "https://arxiv.org/abs/2006.07286",
+    "implementation_scope": "Independent empirical quantile barycenter from the 2020 paper. Repository is a related 2024 implementation, not original 2020 code; privacy mechanism not ported; no differential privacy claim.",
+    "code_reused": false,
+    "repository": "https://github.com/rxian/fair-regression",
+    "commit": "1b51ad7fb2389fb957699593850b9d7f6e164d92",
+    "license_observation": "MIT",
+    "reference_file": "postprocess.py",
+    "code": "https://github.com/rxian/fair-regression/blob/1b51ad7fb2389fb957699593850b9d7f6e164d92/postprocess.py"
+  },
+  "chzhen2022": {
+    "paper": "https://doi.org/10.1214/22-AOS2198",
+    "implementation_scope": "Independent partial repair, retaining sqrt(alpha) of original prediction; related transport code inspected.",
+    "code_reused": false,
+    "repository": "https://github.com/rxian/fair-regression",
+    "commit": "1b51ad7fb2389fb957699593850b9d7f6e164d92",
+    "license_observation": "MIT",
+    "reference_file": "postprocess.py",
+    "code": "https://github.com/rxian/fair-regression/blob/1b51ad7fb2389fb957699593850b9d7f6e164d92/postprocess.py"
+  },
+  "romano2020": {
+    "paper": "https://hdsr.mitpress.mit.edu/pub/qedrwcz3/release/8",
+    "implementation_scope": "Independent symmetric Mondrian split-conformal residuals, not the quantile-regressor training implementation. Optional cluster-maximum calibration; nonuniform survey weights rejected.",
+    "code_reused": false,
+    "repository": "https://github.com/yromano/cqr",
+    "commit": "37eeb0604cc57efc40b84e3539e8cfa8f09e30c1",
+    "license_observation": "NOASSERTION",
+    "reference_file": "nonconformist/icp.py",
+    "code": "https://github.com/yromano/cqr/blob/37eeb0604cc57efc40b84e3539e8cfa8f09e30c1/nonconformist/icp.py"
+  },
+  "qi2024": {
+    "paper": "https://proceedings.mlr.press/v235/qi24a.html",
+    "implementation_scope": "Independent NumPy CSD KM sampling and quantile residual correction; patient-count rank correction and explicit tail opt-in are documented adaptations. No unconditional concordance or subgroup-parity guarantee.",
+    "code_reused": false,
+    "repository": "https://github.com/shi-ang/MakeSurvivalCalibratedAgain",
+    "commit": "08af6b5e950691daa27446bff74adb83c49659ba",
+    "license_observation": "MIT",
+    "reference_file": "icp/error_functions.py",
+    "code": "https://github.com/shi-ang/MakeSurvivalCalibratedAgain/blob/08af6b5e950691daa27446bff74adb83c49659ba/icp/error_functions.py"
+  },
+  "zhao2023": {
+    "paper": "https://ecmlpkdd-storage.s3.eu-central-1.amazonaws.com/preprints/2023/ads_demo/lncs14174449.pdf",
+    "implementation_scope": "Equation-derived sensitive-input curve averaging with an explicit external NPZ report adapter and paired observed-input source-model baseline. Native audit-excluded models cannot supply a meaningful source. No causal or observed-group DP guarantee.",
+    "code_reused": false,
+    "repository": "https://github.com/noorazhaoz/EquiSurv",
+    "commit": "ca69026c5b71c0d3d395e6cd1d394fc2977716de",
+    "license_observation": "not declared",
+    "reference_file": "README.md",
+    "code": "https://github.com/noorazhaoz/EquiSurv/blob/ca69026c5b71c0d3d395e6cd1d394fc2977716de/README.md"
+  },
+  "ye2025": {
+    "paper": "https://arxiv.org/html/2405.15948v4",
+    "implementation_scope": "No official implementation identified. Independent jackknife-KM residual boosting for a finite primary-group/original-score-bin auditor class. Not the full universal-adaptability estimator; isotonic horizon repair may change calibration.",
+    "code_reused": false
+  }
+}

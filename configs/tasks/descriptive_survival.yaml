@@ -1,0 +1,32 @@
+task:
+  type: survival
+inputs:
+  mode: descriptive
+  evaluation_csv: data/cohort.csv
+dataset:
+  name: custom
+  sensitive_attr: Sex
+  extra_attributes:
+  - AgeBand
+  duration: time
+  event: event
+  time_unit: days
+metrics:
+  min_group_n: 30
+  secondary_sensitive:
+  - AgeBand
+  intersectional:
+  - - Sex
+    - AgeBand
+reporting:
+  methods:
+  - baseline
+  project:
+    name: Dataset descriptive audit
+    intended_use: ''
+    target_population: ''
+    clinical_setting: ''
+  attestations: {}
+  report:
+    output_dir: outputs/descriptive/survival
+    font_family: hybrid

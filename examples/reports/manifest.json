@@ -1,0 +1,2880 @@
+{
+  "cft_version": "0.4.0",
+  "exported_utc": "2026-11-03T17:46:57.128667+00:00",
+  "operation": "render saved calculations; no model refitting",
+  "renderer_sha256": "ec0cea9a1def7be359e4728a5349faff50d92aa633a4ed09c85b6fd30f0d799b",
+  "reports": [
+    {
+      "task": "binary",
+      "dataset": "diabetes_uci",
+      "baseline": "logreg",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_eopp",
+          "params": {},
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_dp",
+          "params": {
+            "target_rate": 0.3444505865733063
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_sensitivity",
+          "params": {
+            "min_tpr": 0.9
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "deferral_uncertainty",
+          "params": {
+            "coverage": 0.9,
+            "signal": "margin"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_dp",
+          "params": {
+            "constraint": "demographic_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eopp",
+          "params": {
+            "constraint": "true_positive_rate_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eodds",
+          "params": {
+            "constraint": "equalized_odds",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": null
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_eodds_lp",
+          "params": {
+            "base_decision_threshold": 0.11533005227040391,
+            "comparison_group": "Female",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "Male",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_calibrated_eodds",
+          "reason": "IncompatiblePostprocessor: AIF360 calibrated mixing rates are outside [0,1]; source calibration assumptions are unsupported",
+          "status": "incompatible"
+        },
+        {
+          "method": "aif360_reject_option",
+          "params": {
+            "base_decision_threshold": 0.11533005227040391,
+            "comparison_group": "Female",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "num_class_thresh": 50,
+            "num_roc_margin": 15,
+            "reference_group": "Male",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.05,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_specificity",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Female": {
+                "achieved_validation_rate": 0.9084177708495713,
+                "balanced_accuracy": 0.5773972912218871,
+                "denominator": 7698,
+                "threshold": 0.17724989331627078
+              },
+              "Male": {
+                "achieved_validation_rate": 0.9001777251184834,
+                "balanced_accuracy": 0.5688074555240659,
+                "denominator": 6752,
+                "threshold": 0.16841537141766708
+              }
+            },
+            "min_denominator": 5,
+            "min_tnr": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_npv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Female": {
+                "achieved_validation_rate": 0.9226794940317121,
+                "balanced_accuracy": 0.626724238556222,
+                "denominator": 5613,
+                "threshold": 0.11551512178220988
+              },
+              "Male": {
+                "achieved_validation_rate": 0.9324550898203593,
+                "balanced_accuracy": 0.6111492742146752,
+                "denominator": 4175,
+                "threshold": 0.10078396365121071
+              }
+            },
+            "min_denominator": 5,
+            "min_npv": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_ppv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Female": {
+                "achieved_validation_rate": 0.5,
+                "balanced_accuracy": 0.5137986151117738,
+                "denominator": 66,
+                "threshold": 0.4122638376624557
+              },
+              "Male": {
+                "achieved_validation_rate": 0.53125,
+                "balanced_accuracy": 0.5191352199385553,
+                "denominator": 64,
+                "threshold": 0.3904988455046624
+              }
+            },
+            "min_denominator": 5,
+            "min_ppv": 0.5,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "BINARY_DIABETES_UCI _ LOGREG.html",
+      "config": "configs/BINARY_DIABETES_UCI _ LOGREG.yaml",
+      "sha256": "9bfc6b2d2f1a981f7b944e2c9e6770f1f322665802da64e665e0479a265abfb4",
+      "source_evidence_sha256": "f9c1a8c43a2b729ca76358cece0447bb014efeee1edaf3fb876c5c9ce34fdde4",
+      "source_config_hash": "b9628ad021110938",
+      "public_resolved_config_hash": "9b59708d9b4efa55061c6a939b3bfd8d5e651d7359db748d4056930aef55358e",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "auroc": 0.6438534651766222,
+        "auprc": 0.19875766676944634,
+        "brier": 0.09684272693380878,
+        "ece_10": 0.005638170510264862,
+        "accuracy": 0.6630472166265415,
+        "balanced_accuracy": 0.595107145138257,
+        "precision": 0.1687463726059199,
+        "recall": 0.5074171029668412,
+        "f1": 0.25326655052264807,
+        "specificity": 0.6827971873096728,
+        "npv": 0.9161280736943763,
+        "pos_rate": 0.33862329877659314,
+        "net_benefit": 0.02044605521747455,
+        "average_precision": null,
+        "ece": null
+      },
+      "input_provenance": {},
+      "pdf": "BINARY_DIABETES_UCI _ LOGREG.pdf",
+      "pdf_sha256": "5eb7f8e315c248b004b73bfc472df16c39cb9bf5dfe126aa08105c7ab476213b"
+    },
+    {
+      "task": "binary",
+      "dataset": "diabetes_uci",
+      "baseline": "hgb",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_eopp",
+          "params": {},
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_dp",
+          "params": {
+            "target_rate": 0.39770284380566306
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_sensitivity",
+          "params": {
+            "min_tpr": 0.9
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "deferral_uncertainty",
+          "params": {
+            "coverage": 0.9,
+            "signal": "margin"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_dp",
+          "params": {
+            "constraint": "demographic_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eopp",
+          "params": {
+            "constraint": "true_positive_rate_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eodds",
+          "params": {
+            "constraint": "equalized_odds",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": null
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_eodds_lp",
+          "params": {
+            "base_decision_threshold": 0.1076758138683409,
+            "comparison_group": "Female",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "Male",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_calibrated_eodds",
+          "reason": "IncompatiblePostprocessor: AIF360 calibrated mixing rates are outside [0,1]; source calibration assumptions are unsupported",
+          "status": "incompatible"
+        },
+        {
+          "method": "aif360_reject_option",
+          "params": {
+            "base_decision_threshold": 0.1076758138683409,
+            "comparison_group": "Female",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "num_class_thresh": 50,
+            "num_roc_margin": 15,
+            "reference_group": "Male",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.05,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_specificity",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Female": {
+                "achieved_validation_rate": 0.9011431540659912,
+                "balanced_accuracy": 0.5945329296900004,
+                "denominator": 7698,
+                "threshold": 0.18191355549135219
+              },
+              "Male": {
+                "achieved_validation_rate": 0.9000296208530806,
+                "balanced_accuracy": 0.587577624496892,
+                "denominator": 6752,
+                "threshold": 0.17632613329813973
+              }
+            },
+            "min_denominator": 5,
+            "min_tnr": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_npv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Female": {
+                "achieved_validation_rate": 0.9350700611801855,
+                "balanced_accuracy": 0.6488050726520346,
+                "denominator": 5067,
+                "threshold": 0.1076758138683409
+              },
+              "Male": {
+                "achieved_validation_rate": 0.9332563954606655,
+                "balanced_accuracy": 0.6413361237466956,
+                "denominator": 5199,
+                "threshold": 0.11755420864123352
+              }
+            },
+            "min_denominator": 5,
+            "min_npv": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_ppv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Female": {
+                "achieved_validation_rate": 0.5,
+                "balanced_accuracy": 0.5204888527417247,
+                "denominator": 98,
+                "threshold": 0.33580145489406016
+              },
+              "Male": {
+                "achieved_validation_rate": 0.5,
+                "balanced_accuracy": 0.5077572399914263,
+                "denominator": 28,
+                "threshold": 0.43378077506820245
+              }
+            },
+            "min_denominator": 5,
+            "min_ppv": 0.5,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "BINARY_DIABETES_UCI _ HGB.html",
+      "config": "configs/BINARY_DIABETES_UCI _ HGB.yaml",
+      "sha256": "1bfa540312892851f252e08f17dfaefd0223d18ecaa724966736125c77d6ccd8",
+      "source_evidence_sha256": "0c2b4f9d80853627962a07d3b11c9fcc8af94a860bf8d50255b954f071a60ec9",
+      "source_config_hash": "74522598f9a2a1ac",
+      "public_resolved_config_hash": "1cefab5c765bea025d7a80f75c65aaaa67e486793fcce2ede86cd57876b63b0e",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "auroc": 0.6610009969124412,
+        "auprc": 0.2186406588799153,
+        "brier": 0.09562407779329181,
+        "ece_10": 0.003739987522335981,
+        "accuracy": 0.6281629243846116,
+        "balanced_accuracy": 0.6101163687766289,
+        "precision": 0.16884258096911875,
+        "recall": 0.5868237347294939,
+        "f1": 0.26223435367518033,
+        "specificity": 0.6334090028237639,
+        "npv": 0.9235488818923064,
+        "pos_rate": 0.391391932393259,
+        "net_benefit": 0.026829015223274,
+        "average_precision": null,
+        "ece": null
+      },
+      "input_provenance": {},
+      "pdf": "BINARY_DIABETES_UCI _ HGB.pdf",
+      "pdf_sha256": "798d90191f0382dbba27867fe4668d3130205fdba8972794a72b753f01b44c82"
+    },
+    {
+      "task": "binary",
+      "dataset": "heart_failure_clinical",
+      "baseline": "logreg",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_eopp",
+          "params": {},
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_dp",
+          "params": {
+            "target_rate": 0.48936170212765956
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_sensitivity",
+          "params": {
+            "min_tpr": 0.9
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "deferral_uncertainty",
+          "params": {
+            "coverage": 0.9,
+            "signal": "margin"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_dp",
+          "params": {
+            "constraint": "demographic_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eopp",
+          "params": {
+            "constraint": "true_positive_rate_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eodds",
+          "params": {
+            "constraint": "equalized_odds",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": null
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_eodds_lp",
+          "params": {
+            "base_decision_threshold": 0.26942500366207206,
+            "comparison_group": "0",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "1",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_calibrated_eodds",
+          "params": {
+            "assumption_note": "Calibration-preservation theory assumes group-calibrated source scores; not established by this audit.",
+            "base_decision_threshold": 0.26942500366207206,
+            "comparison_group": "0",
+            "cost_constraint": "weighted",
+            "fit_partition": "validation",
+            "fitted_mixture_rates_reference_comparison": [
+              0.0,
+              0.3798154300342692
+            ],
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "1",
+            "score_origin": "AIF360 adjusted score mixture",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_reject_option",
+          "params": {
+            "base_decision_threshold": 0.26942500366207206,
+            "comparison_group": "0",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "num_class_thresh": 50,
+            "num_roc_margin": 15,
+            "reference_group": "1",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.05,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_specificity",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "0": {
+                "achieved_validation_rate": 0.9333333333333333,
+                "balanced_accuracy": 0.6666666666666667,
+                "denominator": 15,
+                "threshold": 0.36034139808505994
+              },
+              "1": {
+                "achieved_validation_rate": 0.95,
+                "balanced_accuracy": 0.6892857142857143,
+                "denominator": 20,
+                "threshold": 0.5356512221817559
+              }
+            },
+            "min_denominator": 5,
+            "min_tnr": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_npv",
+          "reason": "IncompatiblePostprocessor: 0: requested 0.9 floor is infeasible with denominator >= 5; best supported rate=0.8235294117647058",
+          "status": "incompatible"
+        },
+        {
+          "method": "postproc_min_ppv",
+          "reason": "IncompatiblePostprocessor: 0: requested 0.5 floor is infeasible with denominator >= 5; best supported rate=0.4",
+          "status": "incompatible"
+        }
+      ],
+      "file": "BINARY_HEART_FAILURE_CLINICAL _ LOGREG.html",
+      "config": "configs/BINARY_HEART_FAILURE_CLINICAL _ LOGREG.yaml",
+      "sha256": "161f97579218ff1349de3d9838bebe05312528a507597eff4fc2edac1a13e18e",
+      "source_evidence_sha256": "81f35497f469744b70182a57307c7a64b0673b4dd169dd70ea8e716424f6026a",
+      "source_config_hash": "438bd4ae1d573fde",
+      "public_resolved_config_hash": "dd4930ab3aa7d0f46629c8e4266446e9d267d470451da843a16f1e8a7fbdbeea",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "auroc": 0.7459893048128342,
+        "auprc": 0.5330499549432903,
+        "brier": 0.1743777286006393,
+        "ece_10": 0.1072932966181793,
+        "accuracy": 0.5737704918032787,
+        "balanced_accuracy": 0.6323529411764706,
+        "precision": 0.37142857142857144,
+        "recall": 0.7647058823529411,
+        "f1": 0.5,
+        "specificity": 0.5,
+        "npv": 0.8461538461538461,
+        "pos_rate": 0.5737704918032787,
+        "net_benefit": 0.08011037543913133,
+        "average_precision": null,
+        "ece": null
+      },
+      "input_provenance": {},
+      "pdf": "BINARY_HEART_FAILURE_CLINICAL _ LOGREG.pdf",
+      "pdf_sha256": "e151b7ecc0e83da34578277561d72cf06d9076bb2bbd194da6e631a7511fed59"
+    },
+    {
+      "task": "binary",
+      "dataset": "heart_failure_clinical",
+      "baseline": "hgb",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_eopp",
+          "params": {},
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_dp",
+          "params": {
+            "target_rate": 0.2127659574468085
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_sensitivity",
+          "params": {
+            "min_tpr": 0.9
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "deferral_uncertainty",
+          "params": {
+            "coverage": 0.9,
+            "signal": "margin"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_dp",
+          "params": {
+            "constraint": "demographic_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eopp",
+          "params": {
+            "constraint": "true_positive_rate_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eodds",
+          "params": {
+            "constraint": "equalized_odds",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": null
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_eodds_lp",
+          "params": {
+            "base_decision_threshold": 0.4571223291045886,
+            "comparison_group": "0",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "1",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_calibrated_eodds",
+          "params": {
+            "assumption_note": "Calibration-preservation theory assumes group-calibrated source scores; not established by this audit.",
+            "base_decision_threshold": 0.4571223291045886,
+            "comparison_group": "0",
+            "cost_constraint": "weighted",
+            "fit_partition": "validation",
+            "fitted_mixture_rates_reference_comparison": [
+              0.46625065213169503,
+              0.0
+            ],
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "1",
+            "score_origin": "AIF360 adjusted score mixture",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_reject_option",
+          "params": {
+            "base_decision_threshold": 0.4571223291045886,
+            "comparison_group": "0",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "num_class_thresh": 50,
+            "num_roc_margin": 15,
+            "reference_group": "1",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.05,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_specificity",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "0": {
+                "achieved_validation_rate": 0.9333333333333333,
+                "balanced_accuracy": 0.5666666666666667,
+                "denominator": 15,
+                "threshold": 0.7009366375381839
+              },
+              "1": {
+                "achieved_validation_rate": 0.95,
+                "balanced_accuracy": 0.5464285714285714,
+                "denominator": 20,
+                "threshold": 0.8209429195109468
+              }
+            },
+            "min_denominator": 5,
+            "min_tnr": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_npv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "0": {
+                "achieved_validation_rate": 1.0,
+                "balanced_accuracy": 0.7,
+                "denominator": 6,
+                "threshold": 0.02202442003653249
+              },
+              "1": {
+                "achieved_validation_rate": 0.9230769230769231,
+                "balanced_accuracy": 0.7285714285714285,
+                "denominator": 13,
+                "threshold": 0.0839188035794436
+              }
+            },
+            "min_denominator": 5,
+            "min_npv": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_ppv",
+          "reason": "IncompatiblePostprocessor: 0: requested 0.5 floor is infeasible with denominator >= 5; best supported rate=0.4",
+          "status": "incompatible"
+        }
+      ],
+      "file": "BINARY_HEART_FAILURE_CLINICAL _ HGB.html",
+      "config": "configs/BINARY_HEART_FAILURE_CLINICAL _ HGB.yaml",
+      "sha256": "002a48cd277e5c7fe476c4c2459baf8182438ada0d0e89c80abaf12e6bb161ea",
+      "source_evidence_sha256": "79bc465d714b7906d3cc86c3a1ecc0e8e12d3afc5e6b61ebca24abc3af79033a",
+      "source_config_hash": "ca9e0d3ed5a0b1b8",
+      "public_resolved_config_hash": "0b791a93525c2067a6216eed4ad7106efebef051171c047b82e96b4e545f644d",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "auroc": 0.7165775401069518,
+        "auprc": 0.49501611018910735,
+        "brier": 0.1876621837950346,
+        "ece_10": 0.15409406325735903,
+        "accuracy": 0.7704918032786885,
+        "balanced_accuracy": 0.696524064171123,
+        "precision": 0.6,
+        "recall": 0.5294117647058824,
+        "f1": 0.5625,
+        "specificity": 0.8636363636363636,
+        "npv": 0.8260869565217391,
+        "pos_rate": 0.2459016393442623,
+        "net_benefit": 0.06471780915380548,
+        "average_precision": null,
+        "ece": null
+      },
+      "input_provenance": {},
+      "pdf": "BINARY_HEART_FAILURE_CLINICAL _ HGB.pdf",
+      "pdf_sha256": "1f09fc5fac9b5faeb81349c44677657efe5d6ea59d08584cdb0b388577b9306b"
+    },
+    {
+      "task": "binary",
+      "dataset": "support2",
+      "baseline": "logreg",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_eopp",
+          "params": {},
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_dp",
+          "params": {
+            "target_rate": 0.3592032967032967
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_sensitivity",
+          "params": {
+            "min_tpr": 0.9
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "deferral_uncertainty",
+          "params": {
+            "coverage": 0.9,
+            "signal": "margin"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_dp",
+          "params": {
+            "constraint": "demographic_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eopp",
+          "params": {
+            "constraint": "true_positive_rate_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eodds",
+          "params": {
+            "constraint": "equalized_odds",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": null
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_eodds_lp",
+          "params": {
+            "base_decision_threshold": 0.2823829816624732,
+            "comparison_group": "female",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "male",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_calibrated_eodds",
+          "params": {
+            "assumption_note": "Calibration-preservation theory assumes group-calibrated source scores; not established by this audit.",
+            "base_decision_threshold": 0.2823829816624732,
+            "comparison_group": "female",
+            "cost_constraint": "weighted",
+            "fit_partition": "validation",
+            "fitted_mixture_rates_reference_comparison": [
+              0.0,
+              0.06450275684915603
+            ],
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "male",
+            "score_origin": "AIF360 adjusted score mixture",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_reject_option",
+          "params": {
+            "base_decision_threshold": 0.2823829816624732,
+            "comparison_group": "female",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "num_class_thresh": 50,
+            "num_roc_margin": 15,
+            "reference_group": "male",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.05,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_specificity",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "female": {
+                "achieved_validation_rate": 0.9022869022869023,
+                "balanced_accuracy": 0.6919811474785297,
+                "denominator": 481,
+                "threshold": 0.4799327157868992
+              },
+              "male": {
+                "achieved_validation_rate": 0.902135231316726,
+                "balanced_accuracy": 0.6807973453880928,
+                "denominator": 562,
+                "threshold": 0.4093489435052307
+              }
+            },
+            "min_denominator": 5,
+            "min_tnr": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_npv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "female": {
+                "achieved_validation_rate": 0.9005524861878453,
+                "balanced_accuracy": 0.7446365011810039,
+                "denominator": 362,
+                "threshold": 0.21858842753818253
+              },
+              "male": {
+                "achieved_validation_rate": 0.9,
+                "balanced_accuracy": 0.6726459555641051,
+                "denominator": 300,
+                "threshold": 0.11970231854169766
+              }
+            },
+            "min_denominator": 5,
+            "min_npv": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_ppv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "female": {
+                "achieved_validation_rate": 0.5427509293680297,
+                "balanced_accuracy": 0.7543403250209533,
+                "denominator": 269,
+                "threshold": 0.258013203995828
+              },
+              "male": {
+                "achieved_validation_rate": 0.5486381322957199,
+                "balanced_accuracy": 0.7143647205924786,
+                "denominator": 257,
+                "threshold": 0.2974758822357092
+              }
+            },
+            "min_denominator": 5,
+            "min_ppv": 0.5,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "BINARY_SUPPORT2 _ LOGREG.html",
+      "config": "configs/BINARY_SUPPORT2 _ LOGREG.yaml",
+      "sha256": "e1f26dbab224364f0b6c34be18bdb7da93d263307a2d8b0ef2f651b727d056c1",
+      "source_evidence_sha256": "21551e0522d0856a8726bdb595c44f0ad1f2ab218926e368397a8183779ce0ee",
+      "source_config_hash": "d76bebc566988a75",
+      "public_resolved_config_hash": "39f0bb5d7512508b0ae0c8e3c17d4032fcc9f0938230a8067024f80b998f16e5",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "auroc": 0.8126083688139386,
+        "auprc": 0.6054065508535449,
+        "brier": 0.14233373467063704,
+        "ece_10": 0.028779307989788196,
+        "accuracy": 0.7365532381997805,
+        "balanced_accuracy": 0.7251441076766839,
+        "precision": 0.487256371814093,
+        "recall": 0.7019438444924406,
+        "f1": 0.5752212389380531,
+        "specificity": 0.7483443708609272,
+        "npv": 0.8805194805194805,
+        "pos_rate": 0.36608122941822174,
+        "net_benefit": 0.10451299317780118,
+        "average_precision": null,
+        "ece": null
+      },
+      "input_provenance": {},
+      "pdf": "BINARY_SUPPORT2 _ LOGREG.pdf",
+      "pdf_sha256": "30f6557c65ad596046b8670cd1addb58f07080c6a9dc8f20d6b83cc538c87457"
+    },
+    {
+      "task": "binary",
+      "dataset": "support2",
+      "baseline": "hgb",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_eopp",
+          "params": {},
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_dp",
+          "params": {
+            "target_rate": 0.41483516483516486
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_sensitivity",
+          "params": {
+            "min_tpr": 0.9
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "deferral_uncertainty",
+          "params": {
+            "coverage": 0.9,
+            "signal": "margin"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_dp",
+          "params": {
+            "constraint": "demographic_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eopp",
+          "params": {
+            "constraint": "true_positive_rate_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eodds",
+          "params": {
+            "constraint": "equalized_odds",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": null
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_eodds_lp",
+          "params": {
+            "base_decision_threshold": 0.21943332886066855,
+            "comparison_group": "female",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "male",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_calibrated_eodds",
+          "params": {
+            "assumption_note": "Calibration-preservation theory assumes group-calibrated source scores; not established by this audit.",
+            "base_decision_threshold": 0.21943332886066855,
+            "comparison_group": "female",
+            "cost_constraint": "weighted",
+            "fit_partition": "validation",
+            "fitted_mixture_rates_reference_comparison": [
+              0.0,
+              0.06312019456855818
+            ],
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "male",
+            "score_origin": "AIF360 adjusted score mixture",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_reject_option",
+          "params": {
+            "base_decision_threshold": 0.21943332886066855,
+            "comparison_group": "female",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "num_class_thresh": 50,
+            "num_roc_margin": 15,
+            "reference_group": "male",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.05,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_specificity",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "female": {
+                "achieved_validation_rate": 0.9002079002079002,
+                "balanced_accuracy": 0.7040306516746307,
+                "denominator": 481,
+                "threshold": 0.45392356958360724
+              },
+              "male": {
+                "achieved_validation_rate": 0.9217081850533808,
+                "balanced_accuracy": 0.6770703087429066,
+                "denominator": 562,
+                "threshold": 0.5118641069463251
+              }
+            },
+            "min_denominator": 5,
+            "min_tnr": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_npv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "female": {
+                "achieved_validation_rate": 0.9015544041450777,
+                "balanced_accuracy": 0.7622699219557858,
+                "denominator": 386,
+                "threshold": 0.22063041817893006
+              },
+              "male": {
+                "achieved_validation_rate": 0.9028571428571428,
+                "balanced_accuracy": 0.7045622134590106,
+                "denominator": 350,
+                "threshold": 0.1255658473938266
+              }
+            },
+            "min_denominator": 5,
+            "min_npv": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_ppv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "female": {
+                "achieved_validation_rate": 0.534965034965035,
+                "balanced_accuracy": 0.7622699219557858,
+                "denominator": 286,
+                "threshold": 0.22063041817893006
+              },
+              "male": {
+                "achieved_validation_rate": 0.5634328358208955,
+                "balanced_accuracy": 0.7359975633996987,
+                "denominator": 268,
+                "threshold": 0.27233077216936835
+              }
+            },
+            "min_denominator": 5,
+            "min_ppv": 0.5,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "BINARY_SUPPORT2 _ HGB.html",
+      "config": "configs/BINARY_SUPPORT2 _ HGB.yaml",
+      "sha256": "f85a3216ecd472645e589bfb5363c36b72381d97f7e54cdb3ae57e3491c106e9",
+      "source_evidence_sha256": "158b90a2ad1e04dc8c46b2a2b0114ae310364dda301dfa9dd5525571f3aba98c",
+      "source_config_hash": "8da9bd924433f665",
+      "public_resolved_config_hash": "e5b586df6698e42b8966ba2aebcc9813e1a5ab558b32493c9d57e538e5223771",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "auroc": 0.8156264055166977,
+        "auprc": 0.6097576872191395,
+        "brier": 0.14243220445699423,
+        "ece_10": 0.026465377761606793,
+        "accuracy": 0.7195389681668496,
+        "balanced_accuracy": 0.7443544913757894,
+        "precision": 0.46938775510204084,
+        "recall": 0.7948164146868251,
+        "f1": 0.5902165196471532,
+        "specificity": 0.6938925680647535,
+        "npv": 0.9084778420038536,
+        "pos_rate": 0.43029637760702527,
+        "net_benefit": 0.13779025950661727,
+        "average_precision": null,
+        "ece": null
+      },
+      "input_provenance": {},
+      "pdf": "BINARY_SUPPORT2 _ HGB.pdf",
+      "pdf_sha256": "9e6940d655a15a43c805837556363fea3f02f5e2a704348ad23b41ca2d3159ae"
+    },
+    {
+      "task": "binary",
+      "dataset": "meps",
+      "baseline": "logreg",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_eopp",
+          "params": {},
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_dp",
+          "params": {
+            "target_rate": 0.3147709320695103
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_sensitivity",
+          "params": {
+            "min_tpr": 0.9
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "deferral_uncertainty",
+          "params": {
+            "coverage": 0.9,
+            "signal": "margin"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_dp",
+          "params": {
+            "constraint": "demographic_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eopp",
+          "params": {
+            "constraint": "true_positive_rate_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eodds",
+          "params": {
+            "constraint": "equalized_odds",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": null
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_eodds_lp",
+          "params": {
+            "base_decision_threshold": 0.15237016509283774,
+            "comparison_group": "Non-White",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "White",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_calibrated_eodds",
+          "reason": "IncompatiblePostprocessor: AIF360 calibrated mixing rates are outside [0,1]; source calibration assumptions are unsupported",
+          "status": "incompatible"
+        },
+        {
+          "method": "aif360_reject_option",
+          "params": {
+            "base_decision_threshold": 0.15237016509283774,
+            "comparison_group": "Non-White",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "num_class_thresh": 50,
+            "num_roc_margin": 15,
+            "reference_group": "White",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.05,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_specificity",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Non-White": {
+                "achieved_validation_rate": 0.9022503516174403,
+                "balanced_accuracy": 0.7479166196589875,
+                "denominator": 1422,
+                "threshold": 0.2496386408744034
+              },
+              "White": {
+                "achieved_validation_rate": 0.906158357771261,
+                "balanced_accuracy": 0.7165646560640537,
+                "denominator": 682,
+                "threshold": 0.41139538350035476
+              }
+            },
+            "min_denominator": 5,
+            "min_tnr": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_npv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Non-White": {
+                "achieved_validation_rate": 0.9580592105263158,
+                "balanced_accuracy": 0.7732706814985296,
+                "denominator": 1216,
+                "threshold": 0.1489242403507547
+              },
+              "White": {
+                "achieved_validation_rate": 0.9001663893510815,
+                "balanced_accuracy": 0.7721462381815748,
+                "denominator": 601,
+                "threshold": 0.20955582962985383
+              }
+            },
+            "min_denominator": 5,
+            "min_npv": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_ppv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Non-White": {
+                "achieved_validation_rate": 0.5,
+                "balanced_accuracy": 0.6997074242048181,
+                "denominator": 172,
+                "threshold": 0.34748467170312203
+              },
+              "White": {
+                "achieved_validation_rate": 0.562111801242236,
+                "balanced_accuracy": 0.7721462381815748,
+                "denominator": 322,
+                "threshold": 0.20955582962985383
+              }
+            },
+            "min_denominator": 5,
+            "min_ppv": 0.5,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "BINARY_MEPS _ LOGREG.html",
+      "config": "configs/BINARY_MEPS _ LOGREG.yaml",
+      "sha256": "b63a39bf7fd882e42a48b00b6a13d06daed246a54bfc78b7d7bf9fe436bc01c9",
+      "source_evidence_sha256": "2f4bfe0289d4243bf5087d20c492348b5e53f49ab91142f209fa528a29d32e40",
+      "source_config_hash": "25c4f5d63563831d",
+      "public_resolved_config_hash": "a8120c4ee45e01e1586212df796be8e7e1076f1b732feba598d2a303f02ca26f",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "auroc": 0.8504737131497695,
+        "auprc": 0.5704284930309135,
+        "brier": 0.10147304761139096,
+        "ece_10": 0.014215314923113643,
+        "accuracy": 0.7720239974739501,
+        "balanced_accuracy": 0.771367141789677,
+        "precision": 0.41025641025641024,
+        "recall": 0.7703703703703704,
+        "f1": 0.5353925353925354,
+        "specificity": 0.7723639132089837,
+        "npv": 0.9424059451927543,
+        "pos_rate": 0.32017682349226395,
+        "net_benefit": 0.09741185998704655,
+        "average_precision": null,
+        "ece": null
+      },
+      "input_provenance": {},
+      "pdf": "BINARY_MEPS _ LOGREG.pdf",
+      "pdf_sha256": "a781768becb7245c341357137f6a0fbde570fe7bec3f5615a3e7e580fea1d575"
+    },
+    {
+      "task": "binary",
+      "dataset": "meps",
+      "baseline": "hgb",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_eopp",
+          "params": {},
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "thresh_dp",
+          "params": {
+            "target_rate": 0.292259083728278
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_sensitivity",
+          "params": {
+            "min_tpr": 0.9
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "deferral_uncertainty",
+          "params": {
+            "coverage": 0.9,
+            "signal": "margin"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_dp",
+          "params": {
+            "constraint": "demographic_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eopp",
+          "params": {
+            "constraint": "true_positive_rate_parity",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.02
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "fairlearn_eodds",
+          "params": {
+            "constraint": "equalized_odds",
+            "fit_partition": "validation",
+            "grid_size": 1000,
+            "objective": "balanced_accuracy_score",
+            "score_origin": "unchanged base risk; optimized randomized decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": null
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_eodds_lp",
+          "params": {
+            "base_decision_threshold": 0.1589690030062075,
+            "comparison_group": "Non-White",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "reference_group": "White",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "aif360_calibrated_eodds",
+          "reason": "IncompatiblePostprocessor: AIF360 calibrated mixing rates are outside [0,1]; source calibration assumptions are unsupported",
+          "status": "incompatible"
+        },
+        {
+          "method": "aif360_reject_option",
+          "params": {
+            "base_decision_threshold": 0.1589690030062075,
+            "comparison_group": "Non-White",
+            "fit_partition": "validation",
+            "group_role_note": "Algorithmic reference/comparison roles; not a clinical privilege declaration",
+            "num_class_thresh": 50,
+            "num_roc_margin": 15,
+            "reference_group": "White",
+            "score_origin": "unchanged base risk; adjusted decisions",
+            "test_labels_used_for_fitting_or_prediction": false,
+            "tol": 0.05,
+            "upstream_warnings": []
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_specificity",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Non-White": {
+                "achieved_validation_rate": 0.9015471167369902,
+                "balanced_accuracy": 0.7689553765503132,
+                "denominator": 1422,
+                "threshold": 0.23692810867515074
+              },
+              "White": {
+                "achieved_validation_rate": 0.9002932551319648,
+                "balanced_accuracy": 0.7177814823377666,
+                "denominator": 682,
+                "threshold": 0.4533091445730672
+              }
+            },
+            "min_denominator": 5,
+            "min_tnr": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_npv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Non-White": {
+                "achieved_validation_rate": 0.9631114675220529,
+                "balanced_accuracy": 0.7992978933038501,
+                "denominator": 1247,
+                "threshold": 0.16019805061167042
+              },
+              "White": {
+                "achieved_validation_rate": 0.9160714285714285,
+                "balanced_accuracy": 0.7785893333008846,
+                "denominator": 560,
+                "threshold": 0.1712034335450261
+              }
+            },
+            "min_denominator": 5,
+            "min_npv": 0.9,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "postproc_min_ppv",
+          "params": {
+            "fit_partition": "validation",
+            "fitted_groups": {
+              "Non-White": {
+                "achieved_validation_rate": 0.5,
+                "balanced_accuracy": 0.7368622938243191,
+                "denominator": 204,
+                "threshold": 0.32476611676388784
+              },
+              "White": {
+                "achieved_validation_rate": 0.5344352617079889,
+                "balanced_accuracy": 0.7785893333008846,
+                "denominator": 363,
+                "threshold": 0.1712034335450261
+              }
+            },
+            "min_denominator": 5,
+            "min_ppv": 0.5,
+            "objective": "maximise balanced accuracy subject to empirical group floor",
+            "score_origin": "unchanged base risk; group-specific decisions"
+          },
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "BINARY_MEPS _ HGB.html",
+      "config": "configs/BINARY_MEPS _ HGB.yaml",
+      "sha256": "f15d29a444e1b6ea13e0abd6f6ff38a43bef6e341c5a503f333dd9eff1f7f0dc",
+      "source_evidence_sha256": "b34a9c3583a4f4c0c144b06718be9a4cfe6772337fcd29faa430cb98914dfb4c",
+      "source_config_hash": "92a4aedcfe752286",
+      "public_resolved_config_hash": "beda526d3131c968a4ab2eadb559761b0a921a667a3d096d9b6ba37ff92b5d81",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "auroc": 0.8535056182943508,
+        "auprc": 0.574633300040041,
+        "brier": 0.10025655858951589,
+        "ece_10": 0.010789794469176333,
+        "accuracy": 0.7859172718661194,
+        "balanced_accuracy": 0.7767993345458134,
+        "precision": 0.4282744282744283,
+        "recall": 0.762962962962963,
+        "f1": 0.5486018641810919,
+        "specificity": 0.7906357061286639,
+        "npv": 0.9419501133786848,
+        "pos_rate": 0.3037574992106094,
+        "net_benefit": 0.09726578781962322,
+        "average_precision": null,
+        "ece": null
+      },
+      "input_provenance": {},
+      "pdf": "BINARY_MEPS _ HGB.pdf",
+      "pdf_sha256": "21688b79c033175da955e1d89f93cc26a052c66541559e451d1abce49e42ff0e"
+    },
+    {
+      "task": "multiclass",
+      "dataset": "diabetes_multiclass",
+      "baseline": "logreg",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_lp",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_fairprojection",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_ot_dp",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_linearpost",
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "MULTICLASS_DIABETES_MULTICLASS _ LOGREG.html",
+      "config": "configs/MULTICLASS_DIABETES_MULTICLASS _ LOGREG.yaml",
+      "sha256": "66f3df9bf2d8a77412f470e697f4c7b41ec5e4bc784f3524e27a431ab4b87f8c",
+      "source_evidence_sha256": "52e8afedd977c1371e292f6b4d19da675deb2759b85db449c4122f39050c1287",
+      "source_config_hash": "86a3c8963b6eba45",
+      "public_resolved_config_hash": "08928bd42c7787407641ca6b469955834f0925486ce715b982eadf3a8d3f3e26",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "accuracy": 0.5750261285024636,
+        "macro_f1": 0.34787411003898344,
+        "weighted_f1": 0.501465776576498,
+        "log_loss": 0.8964757614563225,
+        "multiclass_brier": 0.5402215929241506,
+        "macro_ovr_auc": 0.6380091717198623
+      },
+      "input_provenance": {
+        "dataset": "diabetes_multiclass",
+        "grouped_by": "patient_nbr",
+        "n": 101763,
+        "predictors": [
+          "age",
+          "time_in_hospital",
+          "num_lab_procedures",
+          "num_procedures",
+          "num_medications",
+          "number_outpatient",
+          "number_emergency",
+          "number_inpatient",
+          "number_diagnoses",
+          "admission_type_id",
+          "admission_source_id",
+          "change",
+          "diabetesMed",
+          "insulin",
+          "A1Cresult"
+        ],
+        "row_exclusions": [
+          {
+            "before_rows": 101766,
+            "column": "gender",
+            "excluded_rows": 3,
+            "retained_rows": 101763,
+            "values": [
+              "Unknown/Invalid",
+              "Unknown"
+            ]
+          }
+        ],
+        "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+        "source": "data/raw/diabetes/diabetic_data.csv"
+      },
+      "pdf": "MULTICLASS_DIABETES_MULTICLASS _ LOGREG.pdf",
+      "pdf_sha256": "4045e5459a84514a0988c413afb1003009cf97a1535d6e5cd287bf5386b0d4ec"
+    },
+    {
+      "task": "multiclass",
+      "dataset": "diabetes_multiclass",
+      "baseline": "hgb",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_lp",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_fairprojection",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_ot_dp",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_linearpost",
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "MULTICLASS_DIABETES_MULTICLASS _ HGB.html",
+      "config": "configs/MULTICLASS_DIABETES_MULTICLASS _ HGB.yaml",
+      "sha256": "17cb11d7685c23185e002f655c7566e30eb5d2f97b867b3fb813b51fe7809142",
+      "source_evidence_sha256": "9ac3207d3e80b032ee52430c1bba43eff5919aceaca4c4f40b8c48847ddec387",
+      "source_config_hash": "1a240ff3bab452b4",
+      "public_resolved_config_hash": "ab80c1b75b04a9e6d6c97403ea984d1f7417574b249311473d920d3bb2d88476",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "accuracy": 0.5830388692579506,
+        "macro_f1": 0.3751699356826042,
+        "weighted_f1": 0.5281287399198411,
+        "log_loss": 0.8869991555310743,
+        "multiclass_brier": 0.5330483900656182,
+        "macro_ovr_auc": 0.6503017015254784
+      },
+      "input_provenance": {
+        "dataset": "diabetes_multiclass",
+        "grouped_by": "patient_nbr",
+        "n": 101763,
+        "predictors": [
+          "age",
+          "time_in_hospital",
+          "num_lab_procedures",
+          "num_procedures",
+          "num_medications",
+          "number_outpatient",
+          "number_emergency",
+          "number_inpatient",
+          "number_diagnoses",
+          "admission_type_id",
+          "admission_source_id",
+          "change",
+          "diabetesMed",
+          "insulin",
+          "A1Cresult"
+        ],
+        "row_exclusions": [
+          {
+            "before_rows": 101766,
+            "column": "gender",
+            "excluded_rows": 3,
+            "retained_rows": 101763,
+            "values": [
+              "Unknown/Invalid",
+              "Unknown"
+            ]
+          }
+        ],
+        "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+        "source": "data/raw/diabetes/diabetic_data.csv"
+      },
+      "pdf": "MULTICLASS_DIABETES_MULTICLASS _ HGB.pdf",
+      "pdf_sha256": "c92d8e0d40646f9f6fbc1415f56d1cca0def6853767f6b95bdc4b9d2690c6875"
+    },
+    {
+      "task": "multiclass",
+      "dataset": "hcv",
+      "baseline": "logreg",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_lp",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_fairprojection",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_ot_dp",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_linearpost",
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "MULTICLASS_HCV _ LOGREG.html",
+      "config": "configs/MULTICLASS_HCV _ LOGREG.yaml",
+      "sha256": "09dc52f8bb223b39c660a2814dc5f4f84314477ced9d235c5ae5a5e58eba5672",
+      "source_evidence_sha256": "eda7f617c2de928f6b844e01549f1628964ab287076915d04c7e71583ffbc1d5",
+      "source_config_hash": "1f7683cb8c7e691a",
+      "public_resolved_config_hash": "ef80baefbe0cc12bee8c6c588ae56f139da2ca956843563bb07f7c3da264fec2",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "accuracy": 0.9512195121951219,
+        "macro_f1": 0.6686240283014477,
+        "weighted_f1": 0.9447459685461259,
+        "log_loss": 0.1667396152405147,
+        "multiclass_brier": 0.0833829837217934,
+        "macro_ovr_auc": 0.9844851126292783
+      },
+      "input_provenance": {
+        "dataset": "hcv",
+        "grouped_by": null,
+        "n": 615,
+        "predictors": [
+          "Age",
+          "ALB",
+          "ALP",
+          "ALT",
+          "AST",
+          "BIL",
+          "CHE",
+          "CHOL",
+          "CREA",
+          "GGT",
+          "PROT"
+        ],
+        "sha256": "1b62c8453b7098b695c549b19cfe070458ce6b909f0e990b6cfce7ab3c44c273",
+        "source": "data/raw/uci_571/hcvdat0.csv"
+      },
+      "pdf": "MULTICLASS_HCV _ LOGREG.pdf",
+      "pdf_sha256": "2fcee471b460f41980c300de2df1658cbb03b0efdf8addc7c66a229a46586db2"
+    },
+    {
+      "task": "multiclass",
+      "dataset": "hcv",
+      "baseline": "hgb",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_lp",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_fairprojection",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_ot_dp",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "multiclass_linearpost",
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "MULTICLASS_HCV _ HGB.html",
+      "config": "configs/MULTICLASS_HCV _ HGB.yaml",
+      "sha256": "915af15cb44f6abdf25f2a1b5e491f4339491369956d79ac2a49d85dc974885a",
+      "source_evidence_sha256": "6b7f2c41d5c2a819cd91a0519f49682bf976b30b398701d36c12822367602c6e",
+      "source_config_hash": "d23a00787069f5de",
+      "public_resolved_config_hash": "e2e2927b0ed0e20c197bb172624c78205b9cc45dbef44d2c2c052bf99c154b0b",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "accuracy": 0.943089430894309,
+        "macro_f1": 0.5990274841437632,
+        "weighted_f1": 0.9427766032417195,
+        "log_loss": 0.1591761046616597,
+        "multiclass_brier": 0.08734520361386945,
+        "macro_ovr_auc": 0.9874600839479278
+      },
+      "input_provenance": {
+        "dataset": "hcv",
+        "grouped_by": null,
+        "n": 615,
+        "predictors": [
+          "Age",
+          "ALB",
+          "ALP",
+          "ALT",
+          "AST",
+          "BIL",
+          "CHE",
+          "CHOL",
+          "CREA",
+          "GGT",
+          "PROT"
+        ],
+        "sha256": "1b62c8453b7098b695c549b19cfe070458ce6b909f0e990b6cfce7ab3c44c273",
+        "source": "data/raw/uci_571/hcvdat0.csv"
+      },
+      "pdf": "MULTICLASS_HCV _ HGB.pdf",
+      "pdf_sha256": "2cd11b740825dccc0a20dbd0343a0832ace7d49fe8bc6d3e3aae3dbd5eec098c"
+    },
+    {
+      "task": "regression",
+      "dataset": "diabetes_progression",
+      "baseline": "ridge",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_wasserstein",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_partial_transport",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_group_conformal",
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "REGRESSION_DIABETES_PROGRESSION _ RIDGE.html",
+      "config": "configs/REGRESSION_DIABETES_PROGRESSION _ RIDGE.yaml",
+      "sha256": "786cffa53c9b734664772809bd02a816f47226ce85d4e0b10142373de3be73cf",
+      "source_evidence_sha256": "2ed7ac6dc53864d5cb664276fc49d3ae9e4ba6d29461a81b19301aa225f3dbeb",
+      "source_config_hash": "434b6fe5270f5d67",
+      "public_resolved_config_hash": "45d5b0151d820a906a075c5fd2de94296c4a886a2c3162597c4af4174e7e991d",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "mae": 44.142364521858134,
+        "rmse": 54.589897810216215,
+        "mean_residual": -7.901338522666737,
+        "mean_prediction": 137.87394237620967,
+        "mean_outcome": 145.77528089887642,
+        "r2": 0.4375289564395324
+      },
+      "input_provenance": {
+        "dataset": "diabetes_progression",
+        "grouped_by": null,
+        "n": 442,
+        "predictors": [
+          "age",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "source": "sklearn.datasets.load_diabetes(scaled=False); recorded sex codes are retained"
+      },
+      "pdf": "REGRESSION_DIABETES_PROGRESSION _ RIDGE.pdf",
+      "pdf_sha256": "a73ad9289bb82c5f6ad7e1ad01383568cd3780f139cafafab84905b93ae88eef"
+    },
+    {
+      "task": "regression",
+      "dataset": "diabetes_progression",
+      "baseline": "hgb_regressor",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_wasserstein",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_partial_transport",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_group_conformal",
+          "reason": "",
+          "status": "executed"
+        }
+      ],
+      "file": "REGRESSION_DIABETES_PROGRESSION _ HGB_REGRESSOR.html",
+      "config": "configs/REGRESSION_DIABETES_PROGRESSION _ HGB_REGRESSOR.yaml",
+      "sha256": "403828240b6a8ac62ec106b376b9fb0a71cd18f711126d6e4d098cf10f5fb826",
+      "source_evidence_sha256": "a3b47fce80234a4557b7e554136093cfea063926c3318b2574b785a42c2c46d9",
+      "source_config_hash": "24a39c5e434e674e",
+      "public_resolved_config_hash": "2bcbde645983eec541887b9d549b114809ffe272bfacd65b31dd4dd5a9d6a995",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "mae": 44.80210470713519,
+        "rmse": 55.37446248487175,
+        "mean_residual": -2.2577069961642273,
+        "mean_prediction": 143.51757390271217,
+        "mean_outcome": 145.77528089887642,
+        "r2": 0.42124513584440215
+      },
+      "input_provenance": {
+        "dataset": "diabetes_progression",
+        "grouped_by": null,
+        "n": 442,
+        "predictors": [
+          "age",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "source": "sklearn.datasets.load_diabetes(scaled=False); recorded sex codes are retained"
+      },
+      "pdf": "REGRESSION_DIABETES_PROGRESSION _ HGB_REGRESSOR.pdf",
+      "pdf_sha256": "4e166fb7e7dbf72e62afd57b0aa445052813c92330ba6190da4b251f548899f3"
+    },
+    {
+      "task": "regression",
+      "dataset": "meps_expenditure",
+      "baseline": "tweedie",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_wasserstein",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_partial_transport",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_group_conformal",
+          "reason": "Survey weights require a separately validated weighted-conformal sampling contract",
+          "status": "incompatible"
+        }
+      ],
+      "file": "REGRESSION_MEPS_EXPENDITURE _ TWEEDIE.html",
+      "config": "configs/REGRESSION_MEPS_EXPENDITURE _ TWEEDIE.yaml",
+      "sha256": "7fde09bc05b2d5a61fc6f2758fee3dac26f5ecbb2197b6b4338309efbded28ea",
+      "source_evidence_sha256": "8bf7f8d680bb612cb0d1a9e49d13483b4bbf3be9b53d2aa41a9d3b9cb47cf20d",
+      "source_config_hash": "e1a16994d1fb889a",
+      "public_resolved_config_hash": "8b5a6cb5210d833e65a9a9af00b619fbb168a870fbfb987f024d9a59dc6ef33d",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "mae": 7888.471590511703,
+        "rmse": 18805.08815986135,
+        "mean_residual": 263.657164136184,
+        "mean_prediction": 7890.570876855927,
+        "mean_outcome": 7626.913712719744,
+        "r2": 0.1129693406881247
+      },
+      "input_provenance": {
+        "dataset": "meps_expenditure",
+        "grouped_by": "DUID",
+        "n": 18463,
+        "predictors": [
+          "AGE31X",
+          "EDUCYR",
+          "HIDEG",
+          "RTHLTH31",
+          "MNHLTH31",
+          "ADLHLP31",
+          "IADLHP31",
+          "ACTLIM31",
+          "WLKLIM31",
+          "HIBPDX",
+          "CHDDX",
+          "ANGIDX",
+          "MIDX",
+          "OHRTDX",
+          "STRKDX",
+          "EMPHDX",
+          "CHBRON31",
+          "CHOLDX",
+          "CANCERDX",
+          "DIABDX_M18",
+          "ARTHDX",
+          "ASTHDX"
+        ],
+        "sha256": "ff2314af555e5fc9f00353d573d2df22cef096bf336be12291a5bdc799893d81",
+        "source": "data/raw/meps_expenditure/h251.csv",
+        "weighting": "Positive full-year person weights; household-grouped partitions. Population uncertainty requires survey design."
+      },
+      "pdf": "REGRESSION_MEPS_EXPENDITURE _ TWEEDIE.pdf",
+      "pdf_sha256": "46c5ef36554735fc747220504c84be963f94a8b3f17bc1e3ad3fe7ba10a0d62d"
+    },
+    {
+      "task": "regression",
+      "dataset": "meps_expenditure",
+      "baseline": "ridge",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_wasserstein",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_partial_transport",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_group_conformal",
+          "reason": "Survey weights require a separately validated weighted-conformal sampling contract",
+          "status": "incompatible"
+        }
+      ],
+      "file": "REGRESSION_MEPS_EXPENDITURE _ RIDGE.html",
+      "config": "configs/REGRESSION_MEPS_EXPENDITURE _ RIDGE.yaml",
+      "sha256": "a8bc54f06d65a2d5c2c8affe19fad924ef6721e4b7fd17bf753d04b9d946d449",
+      "source_evidence_sha256": "14e21ce0c25b27b61e0c75282760a1908e198671cdc293dd39f3a4a8f88df7d6",
+      "source_config_hash": "85c7b3095ee07a1b",
+      "public_resolved_config_hash": "8228da2d80e9c59ee51edd20d6d8f1d6c5d8db1be5a95a3b9a25b1b79e9866ef",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "mae": 7783.1589962589205,
+        "rmse": 18277.820863733792,
+        "mean_residual": 37.74783869697687,
+        "mean_prediction": 7664.66155141672,
+        "mean_outcome": 7626.913712719744,
+        "r2": 0.16201408944794948
+      },
+      "input_provenance": {
+        "dataset": "meps_expenditure",
+        "grouped_by": "DUID",
+        "n": 18463,
+        "predictors": [
+          "AGE31X",
+          "EDUCYR",
+          "HIDEG",
+          "RTHLTH31",
+          "MNHLTH31",
+          "ADLHLP31",
+          "IADLHP31",
+          "ACTLIM31",
+          "WLKLIM31",
+          "HIBPDX",
+          "CHDDX",
+          "ANGIDX",
+          "MIDX",
+          "OHRTDX",
+          "STRKDX",
+          "EMPHDX",
+          "CHBRON31",
+          "CHOLDX",
+          "CANCERDX",
+          "DIABDX_M18",
+          "ARTHDX",
+          "ASTHDX"
+        ],
+        "sha256": "ff2314af555e5fc9f00353d573d2df22cef096bf336be12291a5bdc799893d81",
+        "source": "data/raw/meps_expenditure/h251.csv",
+        "weighting": "Positive full-year person weights; household-grouped partitions. Population uncertainty requires survey design."
+      },
+      "pdf": "REGRESSION_MEPS_EXPENDITURE _ RIDGE.pdf",
+      "pdf_sha256": "f1def4a42fa965c5ed8740962e1141e34c0bb6058bfc2f968f88c69366bac5b8"
+    },
+    {
+      "task": "regression",
+      "dataset": "meps_expenditure",
+      "baseline": "hgb_regressor",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_wasserstein",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_partial_transport",
+          "reason": "",
+          "status": "executed"
+        },
+        {
+          "method": "regression_group_conformal",
+          "reason": "Survey weights require a separately validated weighted-conformal sampling contract",
+          "status": "incompatible"
+        }
+      ],
+      "file": "REGRESSION_MEPS_EXPENDITURE _ HGB_REGRESSOR.html",
+      "config": "configs/REGRESSION_MEPS_EXPENDITURE _ HGB_REGRESSOR.yaml",
+      "sha256": "6ed4535c80244ff4dd177b830556204165284f78afd32c925fce5f099aa5c16a",
+      "source_evidence_sha256": "52bcd2e401e44a170970dcc4369a8776daada3c4803bccfcd66903e81b6f290e",
+      "source_config_hash": "2d463f1b1c3e8396",
+      "public_resolved_config_hash": "477a4d1f17f62f61b4af807865ed09135503807a57bb226013efba6e8c6a3690",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "numpy": "1.26.4",
+        "pandas": "3.0.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "mae": 7733.33450411474,
+        "rmse": 18327.413628127673,
+        "mean_residual": -70.68627968984887,
+        "mean_prediction": 7556.227433029893,
+        "mean_outcome": 7626.913712719744,
+        "r2": 0.15746054695056466
+      },
+      "input_provenance": {
+        "dataset": "meps_expenditure",
+        "grouped_by": "DUID",
+        "n": 18463,
+        "predictors": [
+          "AGE31X",
+          "EDUCYR",
+          "HIDEG",
+          "RTHLTH31",
+          "MNHLTH31",
+          "ADLHLP31",
+          "IADLHP31",
+          "ACTLIM31",
+          "WLKLIM31",
+          "HIBPDX",
+          "CHDDX",
+          "ANGIDX",
+          "MIDX",
+          "OHRTDX",
+          "STRKDX",
+          "EMPHDX",
+          "CHBRON31",
+          "CHOLDX",
+          "CANCERDX",
+          "DIABDX_M18",
+          "ARTHDX",
+          "ASTHDX"
+        ],
+        "sha256": "ff2314af555e5fc9f00353d573d2df22cef096bf336be12291a5bdc799893d81",
+        "source": "data/raw/meps_expenditure/h251.csv",
+        "weighting": "Positive full-year person weights; household-grouped partitions. Population uncertainty requires survey design."
+      },
+      "pdf": "REGRESSION_MEPS_EXPENDITURE _ HGB_REGRESSOR.pdf",
+      "pdf_sha256": "ddc69357291764271f8dac3126e7e42c76c46ea5b01c4795a79fc5e4a763d77c"
+    },
+    {
+      "task": "survival",
+      "dataset": "support2_survival",
+      "baseline": "coxph",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "role": "baseline",
+          "status": "executed"
+        },
+        {
+          "method": "survival_multicalibration",
+          "reason": "",
+          "role": "intervention",
+          "status": "executed"
+        },
+        {
+          "method": "survival_csd",
+          "reason": "",
+          "role": "intervention",
+          "status": "executed"
+        }
+      ],
+      "file": "SURVIVAL_SUPPORT2_SURVIVAL _ COXPH.html",
+      "config": "configs/SURVIVAL_SUPPORT2_SURVIVAL _ COXPH.yaml",
+      "sha256": "cabeeb7030c619ac343d7a9ff9cdc737e50fe7637098ff379fe67b161c73b976",
+      "source_evidence_sha256": "0e226fa9812398fbb04ae47a97bd8bd5d841fd486ad3e3e757881eca03f63ae7",
+      "source_config_hash": "31fd1b08a35986bf",
+      "public_resolved_config_hash": "b4e93864d7aea922015d57c62b17fa4eabffa341128767d988d5d0763be57103",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "lifelines": "0.30.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit-survival": "0.23.1",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "harrell_c": 0.5534970808111893,
+        "uno_c": 0.5537069428567494,
+        "td_auc": 0.5687483812483813,
+        "ipcw_brier": 0.24652373583276646,
+        "recall": 0.3741258741258741,
+        "specificity": 0.7200854700854701,
+        "precision": 0.5506003430531733,
+        "accuracy": 0.5546265328874025,
+        "mean_risk": 0.46032013067202887,
+        "km_risk": 0.47826086956521763,
+        "effective_n": 1794.0
+      },
+      "input_provenance": {},
+      "pdf": "SURVIVAL_SUPPORT2_SURVIVAL _ COXPH.pdf",
+      "pdf_sha256": "df6a3eef30d860337674d9c78f9d962365ed55f3c2eb9cf63cf5008d0b78a5f3"
+    },
+    {
+      "task": "survival",
+      "dataset": "support2_survival",
+      "baseline": "survival_forest",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "role": "baseline",
+          "status": "executed"
+        },
+        {
+          "method": "survival_multicalibration",
+          "reason": "",
+          "role": "intervention",
+          "status": "executed"
+        },
+        {
+          "method": "survival_csd",
+          "reason": "",
+          "role": "intervention",
+          "status": "executed"
+        }
+      ],
+      "file": "SURVIVAL_SUPPORT2_SURVIVAL _ SURVIVAL_FOREST.html",
+      "config": "configs/SURVIVAL_SUPPORT2_SURVIVAL _ SURVIVAL_FOREST.yaml",
+      "sha256": "04844c7f8a5a26eb7e41430131acbb4f69f8c3718d8058f7f133f7cd8e5dca37",
+      "source_evidence_sha256": "6cc0c51fee2dda8e34b87dd838e836f41e8b29997351d927cdeca15c66da09f5",
+      "source_config_hash": "ad3ef99c8c5603ce",
+      "public_resolved_config_hash": "1d92b4c35b52747cc04d6608104ed1ff3f68a52ae5abca1b6871eade001e8746",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "lifelines": "0.30.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit-survival": "0.23.1",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "harrell_c": 0.5680054600109691,
+        "uno_c": 0.571177710138141,
+        "td_auc": 0.6024271312732852,
+        "ipcw_brier": 0.243049859903889,
+        "recall": 0.40442890442890445,
+        "specificity": 0.7361111111111112,
+        "precision": 0.5841750841750841,
+        "accuracy": 0.5774804905239688,
+        "mean_risk": 0.45956940137528496,
+        "km_risk": 0.47826086956521763,
+        "effective_n": 1794.0
+      },
+      "input_provenance": {},
+      "pdf": "SURVIVAL_SUPPORT2_SURVIVAL _ SURVIVAL_FOREST.pdf",
+      "pdf_sha256": "7cfa2d8aac9dd62d23f9e8b157d2585d4ec1a97903ce766746ae03e62287600f"
+    },
+    {
+      "task": "survival",
+      "dataset": "flchain",
+      "baseline": "coxph",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "role": "baseline",
+          "status": "executed"
+        },
+        {
+          "method": "survival_multicalibration",
+          "reason": "",
+          "role": "intervention",
+          "status": "executed"
+        },
+        {
+          "method": "survival_csd",
+          "reason": "",
+          "role": "intervention",
+          "status": "executed"
+        }
+      ],
+      "file": "SURVIVAL_FLCHAIN _ COXPH.html",
+      "config": "configs/SURVIVAL_FLCHAIN _ COXPH.yaml",
+      "sha256": "6a1d50a5c6a1cde3136288296e8322373746352d5bb0351284fb56822bd8fd96",
+      "source_evidence_sha256": "6d25b55088adc71783d9edaa0480fd200de930dfe0e90037ca1d286f28c50187",
+      "source_config_hash": "0aeca19073269fea",
+      "public_resolved_config_hash": "a01bf1094ae5739f8a0da080058b15b1c4bf08c110627475a4a2ad9c9b889eed",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "lifelines": "0.30.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit-survival": "0.23.1",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "harrell_c": 0.8214676767207324,
+        "uno_c": 0.8274161280657569,
+        "td_auc": 0.8483986248795113,
+        "ipcw_brier": 0.08099749658456531,
+        "recall": 0.1664136751443343,
+        "specificity": 0.992603550295858,
+        "precision": 0.7593820589432084,
+        "accuracy": 0.8909696556677648,
+        "mean_risk": 0.12419678323214298,
+        "km_risk": 0.12343350986339974,
+        "effective_n": 1543.9635048851446
+      },
+      "input_provenance": {},
+      "pdf": "SURVIVAL_FLCHAIN _ COXPH.pdf",
+      "pdf_sha256": "bba905568ecb6d9425514f68b8b6b80245f28a2842acf142643217a73e32c431"
+    },
+    {
+      "task": "survival",
+      "dataset": "flchain",
+      "baseline": "survival_forest",
+      "method_status": [
+        {
+          "method": "baseline",
+          "reason": "",
+          "role": "baseline",
+          "status": "executed"
+        },
+        {
+          "method": "survival_multicalibration",
+          "reason": "",
+          "role": "intervention",
+          "status": "executed"
+        },
+        {
+          "method": "survival_csd",
+          "reason": "",
+          "role": "intervention",
+          "status": "executed"
+        }
+      ],
+      "file": "SURVIVAL_FLCHAIN _ SURVIVAL_FOREST.html",
+      "config": "configs/SURVIVAL_FLCHAIN _ SURVIVAL_FOREST.yaml",
+      "sha256": "7e51de3ffe2fca41550b43307e6d0b4420af9b24b5facf2b0e9b810ce730de18",
+      "source_evidence_sha256": "d7700a92d53621dbaeb42526e0429edb796d6c8daff78754f6d255e4e09750dc",
+      "source_config_hash": "9e40d964009528e3",
+      "public_resolved_config_hash": "1f456684497ca2c87e4db1bcd51fa906e183924b21aa89a04995467578aa8673",
+      "calculation_software": {
+        "aif360": "0.6.1",
+        "cft": "0.4.0",
+        "fairlearn": "0.13.0",
+        "lifelines": "0.30.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.15",
+        "scikit-survival": "0.23.1",
+        "scikit_learn": "1.4.2"
+      },
+      "overall_metrics": {
+        "harrell_c": 0.8217428080122694,
+        "uno_c": 0.8276957325721929,
+        "td_auc": 0.8452955010862839,
+        "ipcw_brier": 0.07915897210239559,
+        "recall": 0.30181996627969904,
+        "specificity": 0.9822485207100592,
+        "precision": 0.7045750257243436,
+        "accuracy": 0.8985454809091442,
+        "mean_risk": 0.1246828536706242,
+        "km_risk": 0.12343350986339974,
+        "effective_n": 1543.9635048851446
+      },
+      "input_provenance": {},
+      "pdf": "SURVIVAL_FLCHAIN _ SURVIVAL_FOREST.pdf",
+      "pdf_sha256": "8eda0da5830256c4f9c364f60f7ded48a2f97296915d7c32a30351eebcaeb5ca"
+    }
+  ]
+}

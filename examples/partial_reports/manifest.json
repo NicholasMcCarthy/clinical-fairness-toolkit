@@ -1,0 +1,102 @@
+{
+  "cft_version": "0.4.0",
+  "data_origin": "Synthetic input-contract demonstrations; separate from clinical benchmarks.",
+  "reports": [
+    {
+      "task": "binary",
+      "mode": "descriptive",
+      "file": "BINARY_DATASET_ONLY.html",
+      "config": "configs/BINARY_DATASET_ONLY.yaml",
+      "availability": "availability/BINARY_DATASET_ONLY.json",
+      "sha256": "4cb6a0ebaf0f56805b6b46188b594e87fa7c84a85c0f57039ecd0cf2ed8c3c92",
+      "input_sha256": "48de5e8a778b5bdfbde8ada8f2d6ec468fd584dd2efb46ac283e71482324e40b",
+      "status": "descriptive",
+      "pdf": "BINARY_DATASET_ONLY.pdf",
+      "pdf_sha256": "71939eb8482099d9081c4af285b64f5dcf6210db630531680212eabb04ac3957"
+    },
+    {
+      "task": "binary",
+      "mode": "predictions",
+      "file": "BINARY_PREDICTIONS_WITHOUT_OUTCOMES.html",
+      "config": "configs/BINARY_PREDICTIONS_WITHOUT_OUTCOMES.yaml",
+      "availability": "availability/BINARY_PREDICTIONS_WITHOUT_OUTCOMES.json",
+      "sha256": "4787323d07aeecb2a66b4ae12a08dc7ecec214ce5a31a1d5c1d43d847afb5a80",
+      "input_sha256": "035de03ff708587fd9b6882d4345ac81e859b3c3e80d33d6dce24117f37d5b50",
+      "status": "partial",
+      "pdf": "BINARY_PREDICTIONS_WITHOUT_OUTCOMES.pdf",
+      "pdf_sha256": "c769f620be561ef7e0ca46f08067d8bfd74b56938a473ee34be4b07c40fa5be3"
+    },
+    {
+      "task": "multiclass",
+      "mode": "descriptive",
+      "file": "MULTICLASS_DATASET_ONLY.html",
+      "config": "configs/MULTICLASS_DATASET_ONLY.yaml",
+      "availability": "availability/MULTICLASS_DATASET_ONLY.json",
+      "sha256": "eab540579aa321765f144bdca81c83a9cdfd39e7c9c0119f817622b2aaab827f",
+      "input_sha256": "b14109eebc37d1e0da1450a2734f752e867913f79bca81b50bbd8e362d1706bd",
+      "status": "descriptive",
+      "pdf": "MULTICLASS_DATASET_ONLY.pdf",
+      "pdf_sha256": "7da610b6f83233b87a9982804706dc4e2aa83dcd6a3fec2039f7948cca867bb2"
+    },
+    {
+      "task": "multiclass",
+      "mode": "predictions",
+      "file": "MULTICLASS_PREDICTIONS_WITHOUT_OUTCOMES.html",
+      "config": "configs/MULTICLASS_PREDICTIONS_WITHOUT_OUTCOMES.yaml",
+      "availability": "availability/MULTICLASS_PREDICTIONS_WITHOUT_OUTCOMES.json",
+      "sha256": "10d26345c53d85d813809ddd4dce5ade72b99d66e11aa0876426ff492a157338",
+      "input_sha256": "615b126801d6daebf1764d3aed4ee0fc2fa2c02f5e99aa5e52cfbd290a0e6f04",
+      "status": "partial",
+      "pdf": "MULTICLASS_PREDICTIONS_WITHOUT_OUTCOMES.pdf",
+      "pdf_sha256": "ed9fdaf5f5df7e1cabdf1fd85502aed0e23dfd7fb11a60d5948885a4f73299d0"
+    },
+    {
+      "task": "regression",
+      "mode": "descriptive",
+      "file": "REGRESSION_DATASET_ONLY.html",
+      "config": "configs/REGRESSION_DATASET_ONLY.yaml",
+      "availability": "availability/REGRESSION_DATASET_ONLY.json",
+      "sha256": "93fadb8a8b3ee6a2d42bdf31048448c7fb0adbdd454c96c8bedf414a5d4d2535",
+      "input_sha256": "967700447f4d21feadccf56919e1d0272a57e2ddd2dc4c9b7c0903b50c570c37",
+      "status": "descriptive",
+      "pdf": "REGRESSION_DATASET_ONLY.pdf",
+      "pdf_sha256": "e88de0b2cecc4cd4fe63c69b6be3abb2917b9aaaa130880997e8cde12d506cd5"
+    },
+    {
+      "task": "regression",
+      "mode": "predictions",
+      "file": "REGRESSION_PREDICTIONS_WITHOUT_OUTCOMES.html",
+      "config": "configs/REGRESSION_PREDICTIONS_WITHOUT_OUTCOMES.yaml",
+      "availability": "availability/REGRESSION_PREDICTIONS_WITHOUT_OUTCOMES.json",
+      "sha256": "e42376096454e59612d02987e7e1df7d09592f5f3070b9c5be4ee45764af872e",
+      "input_sha256": "d1ddc077558dda34a59d544dfee45e15ce565aa3bd526607f377d1a12e1950ff",
+      "status": "partial",
+      "pdf": "REGRESSION_PREDICTIONS_WITHOUT_OUTCOMES.pdf",
+      "pdf_sha256": "5117413ae8f8e4f9c2d39a6d542467a5832710a5119699681379167039c4d54c"
+    },
+    {
+      "task": "survival",
+      "mode": "descriptive",
+      "file": "SURVIVAL_DATASET_ONLY.html",
+      "config": "configs/SURVIVAL_DATASET_ONLY.yaml",
+      "availability": "availability/SURVIVAL_DATASET_ONLY.json",
+      "sha256": "d616c62479b6adfc2d5d0cd54c7f556d9b23ee1819f0ddf93ff1c38b988c359c",
+      "input_sha256": "49209d2149ccc4c2c156e66f9a347b796671960772bfdf449f40e17741cf605c",
+      "status": "descriptive",
+      "pdf": "SURVIVAL_DATASET_ONLY.pdf",
+      "pdf_sha256": "58ed997776b44e3035a9f9d9b8ddbb5be2c94898da5ae606789186b6bc586dd7"
+    },
+    {
+      "task": "survival",
+      "mode": "predictions",
+      "file": "SURVIVAL_PREDICTIONS_WITHOUT_OUTCOMES.html",
+      "config": "configs/SURVIVAL_PREDICTIONS_WITHOUT_OUTCOMES.yaml",
+      "availability": "availability/SURVIVAL_PREDICTIONS_WITHOUT_OUTCOMES.json",
+      "sha256": "adb0af41c27a962dc9b64d37e1545d81aaf124978fe2fdd254a36344e43c166b",
+      "input_sha256": "4e0513cf12a5c8521c7c9b2316fcc68b1a313be0f85143962e5ca95a792c42da",
+      "status": "partial",
+      "pdf": "SURVIVAL_PREDICTIONS_WITHOUT_OUTCOMES.pdf",
+      "pdf_sha256": "bac13d96b361c5d030421fbc8f543a063f45f629fefff53cc3a0b0a55570d862"
+    }
+  ]
+}

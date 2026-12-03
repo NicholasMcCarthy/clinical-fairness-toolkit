@@ -1,0 +1,245 @@
+# CFT 0.3.0: one task only; software-validated methods, not clinical validation.
+base:
+  seed: 42
+  features:
+    include_sensitive: false
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: false
+    secondary_sensitive: []
+    intersectional: []
+    bootstrap_samples: 200
+  reporting:
+    project:
+      name: Clinical Fairness Toolkit
+      intended_use: Retrospective research audit; no clinical deployment decision.
+      decision_consequence: No intervention is deployed. Metrics describe predictive
+        performance and disparity.
+    attestations: {}
+    frameworks:
+    - tripod_ai
+    report:
+      font_family: hybrid
+      small_group_gaps: include_with_warning
+  task:
+    type: survival
+  threshold:
+    strategy: fixed
+    value: 0.5
+matrix:
+  datasets:
+  - name: support2_survival
+    config:
+      dataset:
+        name: custom
+        variant: SUPPORT2
+        train_csv: data/raw/survival_public/support2/support2.csv
+        sha256: 79621945edf2a5c8dc36359684ff356d3c6025e773ba4fefac26f865f7894c78
+        duration: d.time
+        event: death
+        landmark_days: 3
+        time_unit: days
+        sensitive_attr: sex
+        sensitive_mapping:
+          female: Female
+          male: Male
+        extra_attributes:
+        - AgeBand
+        - race
+      features:
+        include_sensitive: false
+        predictor_columns:
+        - age
+        - meanbp
+        - hrt
+        - resp
+        - temp
+        - crea
+        - sod
+        - wblc
+        log1p_columns: []
+      metrics:
+        horizons:
+        - 180
+        - 365
+        primary_horizon: 180
+        secondary_sensitive:
+        - AgeBand
+        - race
+        intersectional:
+        - sex|AgeBand
+        min_group_n: 30
+        bootstrap_samples: 200
+      reporting:
+        project:
+          name: SUPPORT2 - CoxPH clinical fairness baseline
+          intended_use: Exploratory retrospective survival prediction audit; no clinical
+            deployment or intervention.
+          target_population: Public SUPPORT2 patients with recorded duration greater
+            than study day three.
+          clinical_setting: Historical critically ill hospital cohort
+          prediction_horizon: 180 and 365 days after a day-three landmark; primary
+            decision horizon 180 days.
+          decision_consequence: No clinical action. Fixed 0.50 horizon-risk threshold
+            is an illustrative decision audit, not a fairness intervention or approved
+            clinical policy.
+          intended_users:
+          - researchers
+        attestations:
+          ethics_approval: null
+          consent_or_waiver: null
+          patient_public_involvement: null
+          data_availability_statement: Public source downloaded locally; source files
+            are retained unchanged with hashes.
+          prediction_origin: 'Exploratory day-three landmark: exclude duration <=3,
+            then subtract three days. Source assessments are mostly on day three;
+            exact individual measurement availability is not independently verified.'
+          predictors: Explicit numeric predictor list; sex and derived audit bands
+            are not added as model covariates.
+          preprocessing: Training-only median imputation and standardization; log1p
+            for explicitly listed FLCHAIN lab predictors.
+          audit_age_bands: <65, 65-79 and 80+ years, defined before evaluation. Descriptive
+            research groups, not a required TRIPOD definition.
+          evaluation_design: 'Patient-row split with seed 20261030, stratified by
+            event and sex: 64% train, 16% validation, 20% test. No model/threshold
+            tuning or post-hoc intervention.'
+          censoring_assumptions: Pooled training censoring distribution transported
+            to test; independent censoring is assumed and not established by these
+            datasets.
+          missingness_policy: Imputation applies to model covariates only. Missing
+            race is labelled Unknown for audit; missing duration/event codes are rejected.
+          leakage_exclusions: Future outcomes, DNR/cost/length-of-stay/prior prognostic
+            scores excluded; only the prespecified predictor list is used.
+          source_documentation: https://hbiostat.org/data/repo/supportdesc
+        frameworks:
+        - tripod_ai
+        methods:
+        - baseline
+        report:
+          font_family: hybrid
+          small_group_gaps: include_with_warning
+          notices:
+          - 'Experimental native survival baseline: CoxPH fitted to durations and
+            censoring indicators; no interventions. IPCW metrics use training censoring
+            estimates. Results are exploratory, not clinical validation.'
+          - SUPPORT2 time origin is a day-three survivor landmark; exact predictor
+            timestamps remain unverified.
+  - name: flchain
+    config:
+      dataset:
+        name: custom
+        variant: FLCHAIN
+        train_csv: data/raw/survival_public/flchain/flchain.csv
+        sha256: e20e77ce5cbd8bac9c5e25894dec667d988d92f08451e81466f2936f171d5379
+        duration: futime
+        event: death
+        landmark_days: 0
+        time_unit: days
+        sensitive_attr: sex
+        sensitive_mapping:
+          F: Female
+          M: Male
+        extra_attributes:
+        - AgeBand
+        event_mapping:
+          alive: 0
+          dead: 1
+      features:
+        include_sensitive: false
+        predictor_columns:
+        - age
+        - kappa
+        - lambda
+        - creatinine
+        log1p_columns:
+        - kappa
+        - lambda
+        - creatinine
+      metrics:
+        horizons:
+        - 365
+        - 1095
+        - 1825
+        primary_horizon: 1825
+        secondary_sensitive:
+        - AgeBand
+        intersectional:
+        - sex|AgeBand
+        min_group_n: 30
+        bootstrap_samples: 200
+      reporting:
+        project:
+          name: FLCHAIN - CoxPH clinical fairness baseline
+          intended_use: Exploratory retrospective survival prediction audit; no clinical
+            deployment or intervention.
+          target_population: Public FLCHAIN patients with positive recorded duration;
+            three same-day deaths excluded from prospective risk analysis.
+          clinical_setting: Historical general-population serum free-light-chain cohort,
+            age 50 and older
+          prediction_horizon: 1, 3 and 5 years from baseline; primary decision horizon
+            1825 days.
+          decision_consequence: No clinical action. Fixed 0.50 horizon-risk threshold
+            is an illustrative decision audit, not a fairness intervention or approved
+            clinical policy.
+          intended_users:
+          - researchers
+        attestations:
+          ethics_approval: null
+          consent_or_waiver: null
+          patient_public_involvement: null
+          data_availability_statement: Public source downloaded locally; source files
+            are retained unchanged with hashes.
+          prediction_origin: Baseline day zero; exclude all three source deaths recorded
+            at duration zero. No epsilon is added and no death is recoded as censoring.
+          predictors: Explicit numeric predictor list; sex and derived audit bands
+            are not added as model covariates.
+          preprocessing: Training-only median imputation and standardization; log1p
+            for explicitly listed FLCHAIN lab predictors.
+          audit_age_bands: <65, 65-79 and 80+ years, defined before evaluation. Descriptive
+            research groups, not a required TRIPOD definition.
+          evaluation_design: 'Patient-row split with seed 20261030, stratified by
+            event and sex: 64% train, 16% validation, 20% test. No model/threshold
+            tuning or post-hoc intervention.'
+          censoring_assumptions: Pooled training censoring distribution transported
+            to test; independent censoring is assumed and not established by these
+            datasets.
+          missingness_policy: Imputation applies to model covariates only. Missing
+            race is labelled Unknown for audit; missing duration/event codes are rejected.
+          leakage_exclusions: Death, follow-up time and cause-of-death chapter excluded
+            from predictors.
+          source_documentation: https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.datasets.load_flchain.html
+        frameworks:
+        - tripod_ai
+        methods:
+        - baseline
+        report:
+          font_family: hybrid
+          small_group_gaps: include_with_warning
+          notices:
+          - 'Experimental native survival baseline: CoxPH fitted to durations and
+            censoring indicators; no interventions. IPCW metrics use training censoring
+            estimates. Results are exploratory, not clinical validation.'
+          - Three zero-duration deaths are excluded as same-day events; source data
+            remain unchanged.
+  models:
+  - name: coxph
+    config:
+      model:
+        params:
+          penalizer: 0.1
+          l1_ratio: 0.0
+  - name: survival_forest
+    config:
+      model:
+        params:
+          n_estimators: 100
+          min_samples_leaf: 15
+          min_samples_split: 20
+  methods:
+  - baseline
+  seeds:
+  - 42
+  - 1337
+  - 9001
+core_only: true
+output_dir: outputs/tasks/survival

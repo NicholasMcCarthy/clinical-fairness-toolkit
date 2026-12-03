@@ -1,0 +1,133 @@
+seed: 42
+features:
+  include_sensitive: false
+  predictor_columns:
+  - age
+  - meanbp
+  - hrt
+  - resp
+  - temp
+  - crea
+  - sod
+  - wblc
+  log1p_columns: []
+  sensitive_combo: null
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive:
+  - AgeBand
+  - race
+  intersectional:
+  - sex|AgeBand
+  bootstrap_samples: 200
+  horizons:
+  - 180
+  - 365
+  primary_horizon: 180
+reporting:
+  project:
+    name: SUPPORT2 landmark survival — post-processing comparison
+    intended_use: Retrospective right-censored all-cause survival audit; model durations
+      and event indicators without coercing censored cases into negatives.
+    target_population: SUPPORT2 patients alive and observed beyond the day-three survivor
+      landmark.
+    clinical_setting: Historical public research data; no prospective deployment.
+    prediction_horizon: 180 and 365 days after the day-three landmark; primary horizon
+      180 days.
+    decision_consequence: Research comparison only; no clinical action or human review
+      service is deployed.
+    intended_users:
+    - clinical researchers
+    - model auditors
+  attestations:
+    source_documentation: https://hbiostat.org/data/repo/supportdesc
+    prediction_origin: Condition on observed duration exceeding day three, then subtract
+      three days. Baseline/day-three physiology only; individual-record measurement
+      timing needs review.
+    evaluation_design: Prespecified seed 42 and approximately 64% training, 16% validation
+      and 20% test; grouping follows the recorded dataset contract. Base models are
+      untuned. Postprocessors fit validation only; all comparisons use the untouched
+      test cohort.
+    predictors: The resolved predictor list and model parameters are recorded in evidence.
+      Sensitive/audit attributes are excluded in native baselines.
+    preprocessing: Fit imputation and encoding/scaling on training only; do not impute
+      outcomes or event indicators.
+    missingness_policy: Retain explicit Unknown audit categories where supported.
+      Interpret recorded codes using source documentation.
+    audit_group_definitions: Use the configured primary, secondary and intersectional
+      attributes. Age bands, if configured, are research choices rather than mandatory
+      reporting-guideline categories.
+    data_availability_statement: Public source data are cached locally; input provenance
+      and software versions accompany evidence.
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    funding: null
+    competing_interests: null
+    censoring_assumptions: Pooled training censoring estimates transported to test;
+      independent censoring and sufficient horizon support are assumed, not established
+      by the source.
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    notices:
+    - Source-derived example context is supplied for a retrospective research audit.
+      Institutional attestations remain for the analyst to complete.
+    - CSD comparison explicitly opts into modelled linear tails and Monte Carlo KM
+      sampling; these are calibration assumptions, not observed events or clinical
+      fairness guarantees.
+    output_dir: outputs/comparisons/survival/support2_survival
+  methods:
+  - baseline
+  - survival_multicalibration
+  - survival_csd
+task:
+  type: survival
+threshold:
+  strategy: fixed
+  value: 0.5
+dataset:
+  name: custom
+  variant: SUPPORT2
+  train_csv: data/raw/survival_public/support2/support2.csv
+  sha256: 79621945edf2a5c8dc36359684ff356d3c6025e773ba4fefac26f865f7894c78
+  duration: d.time
+  event: death
+  landmark_days: 3
+  time_unit: days
+  sensitive_attr: sex
+  sensitive_mapping:
+    female: Female
+    male: Male
+  extra_attributes:
+  - AgeBand
+  - race
+  processed_dir: data/processed
+  raw_dir: data/raw
+  split:
+    train: 0.64
+    val: 0.16
+    test: 0.2
+  outcome_unit: not applicable
+model:
+  name: coxph
+  params:
+    penalizer: 0.1
+    l1_ratio: 0.0
+  calibration: none
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+method:
+  name: baseline
+  params: {}
+posthoc:
+  survival_multicalibration:
+    censoring_strata:
+    - sex
+  survival_csd:
+    allow_linear_tail: true
+    n_samples: 128

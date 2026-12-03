@@ -1,0 +1,23 @@
+reporting:
+  methods:
+  - baseline
+  project:
+    name: Clinical fairness audit
+    intended_use: ''
+    target_population: ''
+    clinical_setting: ''
+    decision_consequence: ''
+  attestations: {}
+  report:
+    output_dir: outputs/external_audit
+dataset:
+  name: custom
+  label: outcome
+  sensitive_attr: Sex
+  outcome_unit: outcome units
+inputs:
+  mode: predictions
+  evaluation_csv: data/predictions.csv
+  prediction_column: model_prediction
+task:
+  type: regression

@@ -1,0 +1,25 @@
+seed: 42
+
+dataset:
+  name: synthetic
+  sensitive_attr: A
+  label: y
+  n: 5000
+  scenario: spurious
+
+features:
+  include_sensitive: true
+
+model:
+  name: logreg
+  params:
+    C: 1.0
+  calibration: none
+
+threshold:
+  strategy: auto
+  value: 0.5
+
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv

@@ -1,0 +1,76 @@
+# Fairlearn baseline sweep: objectives x tolerance bands (Adult only).
+
+base:
+  seed: 42
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+  dataset:
+    raw_dir: data/raw
+    processed_dir: data/processed
+  features:
+    include_sensitive: true
+  model:
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: true
+
+matrix:
+  seeds: [42, 1337, 1988, 2001, 9001]
+  datasets:
+    - name: adult
+  models:
+    - name: logreg
+    - name: hgb
+  methods:
+    - name: fairlearn_dp
+      config:
+        method:
+          params:
+            objective: balanced_accuracy
+            tol: 0.0
+    - name: fairlearn_dp
+      config:
+        method:
+          params:
+            objective: balanced_accuracy
+            tol: 0.02
+    - name: fairlearn_dp
+      config:
+        method:
+          params:
+            objective: sensitivity
+            tol: 0.02
+    - name: fairlearn_eopp
+      config:
+        method:
+          params:
+            objective: sensitivity
+            tol: 0.0
+    - name: fairlearn_eopp
+      config:
+        method:
+          params:
+            objective: sensitivity
+            tol: 0.02
+    - name: fairlearn_eopp
+      config:
+        method:
+          params:
+            objective: balanced_accuracy
+            tol: 0.02
+    - name: fairlearn_eodds
+      config:
+        method:
+          params:
+            objective: balanced_accuracy
+    - name: fairlearn_eodds
+      config:
+        method:
+          params:
+            objective: accuracy

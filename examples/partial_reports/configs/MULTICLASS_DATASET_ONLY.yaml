@@ -1,0 +1,46 @@
+task:
+  type: multiclass
+dataset:
+  name: synthetic_multiclass
+  sensitive_attr: Sex
+  extra_attributes:
+  - AgeBand
+  label: outcome
+inputs:
+  mode: descriptive
+  evaluation_csv: output/partial_examples/inputs/MULTICLASS_DATASET_ONLY.csv
+  classes:
+  - low
+  - medium
+  - high
+  probability_columns:
+  - p_low
+  - p_medium
+  - p_high
+metrics:
+  min_group_n: 30
+  secondary_sensitive:
+  - AgeBand
+  intersectional:
+  - - Sex
+    - AgeBand
+threshold:
+  strategy: fixed
+  value: 0.5
+reporting:
+  methods:
+  - baseline
+  project:
+    name: MULTICLASS DATASET ONLY
+    intended_use: Synthetic demonstration of report input contracts. These are not
+      clinical data or a clinical benchmark.
+    target_population: Explicitly simulated records; no patients.
+    decision_consequence: No clinical action.
+  attestations:
+    data_origin: Deterministic synthetic fixtures generated with seed 42. Outcome
+      columns are deliberately withheld in the prediction-only example. No model is
+      fitted.
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    output_dir: output/partial_examples/reports/MULTICLASS_DATASET_ONLY

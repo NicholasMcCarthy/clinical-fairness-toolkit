@@ -1,0 +1,50 @@
+seed: 42
+features:
+  include_sensitive: false
+  audit_only:
+  - race
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive:
+  - race
+  intersectional:
+  - - gender
+    - race
+reporting:
+  project:
+    name: Clinical Fairness Toolkit
+    intended_use: Retrospective research audit; no clinical deployment decision.
+    decision_consequence: No intervention is deployed. Metrics describe predictive
+      performance and disparity.
+  attestations: {}
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    output_dir: outputs/reports/binary
+    notices:
+    - Exploratory discharge-time 30-day readmission audit. Encounters are grouped
+      by patient across partitions.
+  methods:
+  - baseline
+  - thresh_eopp
+  - thresh_dp
+  - postproc_min_sensitivity
+  - deferral_uncertainty
+task:
+  type: binary
+threshold:
+  strategy: youden
+  value: 0.5
+dataset:
+  name: diabetes_uci
+  extra_attributes:
+  - race
+model:
+  name: logreg
+  params:
+    C: 1.0
+    solver: lbfgs
+    max_iter: 1000

@@ -1,0 +1,101 @@
+{
+  "coverage": {
+    "rows": 240,
+    "observed_outcomes": 240,
+    "predicted_rows": 0,
+    "paired_rows": 0,
+    "missing_audit_attributes": []
+  },
+  "metric_availability": [
+    {
+      "scope": "overall",
+      "metric": "accuracy",
+      "status": "not_applicable",
+      "reason": "Dataset-only descriptive audit; no model was evaluated.",
+      "n_used": 0,
+      "n_total": 240,
+      "category": "method_use",
+      "source": "cft.metric_requirements_and_observed_support"
+    },
+    {
+      "scope": "overall",
+      "metric": "macro_f1",
+      "status": "not_applicable",
+      "reason": "Dataset-only descriptive audit; no model was evaluated.",
+      "n_used": 0,
+      "n_total": 240,
+      "category": "method_use",
+      "source": "cft.metric_requirements_and_observed_support"
+    },
+    {
+      "scope": "overall",
+      "metric": "weighted_f1",
+      "status": "not_applicable",
+      "reason": "Dataset-only descriptive audit; no model was evaluated.",
+      "n_used": 0,
+      "n_total": 240,
+      "category": "method_use",
+      "source": "cft.metric_requirements_and_observed_support"
+    },
+    {
+      "scope": "overall",
+      "metric": "log_loss",
+      "status": "not_applicable",
+      "reason": "Dataset-only descriptive audit; no model was evaluated.",
+      "n_used": 0,
+      "n_total": 240,
+      "category": "method_use",
+      "source": "cft.metric_requirements_and_observed_support"
+    },
+    {
+      "scope": "overall",
+      "metric": "multiclass_brier",
+      "status": "not_applicable",
+      "reason": "Dataset-only descriptive audit; no model was evaluated.",
+      "n_used": 0,
+      "n_total": 240,
+      "category": "method_use",
+      "source": "cft.metric_requirements_and_observed_support"
+    },
+    {
+      "scope": "overall",
+      "metric": "macro_ovr_auc",
+      "status": "not_applicable",
+      "reason": "Dataset-only descriptive audit; no model was evaluated.",
+      "n_used": 0,
+      "n_total": 240,
+      "category": "method_use",
+      "source": "cft.metric_requirements_and_observed_support"
+    },
+    {
+      "scope": "section",
+      "metric": "subgroup_performance",
+      "status": "not_applicable",
+      "reason": "Dataset-only audit: group outcome distributions are descriptive, not model performance.",
+      "n_used": 0,
+      "n_total": 240,
+      "category": "method_use",
+      "source": "cft.metric_requirements_and_observed_support"
+    },
+    {
+      "scope": "section",
+      "metric": "calibration",
+      "status": "not_applicable",
+      "reason": "Observed outcomes and supported outcome probabilities/calibration-bin support are required.",
+      "n_used": 0,
+      "n_total": 240,
+      "category": "method_use",
+      "source": "cft.metric_requirements_and_observed_support"
+    },
+    {
+      "scope": "section",
+      "metric": "clinical_utility",
+      "status": "not_applicable",
+      "reason": "Dataset-only audit; no model utility was assessed.",
+      "n_used": 0,
+      "n_total": 240,
+      "category": "method_use",
+      "source": "cft.metric_requirements_and_observed_support"
+    }
+  ]
+}

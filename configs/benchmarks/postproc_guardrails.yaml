@@ -1,0 +1,203 @@
+# Benchmark focusing on new inference-time guardrails.
+
+base:
+  seed: 42
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+  dataset:
+    raw_dir: data/raw
+    processed_dir: data/processed
+  features:
+    include_sensitive: true
+  model:
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: true
+
+matrix:
+  datasets:
+    - name: adult
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [sex, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [sex, race]
+    - name: compas
+    - name: folktables_acs_income
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: folktables_acs_employment
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: folktables_acs_health_insurance
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: german_credit
+    - name: diabetes_uci
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [gender, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [gender, race]
+    - name: heart_failure_clinical
+      config:
+        dataset:
+          extra_attributes: [smoking]
+        features:
+          sensitive_combo: [sex, smoking]
+        metrics:
+          secondary_sensitive: [smoking]
+          intersectional:
+            - [sex, smoking]
+    - name: synthetic
+
+  models:
+    - name: logreg
+    - name: hgb
+  methods:
+    - name: postproc_eopp_slack
+      config:
+        method:
+          params:
+            slack: 0.05
+    - name: postproc_eopp_slack_opt
+      config:
+        method:
+          params:
+            slack: 0.05
+            opt_metric: sensitivity
+    - name: postproc_eopp_slack
+      config:
+        method:
+          params:
+            slack: 0.1
+    - name: postproc_eopp_slack_opt
+      config:
+        method:
+          params:
+            slack: 0.1
+            opt_metric: sensitivity
+    - postproc_eodds_randomized
+    - name: postproc_eodds_slack
+      config:
+        method:
+          params:
+            slack: 0.05
+    - name: postproc_eodds_slack
+      config:
+        method:
+          params:
+            slack: 0.1
+    - name: postproc_eodds_slack_opt
+      config:
+        method:
+          params:
+            slack: 0.05
+            opt_metric: sensitivity
+    - name: postproc_eodds_slack_opt
+      config:
+        method:
+          params:
+            slack: 0.1
+            opt_metric: sensitivity
+    - name: postproc_dp_slack
+      config:
+        method:
+          params:
+            slack: 0.05
+    - name: postproc_dp_slack
+      config:
+        method:
+          params:
+            slack: 0.1
+    - name: postproc_dp_slack_opt
+      config:
+        method:
+          params:
+            slack: 0.05
+            opt_metric: sensitivity
+    - name: postproc_dp_slack_opt
+      config:
+        method:
+          params:
+            slack: 0.1
+            opt_metric: sensitivity
+    - name: postproc_eopp_slack_reject_error
+      config:
+        method:
+          params:
+            slack: 0.05
+            coverage: 0.9
+            mode: balanced
+    - name: postproc_eopp_slack_reject_error
+      config:
+        method:
+          params:
+            slack: 0.1
+            coverage: 0.9
+            mode: balanced
+    - name: postproc_eopp_slack_reject_error
+      config:
+        method:
+          params:
+            slack: 0.05
+            coverage: 0.95
+            mode: balanced
+    - name: postproc_eopp_slack_reject_error
+      config:
+        method:
+          params:
+            slack: 0.1
+            coverage: 0.95
+            mode: balanced
+    - name: postproc_min_specificity
+      config:
+        method:
+          params:
+            min_tnr: 0.95
+    - name: postproc_min_ppv
+      config:
+        method:
+          params:
+            min_ppv: 0.8
+    - name: postproc_min_npv
+      config:
+        method:
+          params:
+            min_npv: 0.95
+  seeds: [42, 1337, 9001, 1988, 2001]

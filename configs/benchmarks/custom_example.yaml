@@ -1,0 +1,55 @@
+# Example: run the method suite against your own train/test CSVs.
+#
+#   python -m cft.cli benchmark --config configs/benchmarks/custom_example.yaml --jobs 8 --skip-existing
+#   python -m cft.cli summarize --outputs outputs/custom/runs --out outputs/custom/results.csv
+#
+# See docs/custom_datasets.md for the full recipe (single-CSV mode, label
+# binarization, intersectional metrics, etc.).
+base:
+  seed: 42
+  dataset:
+    name: custom
+    train_csv: /path/to/train.csv        # <-- edit
+    test_csv:  /path/to/test.csv          # <-- edit (or omit for single-CSV split)
+    sensitive_attr: race                  # <-- a column in your CSVs
+    label: readmitted                     # <-- a column in your CSVs
+    label_positive: "<30"                 # <-- value mapped to y=1 (omit if 0/1)
+    extra_attributes: [sex]               # optional
+    drop_columns: [patient_id]            # optional
+  features:
+    include_sensitive: true
+  model:
+    name: hgb
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    min_group_n: 30
+    secondary_sensitive: [sex]
+    intersectional: [[race, sex]]
+  outputs:
+    runs_dir: outputs/custom/runs
+    results_csv: outputs/custom/results.csv
+
+matrix:
+  datasets:
+    - name: custom
+  models:
+    - name: logreg
+    - name: hgb
+  methods:
+    - baseline
+    - reweight_group
+    - cf_avg
+    - cf_transport
+    - postproc_ot_repair
+    - postproc_recalibrate_group
+    - postproc_score_projection
+    - postproc_multicalib
+    - postproc_multiaccuracy
+    - deferral_delta
+    - deferral_uncertainty
+    - deferral_random
+  seeds: [42, 1337, 2024]

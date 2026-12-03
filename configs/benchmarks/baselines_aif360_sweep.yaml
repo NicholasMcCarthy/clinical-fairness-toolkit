@@ -1,0 +1,64 @@
+# AIF360 baseline sweep: ROC constraints + calibrated EOdds (Adult only).
+
+base:
+  seed: 42
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+  dataset:
+    raw_dir: data/raw
+    processed_dir: data/processed
+  features:
+    include_sensitive: true
+  model:
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: true
+
+matrix:
+  seeds: [42, 1337, 1988, 2001, 9001]
+  datasets:
+    - name: adult
+  models:
+    - name: logreg
+    - name: hgb
+  methods:
+    - name: aif360_dp
+      config:
+        method:
+          params:
+            tol: 0.02
+    - name: aif360_eopp
+      config:
+        method:
+          params:
+            tol: 0.02
+    - name: aif360_eodds
+      config:
+        method:
+          params:
+            tol: 0.02
+    - name: aif360_calibrated_eodds
+      config:
+        method:
+          params:
+            cost_constraint: weighted
+            threshold: 0.5
+    - name: aif360_calibrated_eodds
+      config:
+        method:
+          params:
+            cost_constraint: fnr
+            threshold: 0.5
+    - name: aif360_calibrated_eodds
+      config:
+        method:
+          params:
+            cost_constraint: fpr
+            threshold: 0.5
+    - name: aif360_eodds_lp

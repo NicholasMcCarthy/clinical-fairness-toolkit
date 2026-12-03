@@ -1,0 +1,100 @@
+# Benchmark config focusing on AIF360 and related guardrail methods.
+
+base:
+  seed: 42
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+  dataset:
+    raw_dir: data/raw
+    processed_dir: data/processed
+  features:
+    include_sensitive: true
+    sensitive_combo:
+  model:
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: true
+    secondary_sensitive: []
+    intersectional: []
+
+matrix:
+  datasets:
+    - name: adult
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [sex, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [sex, race]
+    - name: compas
+    - name: folktables_acs_income
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: folktables_acs_employment
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: folktables_acs_health_insurance
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: german_credit
+    - name: diabetes_uci
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [gender, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [gender, race]
+    - name: heart_failure_clinical
+      config:
+        dataset:
+          extra_attributes: [smoking]
+        features:
+          sensitive_combo: [sex, smoking]
+        metrics:
+          secondary_sensitive: [smoking]
+          intersectional:
+            - [sex, smoking]
+    - name: synthetic
+  models:
+    - name: logreg
+    - name: hgb
+  methods:
+    - reweight_aif360
+    - aif360_eodds_lp
+    - aif360_calibrated_eodds
+    - aif360_eodds
+
+  seeds: [42, 1337, 9001, 1988, 2001]

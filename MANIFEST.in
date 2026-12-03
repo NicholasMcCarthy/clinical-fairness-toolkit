@@ -1,0 +1,11 @@
+include LICENSE
+include CONTRIBUTING.md SECURITY.md CITATION.cff
+recursive-include configs *.yaml
+recursive-include scripts *.py
+recursive-include docs *.md
+recursive-include examples/reports *.html *.pdf *.yaml *.json *.md
+prune examples/reports/.font-cache
+recursive-include examples/partial_reports *.html *.pdf *.yaml *.json *.md
+prune examples/partial_reports/.font-cache
+recursive-include src/cft/reporting/profiles *.yaml
+recursive-include src/cft/schemas *.json

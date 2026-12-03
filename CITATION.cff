@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use CFT, cite this software and the primary sources for datasets and intervention methods."
+type: software
+title: Clinical Fairness Toolkit
+version: 0.4.0
+authors:
+  - family-names: McCarthy
+    given-names: Nicholas
+repository-code: https://github.com/NicholasMcCarthy/clinical-fairness-toolkit
+license: MIT
+abstract: >-
+  Local task-aware clinical fairness audits and evidence reports for binary and
+  multiclass classification, continuous regression and right-censored survival.

@@ -1,0 +1,150 @@
+# Benchmark config: only the newer methods/variants.
+
+base:
+  seed: 42
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+  dataset:
+    raw_dir: data/raw
+    processed_dir: data/processed
+  features:
+    include_sensitive: true
+    sensitive_combo:
+  model:
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: true
+    secondary_sensitive: []
+    intersectional: []
+    tail_slices: [0.10]
+    collapse:
+      f1_min: 0.10
+      recall_min: 0.10
+      specificity_min: 0.10
+
+matrix:
+  seeds: [42, 1337, 1988, 2001, 9001]
+  datasets:
+    - name: adult
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [sex, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [sex, race]
+    - name: compas
+    - name: folktables_acs_income
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: folktables_acs_employment
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: folktables_acs_health_insurance
+      config:
+        dataset:
+          extra_attributes: [SEX, RAC1P]
+        features:
+          sensitive_combo: [SEX, RAC1P]
+        metrics:
+          secondary_sensitive: [RAC1P]
+          intersectional:
+            - [SEX, RAC1P]
+    - name: german_credit
+    - name: diabetes_uci
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [gender, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [gender, race]
+    - name: heart_failure_clinical
+      config:
+        dataset:
+          extra_attributes: [smoking]
+        features:
+          sensitive_combo: [sex, smoking]
+        metrics:
+          secondary_sensitive: [smoking]
+          intersectional:
+            - [sex, smoking]
+    - name: fairlearn_bank_marketing
+    - name: fairlearn_credit_card
+    # fairlearn_diabetes_hospital removed: duplicate of diabetes_uci (Strack et al. 2014)
+    - name: synthetic
+  models:
+    - name: logreg
+    - name: hgb
+  methods:
+    # thresh_eo / thresh_dp are retired names; the canonical equivalents
+    # are the deterministic slack-threshold variants below.
+    - name: postproc_eopp_slack
+      config:
+        method:
+          params:
+            slack: 0.05
+    - name: postproc_dp_randomized
+      config:
+        method:
+          params:
+            target_rate: 0.10
+    - name: postproc_dp_randomized
+      config:
+        method:
+          params:
+            target_rate: 0.20
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.001
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.02
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.05
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            target_metric: auroc
+            epsilon: 0.01
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            target_metric: auroc
+            epsilon: 0.02

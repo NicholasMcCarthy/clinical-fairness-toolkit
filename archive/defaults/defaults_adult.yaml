@@ -1,0 +1,507 @@
+include_sensitive_false:
+  aif360_calibrated_eodds:
+    cost_constraint: weighted
+    threshold: 0.23132033668432672
+  aif360_dp:
+    constraint: dp
+    high_class_thresh: 0.99
+    low_class_thresh: 0.01
+    num_class_thresh: 100
+    num_roc_margin: 50
+    tol: 0.0
+  aif360_eodds:
+    constraint: eodds
+    high_class_thresh: 0.99
+    low_class_thresh: 0.01
+    num_class_thresh: 100
+    num_roc_margin: 50
+    tol: 0.1
+  aif360_eodds_lp: {}
+  aif360_eopp:
+    constraint: eopp
+    high_class_thresh: 0.99
+    low_class_thresh: 0.01
+    num_class_thresh: 100
+    num_roc_margin: 50
+    tol: 0.1
+  deferral_error_risk:
+    coverage: 0.85
+    coverage_effective: 0.8532891100055279
+    mode: balanced
+    risk_mode: balanced
+    score_threshold: 0.5129860716202223
+  deferral_uncertainty:
+    coverage: 0.85
+    signal: margin
+  fairlearn_dp:
+    constraint: demographic_parity
+    objective: balanced_accuracy
+    objective_impl: balanced_accuracy_score
+    tol: 0.1
+  fairlearn_eodds:
+    constraint: equalized_odds
+    objective: balanced_accuracy
+    objective_impl: balanced_accuracy_score
+  fairlearn_eopp:
+    constraint: true_positive_rate_parity
+    objective: balanced_accuracy
+    objective_impl: balanced_accuracy_score
+    tol: 0.02
+  postproc_cost_sensitive:
+    cost_threshold: 0.38603277305014416
+    fn_cost: 5.0
+    fp_cost: 1.0
+  postproc_dp:
+    feasible_all: true
+    feasible_groups: 2
+    objective: balanced_accuracy
+    opt_metric: balanced_accuracy
+    slack: 0.25
+    solver: slack_opt
+    tol: 0.25
+    total_groups: 2
+  postproc_dp_randomized:
+    target_rate: 0.359364201796821
+  postproc_dp_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9023770038695412
+    mode: balanced
+    score_threshold: 0.5945655256398462
+    slack: 0.0
+  postproc_dp_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.9023770038695412
+    feasible_all: false
+    feasible_groups: 0
+    max_violation: 0.007689947364694194
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5945655256398462
+    slack: 0.0
+    total_groups: 2
+  postproc_dp_slack:
+    slack: 0.08
+  postproc_dp_slack_opt:
+    feasible_all: true
+    feasible_groups: 2
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    slack: 0.2
+    total_groups: 2
+  postproc_dp_slack_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9045881702598121
+    mode: balanced
+    score_threshold: 0.6108431482985469
+    slack: 0.1
+  postproc_dp_slack_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.9023770038695412
+    feasible_all: true
+    feasible_groups: 2
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5945655256398462
+    slack: 0.1
+    total_groups: 2
+  postproc_eo_randomized:
+    target_mode: max
+  postproc_eo_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9023770038695412
+    mode: balanced
+    score_threshold: 0.5945655256398462
+  postproc_eo_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.900497512437811
+    feasible_all: false
+    feasible_groups: 0
+    max_violation: 0.0024622592399791143
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5980008875684328
+    slack: 0.0
+    total_groups: 2
+  postproc_eo_slack:
+    slack: 0.08
+  postproc_eo_slack_opt:
+    feasible_all: true
+    feasible_groups: 2
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    slack: 0.25
+    total_groups: 2
+  postproc_eo_slack_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9023770038695412
+    mode: balanced
+    score_threshold: 0.5945655256398462
+    slack: 0.1
+  postproc_eo_slack_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.9023770038695412
+    feasible_all: true
+    feasible_groups: 2
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5945655256398462
+    slack: 0.1
+    total_groups: 2
+  postproc_eodds:
+    feasible_all: true
+    feasible_groups: 2
+    fpr_slack: 0.25
+    objective: balanced_accuracy
+    opt_metric: balanced_accuracy
+    slack: 0.25
+    solver: slack_opt
+    tol: 0.25
+    total_groups: 2
+  postproc_eodds_randomized:
+    mode: mean
+  postproc_eodds_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.900497512437811
+    mode: balanced
+    score_threshold: 0.5980008875684328
+  postproc_eodds_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.900497512437811
+    feasible_all: false
+    feasible_groups: 0
+    fpr_slack: 0.0
+    max_violation: 0.031246914797904958
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5980008875684328
+    slack: 0.0
+    total_groups: 2
+  postproc_eodds_slack:
+    fpr_slack: 0.08
+    slack: 0.08
+  postproc_eodds_slack_opt:
+    feasible_all: true
+    feasible_groups: 2
+    fpr_slack: 0.25
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    slack: 0.25
+    total_groups: 2
+  postproc_eodds_slack_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9045881702598121
+    fpr_slack: 0.1
+    mode: balanced
+    score_threshold: 0.6108431482985469
+    slack: 0.1
+  postproc_eodds_slack_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.9023770038695412
+    feasible_all: true
+    feasible_groups: 2
+    fpr_slack: 0.1
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5945655256398462
+    slack: 0.1
+    total_groups: 2
+  postproc_eopp:
+    feasible_all: true
+    feasible_groups: 2
+    objective: balanced_accuracy
+    opt_metric: balanced_accuracy
+    slack: 0.25
+    solver: slack_opt
+    tol: 0.25
+    total_groups: 2
+  postproc_min_npv:
+    min_npv: 0.8
+  postproc_min_ppv:
+    min_ppv: 0.3
+  postproc_min_sensitivity:
+    min_tpr: 0.85
+  postproc_min_sensitivity_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9023770038695412
+    min_tpr: 0.9
+    mode: balanced
+    score_threshold: 0.5945655256398462
+  postproc_min_specificity:
+    min_tnr: 0.7
+  thresh_dp:
+    target_rate: 0.4
+  thresh_eo: {}
+  thresh_eopp: {}
+include_sensitive_true:
+  aif360_calibrated_eodds:
+    cost_constraint: weighted
+    threshold: 0.2373974013680924
+  aif360_dp:
+    constraint: dp
+    high_class_thresh: 0.99
+    low_class_thresh: 0.01
+    num_class_thresh: 100
+    num_roc_margin: 50
+    tol: 0.1
+  aif360_eodds:
+    constraint: eodds
+    high_class_thresh: 0.99
+    low_class_thresh: 0.01
+    num_class_thresh: 100
+    num_roc_margin: 50
+    tol: 0.1
+  aif360_eodds_lp: {}
+  aif360_eopp:
+    constraint: eopp
+    high_class_thresh: 0.99
+    low_class_thresh: 0.01
+    num_class_thresh: 100
+    num_roc_margin: 50
+    tol: 0.1
+  cf_avg:
+    temperature: 1.0
+    use_logits: false
+    weight_source: conditional
+    weights: conditional
+  cf_dro_kl_constrained:
+    target_metric: auroc
+    target_value: 0.9239637245959168
+    weight_source: empirical
+  cf_sensitivity: {}
+  cf_swap:
+    reference: majority
+  cf_worstcase_min: {}
+  deferral_delta:
+    coverage: 0.85
+    delta_threshold: 0.05168556427542216
+    mode: default
+  deferral_error_risk:
+    coverage: 0.85
+    coverage_effective: 0.854947484798231
+    mode: balanced
+    risk_mode: balanced
+    score_threshold: 0.49921716309474207
+  deferral_uncertainty:
+    coverage: 0.85
+    signal: margin
+  fairlearn_dp:
+    constraint: demographic_parity
+    objective: balanced_accuracy
+    objective_impl: balanced_accuracy_score
+    tol: 0.1
+  fairlearn_eodds:
+    constraint: equalized_odds
+    objective: balanced_accuracy
+    objective_impl: balanced_accuracy_score
+  fairlearn_eopp:
+    constraint: true_positive_rate_parity
+    objective: balanced_accuracy
+    objective_impl: balanced_accuracy_score
+    tol: 0.05
+  postproc_cost_sensitive:
+    cost_threshold: 0.38603277305014416
+    fn_cost: 5.0
+    fp_cost: 1.0
+  postproc_dp:
+    feasible_all: true
+    feasible_groups: 2
+    objective: balanced_accuracy
+    opt_metric: balanced_accuracy
+    slack: 0.25
+    solver: slack_opt
+    tol: 0.25
+    total_groups: 2
+  postproc_dp_randomized:
+    target_rate: 0.3429163787145819
+  postproc_dp_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9002763957987838
+    mode: balanced
+    score_threshold: 0.5780563752219248
+    slack: 0.0
+  postproc_dp_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.9002763957987838
+    feasible_all: false
+    feasible_groups: 0
+    max_violation: 0.008702886453446773
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5780563752219248
+    slack: 0.0
+    total_groups: 2
+  postproc_dp_slack:
+    slack: 0.1
+  postproc_dp_slack_opt:
+    feasible_all: true
+    feasible_groups: 2
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    slack: 0.25
+    total_groups: 2
+  postproc_dp_slack_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9058043117744611
+    mode: balanced
+    score_threshold: 0.5841996139725859
+    slack: 0.1
+  postproc_dp_slack_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.900497512437811
+    feasible_all: true
+    feasible_groups: 2
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5754111011245395
+    slack: 0.1
+    total_groups: 2
+  postproc_eo_randomized:
+    target_mode: max
+  postproc_eo_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9002763957987838
+    mode: balanced
+    score_threshold: 0.5780563752219248
+  postproc_eo_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.9002763957987838
+    feasible_all: false
+    feasible_groups: 0
+    max_violation: 0.003391164433873217
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5780563752219248
+    slack: 0.0
+    total_groups: 2
+  postproc_eo_slack:
+    slack: 0.08
+  postproc_eo_slack_opt:
+    feasible_all: true
+    feasible_groups: 2
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    slack: 0.25
+    total_groups: 2
+  postproc_eo_slack_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9051409618573798
+    mode: balanced
+    score_threshold: 0.5909691008559622
+    slack: 0.1
+  postproc_eo_slack_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.9051409618573798
+    feasible_all: true
+    feasible_groups: 2
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5909691008559622
+    slack: 0.1
+    total_groups: 2
+  postproc_eodds:
+    feasible_all: true
+    feasible_groups: 2
+    fpr_slack: 0.25
+    objective: balanced_accuracy
+    opt_metric: balanced_accuracy
+    slack: 0.25
+    solver: slack_opt
+    tol: 0.25
+    total_groups: 2
+  postproc_eodds_randomized:
+    mode: mean
+  postproc_eodds_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9002763957987838
+    mode: balanced
+    score_threshold: 0.5780563752219248
+  postproc_eodds_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.9002763957987838
+    feasible_all: false
+    feasible_groups: 0
+    fpr_slack: 0.0
+    max_violation: 0.02813224640814445
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5780563752219248
+    slack: 0.0
+    total_groups: 2
+  postproc_eodds_slack:
+    fpr_slack: 0.1
+    slack: 0.1
+  postproc_eodds_slack_opt:
+    feasible_all: true
+    feasible_groups: 2
+    fpr_slack: 0.25
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    slack: 0.25
+    total_groups: 2
+  postproc_eodds_slack_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9058043117744611
+    fpr_slack: 0.1
+    mode: balanced
+    score_threshold: 0.5841996139725859
+    slack: 0.1
+  postproc_eodds_slack_reject_error_opt:
+    coverage: 0.9
+    coverage_effective: 0.9051409618573798
+    feasible_all: true
+    feasible_groups: 2
+    fpr_slack: 0.1
+    mode: balanced
+    objective: balanced_accuracy
+    opt_metric: sensitivity
+    score_threshold: 0.5909691008559622
+    slack: 0.1
+    total_groups: 2
+  postproc_eopp:
+    feasible_all: true
+    feasible_groups: 2
+    objective: balanced_accuracy
+    opt_metric: balanced_accuracy
+    slack: 0.25
+    solver: slack_opt
+    tol: 0.25
+    total_groups: 2
+  postproc_min_npv:
+    min_npv: 0.8
+  postproc_min_ppv:
+    min_ppv: 0.3
+  postproc_min_sensitivity:
+    min_tpr: 0.85
+  postproc_min_sensitivity_reject_error:
+    coverage: 0.9
+    coverage_effective: 0.9051409618573798
+    min_tpr: 0.9
+    mode: balanced
+    score_threshold: 0.5909691008559622
+  postproc_min_specificity:
+    min_tnr: 0.7
+  thresh_delta_aware:
+    alpha: 0.15
+    center_q: 0.5
+    delta_center: 0.010808533543808816
+    delta_scale: 0.06370905485659412
+    mode: linear
+    q_high: 0.9
+    q_low: 0.1
+    thr_max: 0.99
+    thr_min: 0.01
+  thresh_dp:
+    target_rate: 0.4
+  thresh_eo: {}
+  thresh_eopp: {}

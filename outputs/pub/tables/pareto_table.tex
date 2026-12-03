@@ -1,0 +1,106 @@
+\begin{longtable}{llllrr}
+\toprule
+dataset & model & method & params & dp_gap & auroc \\
+\midrule
+\endfirsthead
+\toprule
+dataset & model & method & params & dp_gap & auroc \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+adult & hgb & deferral_error_risk & coverage=0.85, coverage_effective=0.854, score_threshold=0.48 & 0.278321 & 0.952202 \\
+adult & hgb & deferral_uncertainty & coverage=0.867 & 0.362972 & 0.947201 \\
+adult & hgb & aif360_calibrated_eodds & threshold=0.247 & 0.443377 & 0.927844 \\
+adult & hgb & postproc_min_npv & min_npv=0.8 & 0.465610 & 0.927764 \\
+adult & hgb & postproc_eopp_randomized &  & 0.491566 & 0.927764 \\
+adult & logreg & deferral_error_risk & coverage=0.85, coverage_effective=0.854, score_threshold=0.48 & 0.291125 & 0.938599 \\
+adult & logreg & postproc_min_sensitivity_reject_error & coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9 & 0.352492 & 0.929969 \\
+adult & logreg & deferral_uncertainty & coverage=0.867 & 0.409823 & 0.926011 \\
+adult & logreg & postproc_min_npv & min_npv=0.8 & 0.444402 & 0.906446 \\
+adult & logreg & postproc_eopp_randomized &  & 0.491639 & 0.906446 \\
+compas & hgb & deferral_delta & deploy_requires_A=1, coverage=0.875, delta_threshold=0.302 & 0.299193 & 0.753349 \\
+compas & hgb & deferral_uncertainty & coverage=0.867 & 0.346041 & 0.718203 \\
+compas & hgb & postproc_min_npv & min_npv=0.8 & 0.534996 & 0.707074 \\
+compas & logreg & deferral_delta & deploy_requires_A=1, coverage=0.875, delta_threshold=0.217 & 0.524740 & 0.778895 \\
+compas & logreg & deferral_error_risk & coverage=0.85, coverage_effective=0.854, score_threshold=0.48 & 0.559756 & 0.754782 \\
+diabetes_uci & hgb & deferral_uncertainty & coverage=0.867 & 0.124018 & 0.675694 \\
+diabetes_uci & hgb & postproc_min_sensitivity & min_tpr=0.6 & 0.153032 & 0.662540 \\
+diabetes_uci & hgb & fairlearn_eopp & tol=0 & 0.153094 & 0.662540 \\
+diabetes_uci & hgb & fairlearn_dp & tol=0.1 & 0.165539 & 0.662540 \\
+diabetes_uci & hgb & postproc_min_ppv & min_ppv=0.8 & 0.184415 & 0.662540 \\
+diabetes_uci & hgb & postproc_min_npv & min_npv=0.8 & 0.259421 & 0.662540 \\
+diabetes_uci & hgb & postproc_min_sensitivity_reject_error & coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9 & 0.399982 & 0.609630 \\
+diabetes_uci & logreg & deferral_uncertainty & coverage=0.867 & 0.214516 & 0.641287 \\
+diabetes_uci & logreg & postproc_min_ppv & min_ppv=0.8 & 0.247184 & 0.630144 \\
+diabetes_uci & logreg & thresh_delta_aware & alpha=0.15, center_q=0.5, delta_center=0.0109, delta_scale=0.0695, q_high=0.9, q_low=0.1, thr_max=0.99, thr_min=0.01 & 0.500671 & 0.630144 \\
+fairlearn_bank_marketing & hgb & deferral_error_risk & coverage=0.85, coverage_effective=0.854, score_threshold=0.48 & 0.617059 & 0.965468 \\
+fairlearn_bank_marketing & hgb & deferral_uncertainty & coverage=0.867 & 0.639677 & 0.946587 \\
+fairlearn_bank_marketing & logreg & postproc_eodds_slack_reject_error_opt & coverage=0.9, coverage_effective=0.905, score_threshold=0.591, slack=0.1, feasible_all=1, feasible_groups=2, total_groups=2, max_violation=0.0534, fpr_slack=0.1 & 0.371396 & 0.945457 \\
+fairlearn_bank_marketing & logreg & postproc_min_sensitivity_reject_error & coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9 & 0.442888 & 0.945457 \\
+fairlearn_bank_marketing & logreg & postproc_eodds_reject_error & coverage=0.9, coverage_effective=0.9, score_threshold=0.578 & 0.455050 & 0.945280 \\
+fairlearn_bank_marketing & logreg & postproc_eodds_reject_error_opt & coverage=0.9, coverage_effective=0.9, score_threshold=0.578, slack=0, feasible_all=0, feasible_groups=0, total_groups=2, max_violation=0.0281, fpr_slack=0 & 0.455050 & 0.945280 \\
+fairlearn_bank_marketing & logreg & deferral_error_risk & coverage=0.85, coverage_effective=0.854, score_threshold=0.48 & 0.784547 & 0.942635 \\
+fairlearn_credit_card & hgb & deferral_uncertainty & coverage=0.867 & 0.067497 & 0.792676 \\
+fairlearn_credit_card & hgb & postproc_multiaccuracy & deploy_requires_A=0.5, decision_threshold=0.247, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20 & 0.073247 & 0.774511 \\
+fairlearn_credit_card & hgb & aif360_calibrated_eodds & threshold=0.247 & 0.135502 & 0.773425 \\
+fairlearn_credit_card & hgb & cf_transport & deploy_requires_A=1, delta_ot_test=0.152, delta_ot_val=0.145, n_transported_features=22 & 0.179933 & 0.756830 \\
+fairlearn_credit_card & logreg & postproc_multiaccuracy & deploy_requires_A=0.5, decision_threshold=0.246, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20 & 0.083932 & 0.759349 \\
+fairlearn_credit_card & logreg & deferral_uncertainty & coverage=0.867 & 0.091167 & 0.727256 \\
+fairlearn_credit_card & logreg & aif360_eopp & tol=0.1, high_class_thresh=0.99, low_class_thresh=0.01, num_class_thresh=100, num_roc_margin=50 & 0.109258 & 0.717511 \\
+fairlearn_credit_card & logreg & aif360_dp & tol=0.1, high_class_thresh=0.99, low_class_thresh=0.01, num_class_thresh=100, num_roc_margin=50 & 0.109258 & 0.717511 \\
+fairlearn_credit_card & logreg & aif360_eodds & tol=0.1, high_class_thresh=0.99, low_class_thresh=0.01, num_class_thresh=100, num_roc_margin=50 & 0.109258 & 0.717511 \\
+fairlearn_credit_card & logreg & aif360_calibrated_eodds & threshold=0.247 & 0.210950 & 0.717511 \\
+folktables_acs_employment & hgb & deferral_delta & deploy_requires_A=1, coverage=0.875, delta_threshold=0.247 & 0.130402 & 0.922268 \\
+folktables_acs_employment & hgb & postproc_min_npv & min_npv=0.8 & 0.131979 & 0.901171 \\
+folktables_acs_employment & hgb & postproc_min_ppv & min_ppv=0.8 & 0.177478 & 0.901171 \\
+folktables_acs_employment & hgb & postproc_min_specificity & min_tnr=0.95 & 0.177478 & 0.901171 \\
+folktables_acs_employment & logreg & postproc_multiaccuracy & deploy_requires_A=0.5, decision_threshold=0.45, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20 & 0.119443 & 0.877987 \\
+folktables_acs_employment & logreg & deferral_uncertainty & coverage=0.867 & 0.187713 & 0.862260 \\
+folktables_acs_employment & logreg & postproc_recalibrate_group & deploy_requires_A=1, decision_threshold=0.48, rethreshold=1, min_group_n=200 & 0.208179 & 0.844685 \\
+folktables_acs_employment & logreg & cf_transport & deploy_requires_A=1, delta_ot_test=0.294, delta_ot_val=0.293, n_transported_features=15 & 0.277384 & 0.836462 \\
+folktables_acs_health_insurance & hgb & deferral_uncertainty & coverage=0.867 & 0.314739 & 0.705280 \\
+folktables_acs_health_insurance & logreg & postproc_multiaccuracy & deploy_requires_A=0.5, decision_threshold=0.141, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20 & 0.334524 & 0.656291 \\
+folktables_acs_health_insurance & logreg & deferral_uncertainty & coverage=0.867 & 0.373553 & 0.649884 \\
+folktables_acs_health_insurance & logreg & postproc_recalibrate_group & deploy_requires_A=1, decision_threshold=0.143, rethreshold=1, min_group_n=200 & 0.464355 & 0.640252 \\
+folktables_acs_health_insurance & logreg & thresh_delta_aware & alpha=0.15, center_q=0.5, delta_center=0.0109, delta_scale=0.0695, q_high=0.9, q_low=0.1, thr_max=0.99, thr_min=0.01 & 0.646142 & 0.638918 \\
+folktables_acs_income & hgb & deferral_delta & deploy_requires_A=1, coverage=0.875, delta_threshold=0.233 & 0.282131 & 0.928762 \\
+folktables_acs_income & hgb & deferral_uncertainty & coverage=0.867 & 0.349329 & 0.926825 \\
+folktables_acs_income & logreg & deferral_uncertainty & coverage=0.867 & 0.387215 & 0.881686 \\
+german_credit & hgb & deferral_error_risk & coverage=0.85, coverage_effective=0.854, score_threshold=0.48 & 0.129167 & 0.826718 \\
+german_credit & hgb & postproc_multiaccuracy & deploy_requires_A=0.5, decision_threshold=0.729, rethreshold=1, alpha=0.005, eta=0.5, max_iters=20, n_boost_rounds=20 & 0.144903 & 0.799428 \\
+german_credit & hgb & postproc_min_sensitivity & min_tpr=0.6 & 0.161614 & 0.783701 \\
+german_credit & hgb & postproc_min_specificity & min_tnr=0.95 & 0.221055 & 0.783701 \\
+german_credit & hgb & postproc_min_ppv & min_ppv=0.8 & 0.221055 & 0.783701 \\
+german_credit & logreg & deferral_delta & deploy_requires_A=1, coverage=0.875, delta_threshold=0.229 & 0.169130 & 0.816447 \\
+german_credit & logreg & deferral_error_risk & coverage=0.85, coverage_effective=0.854, score_threshold=0.48 & 0.267689 & 0.777426 \\
+german_credit & logreg & postproc_min_ppv & min_ppv=0.8 & 0.356410 & 0.766136 \\
+german_credit & logreg & postproc_min_specificity & min_tnr=0.95 & 0.356410 & 0.766136 \\
+support2 & hgb & deferral_uncertainty & coverage=0.867 & 0.121737 & 0.906812 \\
+support2 & hgb & postproc_dp_reject_error_opt & coverage=0.9, coverage_effective=0.9, score_threshold=0.578, slack=0, feasible_all=0, feasible_groups=0, total_groups=2, max_violation=0.0087 & 0.174000 & 0.897663 \\
+support2 & hgb & postproc_dp_reject_error & coverage=0.9, coverage_effective=0.9, score_threshold=0.578, slack=0 & 0.174000 & 0.897663 \\
+support2 & hgb & postproc_eodds_reject_error_opt & coverage=0.9, coverage_effective=0.9, score_threshold=0.578, slack=0, feasible_all=0, feasible_groups=0, total_groups=2, max_violation=0.0281, fpr_slack=0 & 0.178210 & 0.897663 \\
+support2 & hgb & postproc_eodds_reject_error & coverage=0.9, coverage_effective=0.9, score_threshold=0.578 & 0.178210 & 0.897663 \\
+support2 & hgb & postproc_dp_slack_reject_error_opt & coverage=0.9, coverage_effective=0.9, score_threshold=0.575, slack=0.1, feasible_all=1, feasible_groups=2, total_groups=2 & 0.186357 & 0.897657 \\
+support2 & hgb & postproc_dp_slack_reject_error & coverage=0.9, coverage_effective=0.9, score_threshold=0.575, slack=0.1 & 0.213382 & 0.897657 \\
+support2 & hgb & postproc_min_sensitivity_reject_error & coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9 & 0.306381 & 0.897244 \\
+support2 & logreg & deferral_error_risk & coverage=0.85, coverage_effective=0.854, score_threshold=0.48 & 0.136449 & 0.916163 \\
+support2 & logreg & postproc_min_sensitivity_reject_error & coverage=0.9, coverage_effective=0.905, score_threshold=0.591, min_tpr=0.9 & 0.169921 & 0.910880 \\
+support2 & logreg & postproc_eopp_slack_reject_error & coverage=0.99, coverage_effective=0.992, score_threshold=0.808, slack=0.05 & 0.171587 & 0.892450 \\
+support2 & logreg & postproc_eopp & tol=0.25, slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2, max_violation=0.0178 & 0.199369 & 0.891723 \\
+support2 & logreg & postproc_dp & tol=0.25, slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2 & 0.199369 & 0.891723 \\
+support2 & logreg & postproc_eodds & tol=0.25, slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2, max_violation=0.0178, fpr_slack=0.25 & 0.199369 & 0.891723 \\
+support2 & logreg & postproc_eodds_slack_opt & slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2, max_violation=0.0178, fpr_slack=0.25 & 0.204694 & 0.891723 \\
+support2 & logreg & postproc_eopp_randomized &  & 0.225489 & 0.891723 \\
+support2 & logreg & postproc_dp_slack_opt & slack=0.25, feasible_all=1, feasible_groups=2, total_groups=2 & 0.249947 & 0.891723 \\
+support2 & logreg & postproc_min_npv & min_npv=0.8 & 0.262210 & 0.891723 \\
+synthetic & hgb & deferral_delta & deploy_requires_A=1, coverage=0.875, delta_threshold=0.277 & 0.168340 & 0.775879 \\
+synthetic & hgb & deferral_uncertainty & coverage=0.867 & 0.307867 & 0.770489 \\
+synthetic & hgb & postproc_recalibrate_group & deploy_requires_A=1, decision_threshold=0.521, rethreshold=1, min_group_n=200 & 0.409178 & 0.751380 \\
+synthetic & logreg & deferral_delta & deploy_requires_A=1, coverage=0.875, delta_threshold=0.158 & 0.239180 & 0.852552 \\
+synthetic & logreg & deferral_uncertainty & coverage=0.867 & 0.369236 & 0.812767 \\
+\end{longtable}

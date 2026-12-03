@@ -1,0 +1,119 @@
+# Clinical fairness report configuration — Diabetes 30-day readmission
+# with INTERSECTIONAL fairness analysis.
+#
+# Uses the UCI Diabetes 130-US Hospitals dataset (~100k encounters).
+# Primary sensitive attribute: gender (binary Male/Female -> fairlearn/AIF360
+# apply). Secondary: race. Intersectional stratum: gender x race.
+#
+# Usage:
+#   python -m cft.cli download --dataset diabetes_uci   # first time only
+#   python -m cft.cli report --config configs/report_diabetes_intersectional.yaml
+
+seed: 42
+
+dataset:
+  name: diabetes_uci
+  raw_dir: data/raw
+  processed_dir: data/processed
+  sensitive_attr: gender
+  label: readmitted
+  # race is needed for secondary + intersectional strata
+  extra_attributes:
+    - race
+
+features:
+  include_sensitive: true
+
+model:
+  name: hgb
+  params: {}
+  # Isotonic recalibration is appropriate given the large sample size.
+  calibration: isotonic
+
+threshold:
+  strategy: youden
+  value: 0.5
+
+metrics:
+  compute_delta_baseline: true
+  secondary_sensitive:
+    - race
+  intersectional:
+    - gender|race
+  min_group_n: 30
+
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+
+# --- Reporting configuration ---
+
+reporting:
+  project:
+    name: "Diabetes 30-Day Readmission — Intersectional Fairness Audit"
+    intended_use: >
+      Identify diabetic inpatients at high risk of 30-day readmission to
+      target discharge planning and post-discharge support.
+    intended_users:
+      - hospital_clinicians
+      - discharge_planners
+    target_population: >
+      Adult inpatients with a diabetes diagnosis across 130 US hospitals
+      (1999-2008), one row per hospital encounter.
+    clinical_setting: secondary_care
+    prediction_horizon: "30 days post-discharge"
+    decision_consequence: >
+      High-risk encounters receive enhanced discharge planning and earlier
+      follow-up. Missed high-risk patients (false negatives) risk avoidable
+      readmission; false positives consume additional planning resources.
+
+  frameworks:
+    - tripod_ai
+
+  # Representative default across mitigation families. gender is binary so
+  # fairlearn/AIF360 apply; group-aware methods are evaluated on gender.
+  methods:
+    - baseline
+    - reweight_group
+    - postproc_eopp_slack
+    - postproc_min_sensitivity
+    - postproc_recalibrate_group
+    - cf_avg
+    - deferral_uncertainty
+    - fairlearn_eopp
+    - aif360_eodds
+
+  method_configs:
+    postproc_eopp_slack:
+      slack: 0.05
+    postproc_min_sensitivity:
+      min_tpr: 0.90
+    cf_avg:
+      weights: uniform
+    deferral_uncertainty:
+      signal: margin
+      coverage: 0.90
+
+  attestations:
+    ethics_approval: >
+      Retrospective analysis of publicly available de-identified data
+      (UCI Machine Learning Repository, dataset ID 296). No ethics approval
+      required.
+    consent_or_waiver: "Not applicable (public dataset)"
+    known_health_inequalities:
+      - >
+        Documented disparities in diabetes care and hospital readmission by
+        race/ethnicity and sex, including differences in access to outpatient
+        follow-up and glycaemic management.
+    outcome_assessment_consistent_across_groups: "unknown"
+    data_availability_statement: >
+      Data available from the UCI Machine Learning Repository (dataset ID 296).
+    code_availability_statement: >
+      Analysis code available at
+      https://github.com/NicholasMcCarthy/clinical-fairness-toolkit
+
+  report:
+    formats:
+      - html
+      - json
+    output_dir: outputs/reports/diabetes_intersectional

@@ -1,0 +1,32 @@
+reporting:
+  methods:
+  - baseline
+  project:
+    name: Clinical fairness audit
+    intended_use: ''
+    target_population: ''
+    clinical_setting: ''
+    decision_consequence: ''
+  attestations: {}
+  report:
+    output_dir: outputs/external_audit
+dataset:
+  name: custom
+  sensitive_attr: Sex
+  duration: time
+  event: event
+  time_unit: days
+inputs:
+  mode: predictions
+  evaluation_csv: data/predictions.csv
+  survival_columns:
+    365: s365
+task:
+  type: survival
+metrics:
+  horizons:
+  - 365
+  primary_horizon: 365
+threshold:
+  strategy: fixed
+  value: 0.5

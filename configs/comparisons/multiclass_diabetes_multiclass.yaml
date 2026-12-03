@@ -1,0 +1,132 @@
+seed: 42
+features:
+  include_sensitive: false
+  sensitive_combo: null
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive:
+  - race
+  intersectional:
+  - - gender
+    - race
+reporting:
+  project:
+    name: Diabetes readmission categories — post-processing comparison
+    intended_use: Retrospective discharge-time three-category readmission audit; preserve
+      a joint single-label classifier.
+    target_population: Public Diabetes 130-US hospital encounters with recorded Male/Female
+      gender; Unknown/Invalid gender records excluded.
+    clinical_setting: Historical public research data; no prospective deployment.
+    prediction_horizon: Recorded <30-day, >30-day and NO readmission categories; NO
+      is not proof of lifelong event absence.
+    decision_consequence: Research comparison only; no clinical action or human review
+      service is deployed.
+    intended_users:
+    - clinical researchers
+    - model auditors
+  attestations:
+    source_documentation: https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008
+    prediction_origin: Use patient_nbr to keep all encounters for a patient in one
+      partition. Audit-only attributes and identifiers are excluded from predictors.
+    evaluation_design: Prespecified seed 42 and approximately 64% training, 16% validation
+      and 20% test; grouping follows the recorded dataset contract. Base models are
+      untuned. Postprocessors fit validation only; all comparisons use the untouched
+      test cohort.
+    predictors: The resolved predictor list and model parameters are recorded in evidence.
+      Sensitive/audit attributes are excluded in native baselines.
+    preprocessing: Fit imputation and encoding/scaling on training only; do not impute
+      outcomes or event indicators.
+    missingness_policy: Exclude unspecified primary gender categories as configured;
+      retain missing race as Unknown. Other predictor missingness uses the configured
+      preprocessing.
+    audit_group_definitions: Use the configured primary, secondary and intersectional
+      attributes. Age bands, if configured, are research choices rather than mandatory
+      reporting-guideline categories.
+    data_availability_statement: Public source data are cached locally; input provenance
+      and software versions accompany evidence.
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    funding: null
+    competing_interests: null
+    cohort_exclusions: Exclude records with Unknown/Invalid or missing/Unknown recorded
+      gender before splitting. All three readmission outcome categories are retained.
+      Missing race remains an explicit audit category.
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    output_dir: outputs/comparisons/multiclass/diabetes_multiclass
+    notices:
+    - Source-derived example context is supplied for a retrospective research audit.
+      Institutional attestations remain for the analyst to complete.
+  methods:
+  - baseline
+  - multiclass_lp
+  - multiclass_fairprojection
+  - multiclass_ot_dp
+  - multiclass_linearpost
+task:
+  type: multiclass
+dataset:
+  extra_attributes:
+  - race
+  name: diabetes_multiclass
+  predictor_columns:
+  - age
+  - time_in_hospital
+  - num_lab_procedures
+  - num_procedures
+  - num_medications
+  - number_outpatient
+  - number_emergency
+  - number_inpatient
+  - number_diagnoses
+  - admission_type_id
+  - admission_source_id
+  - change
+  - diabetesMed
+  - insulin
+  - A1Cresult
+  categorical_columns:
+  - admission_type_id
+  - admission_source_id
+  processed_dir: data/processed
+  raw_dir: data/raw
+  split:
+    train: 0.64
+    val: 0.16
+    test: 0.2
+  outcome_unit: not applicable
+  exclude_values:
+    gender:
+    - Unknown/Invalid
+    - Unknown
+model:
+  name: logreg
+  params:
+    C: 1.0
+  calibration: none
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+threshold:
+  strategy: auto
+  value: 0.5
+method:
+  name: baseline
+  params: {}
+posthoc:
+  multiclass_lp:
+    constraint: dp
+  multiclass_fairprojection:
+    constraint: dp
+    tolerance: 0.02
+  multiclass_ot_dp:
+    constraint: dp
+    tolerance: 0.02
+  multiclass_linearpost:
+    constraint: dp
+    tolerance: 0.02

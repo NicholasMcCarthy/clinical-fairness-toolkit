@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clinical Fairness Report — BINARY DATASET ONLY</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1e293b; --muted:#64748b;
+    --line:#e5e8ec; --line2:#eef1f4; --brand:#2563eb; --brand-d:#1d4ed8;
+    --good:#16a34a; --warn:#ea580c; --bad:#dc2626; --info:#0891b2;
+    --radius:10px; --user-input:#2463a6;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    margin:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5;
+  }
+  body.font-consolas,body.font-hybrid{
+    font-family:Consolas,'Cascadia Mono','Liberation Mono',monospace;
+    line-height:1.6;
+  }
+  h1,h2,h3,.lbl{
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  .user-input,.user-input code,code.user-input{
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:#2463a6;
+  }
+  .subgroup-comparison{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);gap:16px;align-items:start;margin-top:12px;}
+  .subgroup-comparison.no-plot{grid-template-columns:minmax(0,1fr);}
+  .gap-table{font-size:11.5px;}
+  .gap-table th:first-child{width:75%;}
+  .subgroup-plot{min-width:0;}
+  .subgroup-plot img{width:100%;max-width:520px;}
+  @media(max-width:760px){.subgroup-comparison{grid-template-columns:1fr;}.subgroup-plot{max-width:520px;margin:auto;}}
+  .kv dd{min-width:0;overflow-wrap:anywhere;}
+  .wrap{max-width:1040px;margin:0 auto;padding:22px 20px 60px;}
+  header.top{margin-bottom:14px;}
+  h1{font-size:22px;margin:0 0 2px;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:12px;}
+  h2{font-size:15px;margin:26px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--line);
+     letter-spacing:-.01em;display:flex;align-items:center;gap:8px;}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;
+     width:20px;height:20px;background:var(--brand);color:#fff;border-radius:6px;
+     font-size:11px;font-weight:700;}
+  h3{font-size:13px;margin:14px 0 6px;color:var(--ink);}
+  .disc{background:#fffbeb;border:1px solid #fde68a;border-radius:var(--radius);
+     padding:9px 13px;font-size:11.5px;color:#78350f;margin:12px 0 18px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+     padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .lbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;
+     letter-spacing:.6px;margin-bottom:8px;}
+  /* KPI grid */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+     padding:11px 13px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .kpi .v{font-size:20px;font-weight:700;letter-spacing:-.02em;}
+  .kpi .k{font-size:11px;color:var(--muted);margin-top:1px;}
+  .kpi .hint{font-size:10px;color:var(--muted);margin-top:3px;}
+  .kpi.good{border-left:3px solid var(--good);}
+  .kpi.warn{border-left:3px solid var(--warn);}
+  .kpi.info{border-left:3px solid var(--info);}
+  .kpi.brand{border-left:3px solid var(--brand);}
+  /* tables */
+  table{border-collapse:collapse;width:100%;font-size:12px;}
+  th,td{border-bottom:1px solid var(--line2);padding:6px 9px;text-align:left;}
+  thead th{background:#f8fafc;color:var(--muted);font-weight:600;font-size:11px;
+     text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--line);}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  tbody tr:hover{background:#fafcff;}
+  .kv{display:grid;grid-template-columns:170px 1fr;gap:2px 12px;font-size:12.5px;}
+  .kv-row{display:contents;}
+  .kv dt{color:var(--muted);}
+  .kv dd{margin:0;}
+  /* two-column plot layout */
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:760px){.row{grid-template-columns:1fr;}}
+  .plot-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+     padding:10px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  /* badges */
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;
+     font-weight:600;white-space:nowrap;}
+  .b-complete{background:#dcfce7;color:#166534;}
+  .b-partial{background:#fef3c7;color:#92400e;}
+  .b-declared{background:#dbeafe;color:#1e40af;}
+  .b-expert{background:#ffedd5;color:#9a3412;}
+  .b-missing{background:#fee2e2;color:#991b1b;}
+  .b-na{background:#f1f5f9;color:#475569;}
+  .tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:10px;
+     font-weight:600;background:#eef2ff;color:#3730a3;margin-left:6px;}
+  .note{font-size:11px;color:var(--muted);margin-top:8px;}
+  td.metric-best{color:#14532d;background:#dcfce7;font-weight:700;}
+  td.metric-worst{color:#7f1d1d;background:#fee2e2;font-weight:700;}
+  .mitigation-table td:first-child{overflow-wrap:anywhere;}
+  .tradeoff-panel{margin-top:12px;}
+  .warnbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;
+     padding:7px 11px;font-size:11.5px;margin-bottom:6px;color:#7c2d12;}
+  ul.clean{margin:4px 0;padding-left:18px;}
+  ul.clean li{margin-bottom:3px;}
+  /* TOC */
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+     padding:10px 14px;margin-bottom:16px;columns:2;column-gap:24px;font-size:12px;}
+  nav.toc a{color:var(--brand-d);text-decoration:none;}
+  nav.toc a:hover{text-decoration:underline;}
+  nav.toc ol{margin:0;padding-left:18px;}
+  nav.toc li{margin-bottom:3px;break-inside:avoid;}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:10.5px;}
+  code{
+    font-family:Consolas,'Cascadia Mono','Liberation Mono',monospace;
+    color:#1e293b;background:transparent;padding:0;font-size:11px;
+  }
+  @media print{
+    @page{
+      size:A4;margin:12mm 12mm 16mm;
+      @bottom-left{content:"clinical-fairness-toolkit v0.4.0";font-family:Consolas,monospace;font-size:8.5px;color:#64748b;}
+      @bottom-right{content:"Page " counter(page) " / " counter(pages);font-family:Consolas,monospace;font-size:8.5px;color:#64748b;}
+    }
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{background:#fff;font-size:11px;}
+    .wrap{max-width:none;padding:0;}
+    .card,.kpi,.plot-card{box-shadow:none;background:#fff;border:1px solid #e5e8ec;border-radius:8px;}
+    .kpi.brand{border-left:3px solid #2563eb;}
+    .kpi.good{border-left:3px solid #16a34a;}
+    .kpi.warn{border-left:3px solid #ea580c;}
+    .kpi.info{border-left:3px solid #0891b2;}
+    .kpi,.plot-card,tr{break-inside:avoid;}
+    .card,table,.disc{break-inside:avoid;page-break-inside:avoid;}
+    /* Long evidence maps cannot fit a page; repeat headers and retain rows. */
+    .framework-card,.framework-card table{break-inside:auto;page-break-inside:auto;}
+    h2,h3{break-after:avoid;}
+    h2{display:block;}
+    .kpis{display:flex;flex-wrap:wrap;gap:8px;}
+    .kpi{width:calc(25% - 8px);margin-bottom:8px;}
+    .row{display:block;}
+    .row>.card,.row>.plot-card{margin-bottom:12px;}
+    .kv{display:block;font-size:10.5px;}
+    .kv-row{display:table;width:100%;table-layout:fixed;break-inside:avoid;}
+    .kv dt,.kv dd{display:table-cell;vertical-align:top;padding-bottom:4px;}
+    .kv dt{width:142px;padding-right:12px;}
+    .kv dd{margin:0;}
+    h2 .num{display:inline-block;background:#2563eb;color:#fff;border-radius:6px;text-align:center;line-height:20px;margin-right:8px;}
+    #model+.card,#provenance+.card,#limitations+.card,#limitations+.card+.card{break-inside:avoid;}
+    footer{display:none;}
+    .plot-card img{max-height:100mm;}
+    .tradeoff-panel img{max-height:none;}
+    .subgroup-comparison{display:table;width:100%;table-layout:fixed;break-inside:avoid;}
+    .gap-panel{display:table-cell;width:40%;padding-right:12px;vertical-align:top;}
+    .subgroup-plot{display:table-cell;width:60%;vertical-align:top;}
+    .subgroup-plot img{max-height:70mm;}
+    .gap-table{font-size:9px;}
+    table{font-size:9.5px;}
+    th,td{padding:5px;overflow-wrap:anywhere;}
+    thead{display:table-header-group;}
+    thead th{font-size:9px;letter-spacing:0;}
+    .badge{white-space:normal;font-size:8.5px;padding:2px 4px;}
+    .note{font-size:9px;}
+    code{overflow-wrap:anywhere;}
+    nav.toc{display:none;}
+  }
+</style>
+</head>
+<body class="font-hybrid">
+<div class="wrap">
+
+<header class="top">
+  <div class="sub">clinical-fairness-toolkit · v0.4.0</div>
+  <h1>Clinical Fairness Report</h1>
+  <div class="sub">
+    <span class="user-input">BINARY DATASET ONLY</span>
+     · dataset: <code class="user-input">synthetic_binary</code>
+     · run <code>78b9539e00c7</code>
+     · 2026-11-03T17:42:47.721127+00:00
+  </div>
+</header>
+
+
+
+<div class="disc" data-note-category="method_use" data-note-source="cft.method_metadata.report">Automated evidence report; this does not establish clinical validity.</div>
+
+<div class="disc" data-note-category="method_use" data-note-source="cft.method_metadata.supplied_text">Blue text identifies supplied configuration and context.</div>
+
+
+
+<nav class="toc">
+<ol>
+  <li><a href="#summary">Executive summary</a></li>
+  <li><a href="#context">Intended use &amp; context</a></li>
+  <li><a href="#data">Data &amp; cohort</a></li>
+  <li><a href="#model">Model specification</a></li>
+  <li><a href="#performance">Overall performance</a></li>
+  <li><a href="#subgroups">Subgroup performance &amp; fairness</a></li>
+  <li><a href="#utility">Clinical utility</a></li>
+
+
+  <li><a href="#limitations">Limitations &amp; warnings</a></li>
+  <li><a href="#provenance">Provenance</a></li>
+</ol>
+</nav>
+
+<!-- Executive summary -->
+<h2 id="summary"><span class="num">1</span> Executive summary</h2>
+<div class="warnbox" data-note-category="method_use" data-note-source="cft.audit_coverage">
+<strong>Dataset-only descriptive audit</strong>.
+240 records; 240 observed outcome records;
+0 usable predictions; 0 outcome/prediction pairs.
+Unavailable metrics are marked below with reasons. No predictive model or preprocessing was fitted in this audit.
+</div>
+<div class="kpis">
+
+  <div class="kpi brand">
+    <div class="v">240</div>
+    <div class="k">Dataset records</div>
+
+  </div>
+
+  <div class="kpi brand">
+    <div class="v">240</div>
+    <div class="k">Observed outcome records</div>
+
+  </div>
+
+  <div class="kpi brand">
+    <div class="v">2</div>
+    <div class="k">Audit groups</div>
+
+  </div>
+
+  <div class="kpi brand">
+    <div class="v">0</div>
+    <div class="k">Models evaluated</div>
+
+  </div>
+
+</div>
+
+
+<!-- Context -->
+<h2 id="context"><span class="num">2</span> Intended use &amp; context</h2>
+<div class="card">
+  <dl class="kv">
+    <div class="kv-row"><dt>Intended use</dt><dd class="user-input">Synthetic demonstration of report input contracts. These are not clinical data or a clinical benchmark.</dd></div>
+    <div class="kv-row"><dt>Target population</dt><dd class="user-input">Explicitly simulated records; no patients.</dd></div>
+
+
+    <div class="kv-row"><dt>Decision consequence</dt><dd class="user-input">No clinical action.</dd></div>
+
+
+  </dl>
+</div>
+
+<div class="card">
+  <div class="lbl">User attestations</div>
+  <dl class="kv">
+    <div class="kv-row"><dt>Data origin</dt><dd class="user-input">Deterministic synthetic fixtures generated with seed 42. Outcome columns are deliberately withheld in the prediction-only example. No model is fitted.</dd></div>
+  </dl>
+</div>
+
+
+<!-- Data -->
+
+<h2 id="data"><span class="num">3</span> Data &amp; cohort</h2>
+
+<div class="card"><div class="lbl">Supplied audit inputs</div>
+  <p>Dataset records: 240. No model evaluated.</p>
+  <table><thead><tr><th>Group (Sex)</th><th>N</th></tr></thead><tbody>
+  <tr><td>F</td><td>120</td></tr><tr><td>M</td><td>120</td></tr>
+  </tbody></table>
+</div>
+
+
+
+<!-- Model -->
+
+
+<div class="card"><div class="lbl">Resolved input roles</div><table><thead><tr><th>Role</th><th>Column</th><th>Observed values</th><th>Status</th></tr></thead><tbody>
+<tr><td>label</td><td class="user-input">outcome</td><td>240</td><td>Column present</td></tr><tr><td>sensitive_attr</td><td class="user-input">Sex</td><td>240</td><td>Column present</td></tr>
+</tbody></table>
+<p>Outcome classes: 0, 1; positive class: 1.</p>
+</div>
+<div class="card"><div class="lbl">Observed dataset summaries</div>
+<p>Outcome records observed: 240; missing: 0. 0: 107 (44.6%); 1: 133 (55.4%)</p>
+<p class="note">unweighted empirical record quantiles. Outcome distributions describe this dataset; they are not model fairness estimates.</p></div>
+<div class="card"><h3>Sex <span class="tag">primary</span></h3>
+<table><thead><tr><th>Group</th><th>N</th><th>Share</th><th>Outcome observed</th><th>Predictions</th><th>Observed outcome summary</th></tr></thead><tbody>
+<tr><td>F</td><td>120</td><td>50.0%</td><td>120</td><td>0</td><td>0: 34 (28.3%); 1: 86 (71.7%)</td></tr><tr><td>M</td><td>120</td><td>50.0%</td><td>120</td><td>0</td><td>0: 73 (60.8%); 1: 47 (39.2%)</td></tr>
+</tbody></table></div><div class="card"><h3>AgeBand <span class="tag">secondary</span></h3>
+<table><thead><tr><th>Group</th><th>N</th><th>Share</th><th>Outcome observed</th><th>Predictions</th><th>Observed outcome summary</th></tr></thead><tbody>
+<tr><td>18–44</td><td>80</td><td>33.3%</td><td>80</td><td>0</td><td>0: 38 (47.5%); 1: 42 (52.5%)</td></tr><tr><td>45–64</td><td>80</td><td>33.3%</td><td>80</td><td>0</td><td>0: 36 (45.0%); 1: 44 (55.0%)</td></tr><tr><td>65+</td><td>80</td><td>33.3%</td><td>80</td><td>0</td><td>0: 33 (41.2%); 1: 47 (58.8%)</td></tr>
+</tbody></table></div><div class="card"><h3>Sex|AgeBand <span class="tag">intersectional</span></h3>
+<table><thead><tr><th>Group</th><th>N</th><th>Share</th><th>Outcome observed</th><th>Predictions</th><th>Observed outcome summary</th></tr></thead><tbody>
+<tr><td>F|18–44</td><td>40</td><td>16.7%</td><td>40</td><td>0</td><td>0: 12 (30.0%); 1: 28 (70.0%)</td></tr><tr><td>F|45–64</td><td>40</td><td>16.7%</td><td>40</td><td>0</td><td>0: 12 (30.0%); 1: 28 (70.0%)</td></tr><tr><td>F|65+</td><td>40</td><td>16.7%</td><td>40</td><td>0</td><td>0: 10 (25.0%); 1: 30 (75.0%)</td></tr><tr><td>M|18–44</td><td>40</td><td>16.7%</td><td>40</td><td>0</td><td>0: 26 (65.0%); 1: 14 (35.0%)</td></tr><tr><td>M|45–64</td><td>40</td><td>16.7%</td><td>40</td><td>0</td><td>0: 24 (60.0%); 1: 16 (40.0%)</td></tr><tr><td>M|65+</td><td>40</td><td>16.7%</td><td>40</td><td>0</td><td>0: 23 (57.5%); 1: 17 (42.5%)</td></tr>
+</tbody></table></div>
+<div class="card"><div class="lbl">Column completeness</div><table><thead><tr><th>Column</th><th>Observed</th><th>Missing</th><th>Distinct observed values</th></tr></thead><tbody>
+<tr><td>Sex</td><td>240</td><td>0</td><td>2</td></tr><tr><td>AgeBand</td><td>240</td><td>0</td><td>3</td></tr><tr><td>model_prob</td><td>240</td><td>0</td><td>2</td></tr><tr><td>outcome</td><td>240</td><td>0</td><td>2</td></tr>
+</tbody></table></div>
+
+
+<h2 id="model"><span class="num">4</span> Model specification</h2>
+<p>No model was evaluated in this dataset-only audit.</p>
+
+
+<div class="card"><div class="lbl">Audit and requested-method status</div>
+<table><thead><tr><th>Method</th><th>Status</th><th>Reason</th></tr></thead><tbody>
+<tr><td>baseline</td><td>not_applicable</td><td>Dataset-only audit; no model was evaluated.</td></tr>
+</tbody></table></div>
+
+<h2 id="performance"><span class="num">5</span> Metric availability</h2>
+
+
+<div class="card"><div class="lbl">Unavailable evidence — reasons</div><table><thead><tr><th>Evidence</th><th>Reason</th></tr></thead><tbody>
+<tr><td>auroc, average_precision, accuracy, recall, specificity, precision, npv, brier, ece, pos_rate</td><td>Dataset-only descriptive audit; no model was evaluated.</td></tr><tr><td>subgroup_performance</td><td>Dataset-only audit: group outcome distributions are descriptive, not model performance.</td></tr><tr><td>calibration</td><td>Observed outcomes and supported outcome probabilities/calibration-bin support are required.</td></tr><tr><td>clinical_utility</td><td>Dataset-only audit; no model utility was assessed.</td></tr>
+</tbody></table></div>
+
+
+
+
+<!-- Subgroups -->
+<h2 id="subgroups"><span class="num">6</span> Subgroup performance &amp; fairness</h2>
+
+
+
+<div class="card note">Descriptive group summaries appear in Data &amp; cohort. Predictive fairness was not assessed.</div>
+
+
+<!-- Clinical utility -->
+<h2 id="utility"><span class="num">7</span> Clinical utility</h2>
+<div class="card">
+  <p>Not estimated.</p>
+
+</div>
+
+<!-- Mitigation -->
+
+
+
+
+<!-- Framework map -->
+
+
+<!-- Limitations -->
+<h2 id="limitations"><span class="num">8</span> Limitations &amp; warnings</h2>
+
+
+<!-- Provenance -->
+<h2 id="provenance"><span class="num">9</span> Provenance</h2>
+<div class="card">
+  <dl class="kv">
+    <div class="kv-row"><dt>Run ID</dt><dd><code>78b9539e00c7</code></dd></div>
+    <div class="kv-row"><dt>Timestamp</dt><dd>2026-11-03T17:42:47.721127+00:00</dd></div>
+    <div class="kv-row"><dt>Audit seed</dt><dd class="user-input">42</dd></div>
+    <div class="kv-row"><dt>Config hash</dt><dd><code>6dbc1616dad39ddd70f9223f818cd484b3fda2a39b1544cce21731bba79808c0</code></dd></div>
+    <div class="kv-row"><dt>Schema version</dt><dd>1.3</dd></div>
+    <div class="kv-row"><dt>cft</dt><dd>0.4.0</dd></div><div class="kv-row"><dt>python</dt><dd>3.11.15</dd></div><div class="kv-row"><dt>platform</dt><dd>Windows-10-10.0.26300-SP0</dd></div><div class="kv-row"><dt>scikit_learn</dt><dd>1.4.2</dd></div><div class="kv-row"><dt>numpy</dt><dd>1.26.4</dd></div><div class="kv-row"><dt>pandas</dt><dd>2.2.3</dd></div><div class="kv-row"><dt>fairlearn</dt><dd>0.13.0</dd></div><div class="kv-row"><dt>aif360</dt><dd>0.6.1</dd></div>
+  </dl>
+</div>
+
+<footer>
+  Generated by clinical-fairness-toolkit v0.4.0 (cft).
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+reporting:
+  methods:
+  - baseline
+  project:
+    name: Clinical fairness audit
+    intended_use: ''
+    target_population: ''
+    clinical_setting: ''
+    decision_consequence: ''
+  attestations: {}
+  report:
+    output_dir: outputs/external_audit
+dataset:
+  name: custom
+  label: outcome
+  sensitive_attr: Sex
+inputs:
+  mode: predictions
+  evaluation_csv: data/predictions.csv
+  classes:
+  - low
+  - medium
+  - high
+  probability_columns:
+  - p_low
+  - p_medium
+  - p_high
+task:
+  type: multiclass

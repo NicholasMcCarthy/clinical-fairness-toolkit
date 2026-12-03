@@ -1,0 +1,255 @@
+# Paraphrased evidence inventory; presence is not guideline compliance.
+framework_id: tripod_ai
+framework_version: '2024'
+title: TRIPOD+AI
+source_url: https://www.tripod-statement.org/
+items:
+- item_id: '1'
+  title: Title
+  requirement: Identify the study as developing or validating a prediction model using
+    AI
+  evidence_paths:
+  - study_context
+  default_evidence_type: declared
+  renderer: study_context
+- item_id: '2'
+  title: Abstract
+  requirement: Provide a structured summary including objectives, methods, results
+    and conclusions
+  evidence_paths: []
+  default_evidence_type: expert_judgement_required
+  renderer: null
+- item_id: 3a
+  title: Background and rationale
+  requirement: Explain the clinical context and rationale for the prediction model
+  evidence_paths:
+  - study_context
+  default_evidence_type: declared
+  renderer: study_context
+- item_id: 3b
+  title: Known health inequalities
+  requirement: Describe known health inequalities relevant to the clinical context
+  evidence_paths:
+  - attestations
+  default_evidence_type: declared
+  renderer: study_context
+- item_id: 4a
+  title: Objectives
+  requirement: Specify objectives including whether developing, validating, or updating
+  evidence_paths:
+  - study_context
+  default_evidence_type: declared
+  renderer: study_context
+- item_id: 4b
+  title: Intended use and users
+  requirement: Describe the intended use, target population, setting and intended
+    users
+  evidence_paths:
+  - study_context
+  default_evidence_type: declared
+  renderer: study_context
+- item_id: 5a
+  title: Data source
+  requirement: Describe the data source, setting, dates, and how participants were
+    identified
+  evidence_paths:
+  - data_provenance
+  - cohort_representation
+  default_evidence_type: declared
+  renderer: data_quality
+- item_id: 5b
+  title: Representativeness
+  requirement: Describe how the study population represents the intended target population
+  evidence_paths:
+  - cohort_representation
+  default_evidence_type: declared
+  renderer: data_quality
+- item_id: 6a
+  title: Eligibility criteria
+  requirement: Specify eligibility criteria and any exclusions
+  evidence_paths: []
+  default_evidence_type: declared
+  renderer: null
+- item_id: 7a
+  title: Outcome definition
+  requirement: Define the outcome, how and when assessed, and ascertainment consistency
+  evidence_paths:
+  - data_provenance
+  default_evidence_type: declared
+  renderer: data_quality
+- item_id: 7b
+  title: Outcome consistency across groups
+  requirement: Report whether outcome assessment was consistent across sociodemographic
+    groups
+  evidence_paths:
+  - attestations
+  default_evidence_type: declared
+  renderer: data_quality
+- item_id: '8'
+  title: Predictors
+  requirement: Define all predictors, how assessed, and any feature engineering
+  evidence_paths:
+  - predictor_specification
+  default_evidence_type: declared
+  renderer: model_specification
+- item_id: '9'
+  title: Sample size
+  requirement: Report sample size overall and per group with event counts
+  evidence_paths:
+  - data_provenance
+  - cohort_representation
+  default_evidence_type: computed
+  renderer: data_quality
+- item_id: 10a
+  title: Missing data
+  requirement: Describe how missing data were handled
+  evidence_paths: []
+  default_evidence_type: declared
+  renderer: null
+- item_id: '11'
+  title: Model specification
+  requirement: Describe the model type, architecture and hyperparameters
+  evidence_paths:
+  - model_provenance
+  default_evidence_type: computed
+  renderer: model_specification
+- item_id: '12'
+  title: Preprocessing and feature engineering
+  requirement: Describe preprocessing steps, feature selection and handling of sensitive
+    attributes
+  evidence_paths:
+  - preprocessing
+  - predictor_specification
+  default_evidence_type: computed
+  renderer: model_specification
+- item_id: 13a
+  title: Validation strategy
+  requirement: Describe the validation strategy (internal, external, temporal)
+  evidence_paths:
+  - validation_strategy
+  default_evidence_type: computed
+  renderer: model_specification
+- item_id: '14'
+  title: Fairness approaches
+  requirement: Describe fairness approaches and rationale for chosen definitions and
+    methods
+  evidence_paths:
+  - study_context.fairness_rationale
+  - mitigation_results
+  - disparity_estimates
+  default_evidence_type: computed
+  renderer: mitigation
+- item_id: 15a
+  title: Participant flow
+  requirement: Report participant flow, exclusions, and reasons
+  evidence_paths:
+  - data_provenance
+  - cohort_representation
+  default_evidence_type: computed
+  renderer: data_quality
+- item_id: 15b
+  title: Predictor and outcome distributions by group
+  requirement: Summarise predictor and outcome availability across sociodemographic
+    groups
+  evidence_paths:
+  - cohort_representation
+  - subgroup_performance
+  default_evidence_type: computed
+  renderer: data_quality
+- item_id: '16'
+  title: Model performance
+  requirement: Report overall performance with confidence intervals
+  evidence_paths:
+  - overall_performance
+  - calibration_analysis
+  - clinical_utility
+  default_evidence_type: computed
+  renderer: performance
+  required_evidence:
+  - overall_uncertainty
+- item_id: 16b
+  title: Subgroup performance
+  requirement: Report performance in key subgroups with confidence intervals
+  evidence_paths:
+  - subgroup_performance
+  - disparity_estimates
+  default_evidence_type: computed
+  renderer: subgroup_performance
+  required_evidence:
+  - subgroup_uncertainty
+- item_id: '17'
+  title: Calibration
+  requirement: Report calibration (calibration plot, calibration-in-the-large, calibration
+    slope)
+  evidence_paths:
+  - calibration_analysis
+  - overall_performance
+  - subgroup_performance
+  default_evidence_type: computed
+  renderer: performance
+- item_id: '18'
+  title: Threshold and decision
+  requirement: Report the chosen threshold, rationale, and classification performance
+  evidence_paths:
+  - overall_performance
+  - model_provenance
+  default_evidence_type: computed
+  renderer: performance
+- item_id: '19'
+  title: Clinical utility
+  requirement: Report clinical utility (decision curve analysis, net benefit)
+  evidence_paths:
+  - clinical_utility
+  default_evidence_type: computed
+  renderer: clinical_utility
+- item_id: '20'
+  title: Fairness and disparity results
+  requirement: Report subgroup disparities, fairness gaps, and their uncertainty
+  evidence_paths:
+  - disparity_estimates
+  - subgroup_performance
+  default_evidence_type: computed
+  renderer: subgroup_performance
+- item_id: '21'
+  title: Mitigation methods and trade-offs
+  requirement: Report inference-time mitigation results, trade-offs and residual gaps
+  evidence_paths:
+  - mitigation_results
+  default_evidence_type: computed
+  renderer: mitigation
+- item_id: '22'
+  title: Model updating or recalibration
+  requirement: Report results of any model updating or recalibration
+  evidence_paths:
+  - mitigation_results
+  default_evidence_type: computed
+  renderer: mitigation
+- item_id: '23'
+  title: Limitations
+  requirement: Discuss limitations including bias, uncertainty, generalisability and
+    monitoring
+  evidence_paths:
+  - limitations_warnings
+  default_evidence_type: computed
+  renderer: limitations
+- item_id: 24a
+  title: Interpretation and implications
+  requirement: Give an overall interpretation considering objectives, limitations
+    and similar studies
+  evidence_paths: []
+  default_evidence_type: expert_judgement_required
+  renderer: null
+- item_id: 24b
+  title: Implications for clinical practice and policy
+  requirement: Discuss implications for clinical practice, deployment and policy
+  evidence_paths: []
+  default_evidence_type: expert_judgement_required
+  renderer: null
+- item_id: '25'
+  title: Supplementary information
+  requirement: State availability of model, code, protocol and data
+  evidence_paths:
+  - attestations
+  - software_environment
+  default_evidence_type: declared
+  renderer: provenance

@@ -1,0 +1,58 @@
+# Draft dataset objective recommendations (for review).
+
+adult:
+  primary_objective: balanced_accuracy
+  notes: "General benchmark; avoid over-optimizing a single error type."
+
+compas:
+  primary_objective: balanced_accuracy
+  notes: "Error costs are context-dependent; start with balanced accuracy."
+
+german_credit:
+  primary_objective: balanced_accuracy
+  notes: "Consider cost-sensitive variants if FN cost is higher."
+
+folktables_acs_income:
+  primary_objective: balanced_accuracy
+
+folktables_acs_employment:
+  primary_objective: balanced_accuracy
+
+folktables_acs_health_insurance:
+  primary_objective: balanced_accuracy
+
+diabetes_uci:
+  primary_objective: sensitivity
+  clinical_floor:
+    metric: sensitivity
+    value: 0.9
+  notes: "Screening-style use case; prioritize recall."
+
+heart_failure_clinical:
+  primary_objective: sensitivity
+  clinical_floor:
+    metric: sensitivity
+    value: 0.9
+  notes: "High-risk clinical setting; prioritize recall."
+
+fairlearn_bank_marketing:
+  primary_objective: balanced_accuracy
+
+fairlearn_credit_card:
+  primary_objective: balanced_accuracy
+
+# fairlearn_diabetes_hospital is deprecated (duplicate of diabetes_uci).
+# Kept here for backwards compatibility with existing sweep CSVs but excluded
+# from all benchmark configs and tune_and_emit_benchmark.py.
+fairlearn_diabetes_hospital:
+  primary_objective: sensitivity
+  clinical_floor:
+    metric: sensitivity
+    value: 0.9
+
+support2:
+  primary_objective: balanced_accuracy
+  notes: "ICU survival prediction; balanced accuracy aligns with multi-class prognosis framing."
+
+synthetic:
+  primary_objective: balanced_accuracy

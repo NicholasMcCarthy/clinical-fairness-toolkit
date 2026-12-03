@@ -1,0 +1,45 @@
+task:
+  type: survival
+dataset:
+  name: synthetic_survival
+  sensitive_attr: Sex
+  extra_attributes:
+  - AgeBand
+  duration: time
+  event: event
+  time_unit: days
+inputs:
+  mode: descriptive
+  evaluation_csv: output/partial_examples/inputs/SURVIVAL_DATASET_ONLY.csv
+  survival_columns:
+    5.0: s5
+metrics:
+  min_group_n: 30
+  secondary_sensitive:
+  - AgeBand
+  intersectional:
+  - - Sex
+    - AgeBand
+  horizons:
+  - 5.0
+  primary_horizon: 5.0
+threshold:
+  strategy: fixed
+  value: 0.5
+reporting:
+  methods:
+  - baseline
+  project:
+    name: SURVIVAL DATASET ONLY
+    intended_use: Synthetic demonstration of report input contracts. These are not
+      clinical data or a clinical benchmark.
+    target_population: Explicitly simulated records; no patients.
+    decision_consequence: No clinical action.
+  attestations:
+    data_origin: Deterministic synthetic fixtures generated with seed 42. Outcome
+      columns are deliberately withheld in the prediction-only example. No model is
+      fitted.
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    output_dir: output/partial_examples/reports/SURVIVAL_DATASET_ONLY

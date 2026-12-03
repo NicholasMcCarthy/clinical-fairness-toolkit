@@ -1,0 +1,91 @@
+seed: 42
+dataset:
+  force_rebuild: true
+  name: meps
+  workspace_source: true
+  processed_dir: data/processed
+  raw_dir: data/raw
+  split:
+    train: 0.64
+    val: 0.16
+    test: 0.2
+  outcome_unit: not applicable
+features:
+  include_sensitive: false
+  audit_only:
+  - race
+  sensitive_combo: null
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive: []
+  intersectional: []
+reporting:
+  project:
+    name: MEPS 2015 healthcare utilization
+    intended_use: Historical unweighted sample audit of high/low utilization; no claim
+      to measure unmet need or future disease risk.
+    target_population: AIF360 panel-19 selection from MEPS HC-181, 2015; constructed
+      non-Hispanic White versus all-other race/ethnicity groups.
+    clinical_setting: Historical public research data; no prospective deployment.
+    prediction_horizon: 2015 composite utilization of office/outpatient/emergency
+      visits, inpatient nights and home-health days; high utilization is at least
+      ten.
+    decision_consequence: Research comparison only; no clinical action or human review
+      service is deployed.
+    intended_users:
+    - clinical researchers
+    - model auditors
+  attestations:
+    source_documentation: https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-181
+    prediction_origin: Person-row sample partitions. The AIF360 binary adapter does
+      not retain a dwelling key; household independence and survey-population inference
+      are not established.
+    evaluation_design: Prespecified seed 42 and approximately 64% training, 16% validation
+      and 20% test; grouping follows the recorded dataset contract. Base models are
+      untuned.
+    predictors: The resolved predictor list and model parameters are recorded in evidence.
+      Sensitive/audit attributes are excluded in native baselines.
+    preprocessing: Fit imputation and encoding/scaling on training only; do not impute
+      outcomes or event indicators.
+    missingness_policy: Retain explicit Unknown audit categories where supported.
+      Interpret recorded codes using source documentation.
+    audit_group_definitions: Use the configured primary, secondary and intersectional
+      attributes. Age bands, if configured, are research choices rather than mandatory
+      reporting-guideline categories.
+    data_availability_statement: Public source data are cached locally; input provenance
+      and software versions accompany evidence.
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    funding: null
+    competing_interests: null
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    notices:
+    - Source-derived example context is supplied for a retrospective research audit.
+      Institutional attestations remain for the analyst to complete.
+    output_dir: outputs/reports/binary/meps
+  methods:
+  - baseline
+task:
+  type: binary
+threshold:
+  strategy: youden
+  value: 0.5
+model:
+  name: logreg
+  params:
+    C: 1.0
+    solver: lbfgs
+    max_iter: 1000
+  calibration: none
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+method:
+  name: baseline
+  params: {}

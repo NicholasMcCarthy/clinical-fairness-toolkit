@@ -1,0 +1,14 @@
+[[pages]]
+path = "app.py"
+name = "Fairness Adjustment Lab"
+icon = "⚖️"
+
+[[pages]]
+path = "pages/About_and_Guide.py"
+name = "About and Guide"
+icon = "ℹ️"
+
+[[pages]]
+path = "pages/Glossary.py"
+name = "Glossary"
+icon = "📚"

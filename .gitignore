@@ -1,0 +1,35 @@
+# Data & results (large; not version-controlled)
+/data/
+/outputs/
+/output/
+/*_data/
+/tmp/
+/.pytest-*/
+/.poster-build/
+/.poster-output/
+/_inspect.py
+/Clinical_Fairness_Toolkit_Overview.pptx
+/Clinical_Fairness_Toolkit_Poster.pptx
+
+# Archived legacy results CSVs (large; kept locally for review only)
+/archive/results_csvs/
+
+# Notebooks (exploratory/scratch)
+*.ipynb
+.ipynb_checkpoints/
+
+# Python build/cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.font-cache/
+
+# Env / tooling
+.venv/
+venv/
+.env
+.DS_Store

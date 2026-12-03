@@ -1,0 +1,104 @@
+seed: 42
+features:
+  include_sensitive: false
+  sensitive_combo: null
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive:
+  - AgeBand
+  intersectional:
+  - - sex
+    - AgeBand
+reporting:
+  project:
+    name: Diabetes quantitative progression — post-processing comparison
+    intended_use: Exploratory regression error and bias audit; maintain the continuous
+      target and its source scale.
+    decision_consequence: Research comparison only; no clinical action or human review
+      service is deployed.
+    target_population: The 442-observation scikit-learn diabetes progression dataset;
+      original recorded sex codes retained.
+    clinical_setting: Historical public research data; no prospective deployment.
+    prediction_horizon: Quantitative disease-progression measure one year after baseline;
+      not a diabetes diagnosis or HbA1c value.
+    intended_users:
+    - clinical researchers
+    - model auditors
+  attestations:
+    source_documentation: https://scikit-learn.org/1.4/datasets/toy_dataset.html#diabetes-dataset
+    prediction_origin: Baseline predictors; no unsupported Male/Female mapping is
+      invented for the original sex codes.
+    evaluation_design: One prespecified inner-training parameter search; refit on
+      full outer training. Outer validation fits thresholds/interventions; test is
+      reserved for evaluation.
+    predictors: The resolved predictor list and model parameters are recorded in evidence.
+      Sensitive/audit attributes are excluded in native baselines.
+    preprocessing: Fit imputation and encoding/scaling on training only; do not impute
+      outcomes or event indicators.
+    missingness_policy: Retain explicit Unknown audit categories where supported.
+      Interpret recorded codes using source documentation.
+    audit_group_definitions: Use the configured primary, secondary and intersectional
+      attributes. Age bands, if configured, are research choices rather than mandatory
+      reporting-guideline categories.
+    data_availability_statement: Public source data are cached locally; input provenance
+      and software versions accompany evidence.
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    funding: null
+    competing_interests: null
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    output_dir: outputs/public_examples/REGRESSION_DIABETES_PROGRESSION _ HGB_REGRESSOR
+    notices:
+    - Source-derived example context is supplied for a retrospective research audit.
+      Institutional attestations remain for the analyst to complete.
+  methods:
+  - baseline
+  - regression_wasserstein
+  - regression_partial_transport
+  - regression_group_conformal
+task:
+  type: regression
+tuning:
+  enabled: true
+  rounds: 1
+  selection_fraction: 0.2
+dataset:
+  name: diabetes_progression
+  extra_attributes:
+  - AgeBand
+  processed_dir: data/processed
+  raw_dir: data/raw
+  split:
+    train: 0.64
+    val: 0.16
+    test: 0.2
+  outcome_unit: source progression units
+model:
+  name: hgb_regressor
+  params:
+    max_iter: 100
+    max_leaf_nodes: 15
+    l2_regularization: 1.0
+  calibration: none
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+threshold:
+  strategy: auto
+  value: 0.5
+method:
+  name: baseline
+  params: {}
+posthoc:
+  regression_partial_transport:
+    alpha: 0.5
+  regression_group_conformal:
+    miscoverage: 0.1
+provenance:
+  implementation_sha256: b24cca7b88843533d2306991c04794fc4a657188a5d990d4476cd883d44b42de

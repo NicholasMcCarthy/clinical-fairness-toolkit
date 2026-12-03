@@ -1,0 +1,111 @@
+seed: 42
+features:
+  include_sensitive: false
+  sensitive_combo: null
+metrics:
+  min_group_n: 30
+  compute_delta_baseline: false
+  secondary_sensitive:
+  - AgeBand
+  intersectional:
+  - - Sex
+    - AgeBand
+reporting:
+  project:
+    name: HCV donor and disease categories — post-processing comparison
+    intended_use: Exploratory laboratory-based multiclass audit, with special attention
+      to rare categories and subgroup support.
+    decision_consequence: Research comparison only; no clinical action or human review
+      service is deployed.
+    target_population: Public HCV laboratory dataset containing donor, suspected-donor
+      and liver-disease categories.
+    clinical_setting: Historical public research data; no prospective deployment.
+    prediction_horizon: Contemporaneous five-category classification; no future prediction
+      horizon is asserted.
+    intended_users:
+    - clinical researchers
+    - model auditors
+  attestations:
+    source_documentation: https://archive.ics.uci.edu/dataset/571/hcv+data
+    prediction_origin: Recorded laboratory measurements and age; recorded Sex and
+      derived AgeBand are audit fields. The labels are not a uniformly spaced numeric
+      severity scale.
+    evaluation_design: One prespecified inner-training parameter search; refit on
+      full outer training. Outer validation fits thresholds/interventions; test is
+      reserved for evaluation.
+    predictors: The resolved predictor list and model parameters are recorded in evidence.
+      Sensitive/audit attributes are excluded in native baselines.
+    preprocessing: Fit imputation and encoding/scaling on training only; do not impute
+      outcomes or event indicators.
+    missingness_policy: Retain explicit Unknown audit categories where supported.
+      Interpret recorded codes using source documentation.
+    audit_group_definitions: Use the configured primary, secondary and intersectional
+      attributes. Age bands, if configured, are research choices rather than mandatory
+      reporting-guideline categories.
+    data_availability_statement: Public source data are cached locally; input provenance
+      and software versions accompany evidence.
+    ethics_approval: null
+    consent_or_waiver: null
+    patient_public_involvement: null
+    funding: null
+    competing_interests: null
+  frameworks:
+  - tripod_ai
+  report:
+    font_family: hybrid
+    small_group_gaps: include_with_warning
+    output_dir: outputs/public_examples/MULTICLASS_HCV _ LOGREG
+    notices:
+    - Source-derived example context is supplied for a retrospective research audit.
+      Institutional attestations remain for the analyst to complete.
+  methods:
+  - baseline
+  - multiclass_lp
+  - multiclass_fairprojection
+  - multiclass_ot_dp
+  - multiclass_linearpost
+task:
+  type: multiclass
+dataset:
+  extra_attributes:
+  - AgeBand
+  name: hcv
+  processed_dir: data/processed
+  raw_dir: data/raw
+  split:
+    train: 0.64
+    val: 0.16
+    test: 0.2
+  outcome_unit: not applicable
+tuning:
+  enabled: true
+  rounds: 1
+  selection_fraction: 0.2
+model:
+  name: logreg
+  params:
+    C: 1.0
+  calibration: none
+outputs:
+  runs_dir: outputs/runs
+  results_csv: outputs/results.csv
+threshold:
+  strategy: auto
+  value: 0.5
+method:
+  name: baseline
+  params: {}
+posthoc:
+  multiclass_lp:
+    constraint: dp
+  multiclass_fairprojection:
+    constraint: dp
+    tolerance: 0.02
+  multiclass_ot_dp:
+    constraint: dp
+    tolerance: 0.02
+  multiclass_linearpost:
+    constraint: dp
+    tolerance: 0.02
+provenance:
+  implementation_sha256: 49954ca93f47af16c9f5a660cf4e9295e2c897d6a35e76eaeb63fc2f8c3be77e

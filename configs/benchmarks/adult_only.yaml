@@ -1,0 +1,290 @@
+# Benchmark config restricted to the Adult dataset.
+base:
+  seed: 42
+  outputs:
+    runs_dir: outputs/runs
+    results_csv: outputs/results.csv
+  dataset:
+    raw_dir: data/raw
+    processed_dir: data/processed
+  features:
+    include_sensitive: true
+    sensitive_combo:
+  model:
+    params: {}
+    calibration: none
+  threshold:
+    strategy: youden
+    value: 0.5
+  metrics:
+    min_group_n: 30
+    compute_delta_baseline: true
+    secondary_sensitive: []
+    intersectional: []
+
+matrix:
+  datasets:
+    - name: adult
+      config:
+        dataset:
+          extra_attributes: [race]
+        features:
+          sensitive_combo: [sex, race]
+        metrics:
+          secondary_sensitive: [race]
+          intersectional:
+            - [sex, race]
+  models:
+    - name: logreg
+    - name: hgb
+  methods:
+    - baseline
+    - reweight_group
+    - reweight_group_label
+    - postproc_eopp
+    - fairlearn_eodds
+    - fairlearn_dp
+    - postproc_dp_randomized
+    - name: postproc_eopp_randomized
+      config:
+        method:
+          params:
+            target_mode: max
+    - name: postproc_eopp_randomized
+      config:
+        method:
+          params:
+            target_mode: mean
+    - name: postproc_eopp_randomized
+      config:
+        method:
+          params:
+            target_value: 0.9
+    - name: postproc_eopp_randomized
+      config:
+        method:
+          params:
+            target_value: 0.95
+    - name: postproc_min_sensitivity
+      config:
+        method:
+          params:
+            min_tpr: 0.9
+    - name: postproc_min_sensitivity
+      config:
+        method:
+          params:
+            min_tpr: 0.95
+    - name: postproc_eopp_slack
+      config:
+        method:
+          params:
+            slack: 0.05
+    - name: postproc_eopp_slack
+      config:
+        method:
+          params:
+            slack: 0.1
+    - name: postproc_cost_sensitive
+      config:
+        method:
+          params:
+            fn_cost: 5
+            fp_cost: 1
+    - name: postproc_cost_sensitive
+      config:
+        method:
+          params:
+            fn_cost: 10
+            fp_cost: 1
+    - cf_swap
+    - cf_avg
+    - cf_avg
+    - name: cf_avg
+      config:
+        method:
+          params:
+            weight_source: conditional
+            temperature: 0.5
+    - name: cf_avg
+      config:
+        method:
+          params:
+            weight_source: conditional
+            temperature: 1.0
+    - name: cf_avg
+      config:
+        method:
+          params:
+            weight_source: conditional
+            temperature: 2.0
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.001
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.005
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.02
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.05
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.1
+    - name: cf_dro_kl
+      config:
+        method:
+          params:
+            weight_source: empirical
+            tau: 0.2
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            epsilon: 0.10
+            tau_max: 0.2
+            tau_min: 0.0001
+            search_steps: 12
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            epsilon: 0.05
+            tau_max: 0.2
+            tau_min: 0.0001
+            search_steps: 12
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            epsilon: 0.02
+            tau_max: 0.2
+            tau_min: 0.0001
+            search_steps: 12
+    - name: cf_dro_kl_constrained
+      config:
+        method:
+          params:
+            epsilon: 0.01
+            tau_max: 0.2
+            tau_min: 0.0001
+            search_steps: 12
+    - cf_worstcase_min
+    - cf_sensitivity
+    - cf_avg
+    - cf_avg
+    - cf_avg
+    - name: cf_avg
+      config:
+        method:
+          params:
+            weight_source: conditional
+            temperature: 1.0
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.99
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.97
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.95
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.93
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.9
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.85
+    - name: deferral_error_risk
+      config:
+        method:
+          params:
+            coverage: 0.99
+    - name: deferral_error_risk
+      config:
+        method:
+          params:
+            coverage: 0.95
+    - name: deferral_error_risk
+      config:
+        method:
+          params:
+            coverage: 0.9
+    - name: deferral_error_risk
+      config:
+        method:
+          params:
+            coverage: 0.99
+    - name: deferral_error_risk
+      config:
+        method:
+          params:
+            coverage: 0.95
+    - name: deferral_error_risk
+      config:
+        method:
+          params:
+            coverage: 0.9
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.99
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.97
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.95
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.93
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.9
+    - name: deferral_delta
+      config:
+        method:
+          params:
+            coverage: 0.85
+  seeds: [42, 1337, 9001, 1988, 2001]

@@ -1,0 +1,604 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cft:config:1.0",
+  "title": "CFT modular configuration 1.0",
+  "description": "Sparse fragments are valid documents; execution checks missing evidence separately. Extension metadata is preserved. Input bindings are closed to catch misspelled roles.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "binary",
+            "classification",
+            "binary_classification",
+            "multiclass",
+            "multiclass_classification",
+            "regression",
+            "survival",
+            "right_censored_survival"
+          ]
+        },
+        "regression_estimand": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "evaluation_csv": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibration_csv": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reference_csv": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prediction_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "risk_score_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "training_unavailable_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "train",
+            "model",
+            "predictions",
+            "descriptive"
+          ]
+        },
+        "trusted_model": {
+          "type": "boolean"
+        },
+        "classes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "positive_class": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "probability_columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "risk_score_direction": {
+          "enum": [
+            "higher_risk",
+            "lower_risk"
+          ]
+        },
+        "model_output": {
+          "enum": [
+            "auto",
+            "risk_score"
+          ]
+        },
+        "survival_columns": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "risk_columns": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sensitive_attr": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sample_weight": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "age_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "csv": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "train_csv": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_csv": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validation_csv": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "val_csv": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_dir": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "processed_dir": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workspace_source": {
+          "type": [
+            "string",
+            "boolean",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outcome_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variant": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scenario": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "panel": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extra_attributes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "predictor_columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "categorical_columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "drop_columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "exclude_values": {
+          "type": "object"
+        },
+        "sensitive_mapping": {
+          "type": "object"
+        },
+        "event_mapping": {
+          "type": "object"
+        },
+        "split": {
+          "type": "object",
+          "properties": {
+            "train": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "val": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "test": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "force_rebuild": {
+          "type": "boolean"
+        },
+        "landmark_days": {
+          "type": "number"
+        },
+        "proxy_strength": {
+          "type": "number"
+        },
+        "horizon": {},
+        "year": {},
+        "models": {},
+        "state": {},
+        "val_frac_of_train": {},
+        "val_frac": {},
+        "apply_standard_filter": {},
+        "label_positive": {},
+        "train_frac": {},
+        "dtypes": {
+          "type": "object"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "include_sensitive": {
+          "type": "boolean"
+        },
+        "audit_only": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "predictor_columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "log1p_columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "sensitive_combo": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ]
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        },
+        "calibration": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "threshold": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "bootstrap_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_group_n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "secondary_sensitive": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "intersectional": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            ]
+          }
+        },
+        "horizons": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "uniqueItems": true
+        },
+        "primary_horizon": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "compute_delta_baseline": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "reporting": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "attestations": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "report": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "frameworks": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "method_configs": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "outputs": {
+      "type": "object"
+    },
+    "method": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "posthoc": {
+      "type": "object"
+    },
+    "tuning": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "metadata": {},
+    "description": {},
+    "_benchmark": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
